@@ -1,6 +1,6 @@
 # ADR-0009: CLI implementation and machine-readable protocol
 
-- **Status:** Proposed
+- **Status:** Accepted (2026-12-23, repository owner, decision D-13)
 - **Date:** 2026-12-17
 - **Deciders:** repository owner
 - **Requirements:** FR-030 to FR-037, NFR-008, SEC-007, SEC-008
@@ -23,7 +23,7 @@ and explicit questions.
 For parsing Dart sources: regular expressions (fragile) or
 `package:analyzer` syntax trees (robust, larger dependency).
 
-## Decision (proposed)
+## Decision
 
 - Option 2, package `sqlite_changefeed_cli`, executable `changefeed`.
 - `package:args` for argument parsing and `package:analyzer` for parsing

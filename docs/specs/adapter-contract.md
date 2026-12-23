@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Proposed |
+| **Status** | Approved (2026-12-23, decision D-13) |
 | **Date** | 2026-12-17 |
 | **Requirements** | FR-019, FR-026 to FR-028, COMP-001 to COMP-011 |
 | **Related** | [ADR-0006](../adr/0006-adapter-owns-connections-and-transactions.md), [ADR-0008](../adr/0008-connection-model.md) |

@@ -1,6 +1,6 @@
 # ADR-0005: Change-log schema, sequencing, acknowledgement and retention
 
-- **Status:** Proposed
+- **Status:** Accepted (2026-12-23, repository owner, decision D-13)
 - **Date:** 2026-12-17
 - **Deciders:** repository owner
 - **Requirements:** FR-005, FR-016, FR-017, FR-018, SEC-005
@@ -29,7 +29,7 @@ b. Keep until acknowledged; compaction is explicit; optional limits report
    but never delete unacknowledged events.
 c. Time-based deletion regardless of acknowledgement.
 
-## Decision (proposed)
+## Decision
 
 - Sequence: option 2, `seq INTEGER PRIMARY KEY AUTOINCREMENT`.
 - Retention: option b. Named consumers have cursors in `_cf_cursors`;
@@ -50,4 +50,4 @@ R-02 (growth), R-14 (privacy: data kept longer than the app expects).
 
 ## Validation
 
-Integration tests for monotonicity after compaction; owner decision D-08.
+Integration tests for monotonicity after compaction; owner decision D-08 (2026-12-23): keep until every consumer acknowledges.

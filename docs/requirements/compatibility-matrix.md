@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Proposed targets. **Nothing in this matrix is verified yet.** |
+| **Status** | Targets approved (2026-12-23, decision D-13). **Nothing in this matrix is verified yet.** |
 | **Date** | 2026-12-17 |
 
 The charter requires a narrow, honest support matrix: a combination is

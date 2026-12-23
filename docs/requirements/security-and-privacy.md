@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | All requirements `proposed` |
+| **Status** | All requirements `approved` (2026-12-23, decision D-13) |
 | **Date** | 2026-12-17 |
 
 ## 1. Threat model (summary)

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Proposed |
+| **Status** | Approved (2026-12-23, decision D-13) |
 | **Date** | 2026-12-17 |
 | **Related** | [ADR-0001](../adr/0001-package-naming-and-monorepo-layout.md), [ADR-0002](../adr/0002-trigger-based-capture.md), [ADR-0006](../adr/0006-adapter-owns-connections-and-transactions.md) |
 

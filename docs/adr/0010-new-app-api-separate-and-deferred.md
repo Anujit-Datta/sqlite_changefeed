@@ -1,6 +1,6 @@
 # ADR-0010: New-app query builder as a separate, deferred package
 
-- **Status:** Proposed
+- **Status:** Accepted (2026-12-23, repository owner, decision D-13)
 - **Date:** 2026-12-17
 - **Deciders:** repository owner
 - **Requirements:** FR-040
@@ -19,7 +19,7 @@ value (risk R-13).
    adapter are stable (M6).**
 3. Never build it; recommend Drift plus the Drift adapter for new apps.
 
-## Decision (proposed)
+## Decision
 
 Option 2, with option 3 as the documented recommendation until then: new apps
 that want a typed API should use Drift, and the Drift adapter (P1) adds

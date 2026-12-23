@@ -4,7 +4,8 @@ Reliable, trigger-based change capture for SQLite databases in Flutter and Dart
 apps.
 
 > **Status: specification phase (milestone M0).** Nothing is published yet.
-> All requirements and design decisions are `proposed` and under review.
+> The requirements baseline and ADRs 0001 to 0011 are approved; nothing is
+> implemented yet.
 
 ## What it is
 
@@ -43,9 +44,9 @@ Start at the [documentation index](docs/README.md). Key documents:
 
 ## Contributing and security
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and the
+[code of conduct](CODE_OF_CONDUCT.md).
 
 ## License
 
-Not yet chosen. The license is an open decision (D-01 in the
-[decision log](docs/project/decision-log.md)).
+Licensed under the [Apache License 2.0](LICENSE).

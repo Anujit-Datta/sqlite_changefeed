@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Proposed |
+| **Status** | Approved (2026-12-23, decision D-13) |
 | **Date** | 2026-12-17 |
 | **Requirements** | FR-001 to FR-015, FR-020 to FR-024, SEC-006 |
 | **Related** | [ADR-0002](../adr/0002-trigger-based-capture.md), [ADR-0007](../adr/0007-trigger-lifecycle.md), [ADR-0012](../adr/0012-value-encoding-in-triggers.md) |
@@ -113,7 +113,7 @@ clears the flag on error before the transaction commits.
 |---|---|---|
 | App trigger on a monitored table writes to another monitored table | Those writes fire that table's capture triggers and are captured | Assumption; conformance test in M1 |
 | App enables `recursive_triggers` | Product triggers do not write to monitored tables, so no recursion is introduced | Design rule 4 |
-| Adapter enables `recursive_triggers` to close the REPLACE gap (FR-013) | App triggers that write to their own table could start to recurse | Risk R-06; decision request D-04 in the decision log covers the default |
+| Adapter enables `recursive_triggers` to close the REPLACE gap (FR-013) | App triggers that write to their own table could start to recurse | Risk R-06; owner decision D-04 (2026-12-23): on by default, with an opt-out |
 | App uses TEMP triggers | Unaffected | — |
 | App drops and recreates a monitored table | Capture triggers are dropped with the table; verification reports the table as not monitored | FR-021 |
 

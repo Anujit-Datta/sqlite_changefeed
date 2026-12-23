@@ -16,7 +16,7 @@ target platform.
 | R-03 | Primary-key changes mishandled | Consumers apply an update to the wrong row | L | H | `previousKey` field (ADR-0004); consumer guidance | Agent, M2 | No |
 | R-04 | Trigger or table name collisions | Breaks app triggers or product install | L | M | Reserved `_cf_` prefix, ownership records, `name_conflict` error (ADR-0007) | Agent, M2 | No |
 | R-05 | Adapter cannot configure every connection | `recursive_triggers` off somewhere, REPLACE gap | M | M | Adapter reports what it controls; DX-007 warning (ADR-0008) | Agent, M1 (Q-02) | No |
-| R-06 | Enabling recursive triggers changes app trigger behaviour | App triggers that write to their own table start to recurse | L | H | Opt-out; documentation; owner decision D-04 | Owner | No |
+| R-06 | Enabling recursive triggers changes app trigger behaviour | App triggers that write to their own table start to recurse | L | H | Opt-out; documentation; owner decision D-04 (on by default, 2026-12-23) | Owner | No |
 | R-07 | Schema drift | New or changed columns not captured, stale payload keys, blocked migrations | H | H | Migration helper, fingerprints, `doctor` (FR-021, FR-023); probes P12, P13 | Agent, M2 | Host probe only |
 | R-08 | Unsafe automatic edits by the CLI | Broken app code | M | H | Dry run, checksums, backups, explicit apply (FR-032, FR-033) | Agent, M4 | No |
 | R-09 | BLOB and large values | Capture aborts writes (P10) or bloats log | M | H | Explicit encoding, size limit marker (FR-012, ADR-0012) | Agent, M1 | Host probe only |

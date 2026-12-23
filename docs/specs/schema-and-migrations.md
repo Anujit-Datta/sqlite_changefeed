@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Proposed |
+| **Status** | Approved (2026-12-23, decision D-13) |
 | **Date** | 2026-12-17 |
 | **Requirements** | FR-006, FR-020 to FR-023, NFR-004 |
 | **Related** | [ADR-0007](../adr/0007-trigger-lifecycle.md) |

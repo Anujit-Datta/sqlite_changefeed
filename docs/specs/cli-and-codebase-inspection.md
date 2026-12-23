@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Proposed |
+| **Status** | Approved (2026-12-23, decision D-13) |
 | **Date** | 2026-12-17 |
 | **Requirements** | FR-030 to FR-037, NFR-008, SEC-001, SEC-007, SEC-008 |
 | **Related** | [ADR-0009](../adr/0009-cli-implementation-and-protocol.md) |
@@ -44,7 +44,7 @@ they never modify the file.
 
 Parsing uses the Dart analyzer's syntax tree (`package:analyzer`) rather than
 regular expressions, so that comments and strings do not cause false matches.
-Adding `package:analyzer` as a CLI dependency is part of decision request D-02.
+Adding `package:analyzer` as a CLI dependency was accepted in owner decision D-02 (2026-12-23).
 
 Every finding includes: kind, file, line, evidence text **summary** (not the
 source line, SEC-008), confidence (`high`, `medium`, `low`), and status

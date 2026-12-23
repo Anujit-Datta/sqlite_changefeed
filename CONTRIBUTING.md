@@ -16,12 +16,13 @@ before it is implemented:
 4. Code and tests that trace back to those IDs, recorded in the
    [traceability matrix](docs/project/traceability-matrix.md).
 
-A requirement or ADR stays `proposed` until the maintainer approves it in a
-merged pull request.
+A requirement or ADR stays `proposed` until the maintainer approves it, and
+the approval is recorded in the [decision log](docs/project/decision-log.md).
+The M0 baseline was approved on 2026-12-23.
 
 ## Ways to help now
 
-- Review open specification pull requests and decision requests in the
+- Review open specification pull requests and the decisions in the
   [decision log](docs/project/decision-log.md).
 - Report a factual error about SQLite, a wrapper or a platform, with a link to
   the source or a reproducible probe.
@@ -48,8 +49,8 @@ merged pull request.
 
 ## Code of conduct
 
-A code of conduct is proposed in decision request D-12 and will be added
-before the first release.
+This project follows the [Contributor Covenant 2.1](CODE_OF_CONDUCT.md)
+(decision D-12). The reporting contact is given in that file.
 
 ## Security issues
 

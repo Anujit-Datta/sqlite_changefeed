@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Proposed |
+| **Status** | Approved (2026-12-23, decision D-13) |
 | **Date** | 2026-12-17 |
 | **Requirements** | FR-004, FR-005, FR-024, FR-025, NFR-001 to NFR-003 |
 | **Related** | [ADR-0006](../adr/0006-adapter-owns-connections-and-transactions.md), [ADR-0008](../adr/0008-connection-model.md) |

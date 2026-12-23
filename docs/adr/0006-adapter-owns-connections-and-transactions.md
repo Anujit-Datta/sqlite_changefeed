@@ -1,6 +1,6 @@
 # ADR-0006: Adapters own connections and transaction boundaries
 
-- **Status:** Proposed
+- **Status:** Accepted (2026-12-23, repository owner, decision D-13)
 - **Date:** 2026-12-17
 - **Deciders:** repository owner
 - **Requirements:** FR-004, FR-020, FR-024, FR-026, FR-027
@@ -21,7 +21,7 @@ background isolate. Drift has its own executors.
 2. **Adapter wraps the app's existing database object** and exposes a minimal
    executor and transaction interface to the core.
 
-## Decision (proposed)
+## Decision
 
 Option 2. The core never opens a database file. Every core operation runs
 through the adapter, on the app's connection, using the wrapper's own

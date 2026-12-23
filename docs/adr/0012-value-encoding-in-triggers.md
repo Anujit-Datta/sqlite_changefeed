@@ -1,6 +1,6 @@
 # ADR-0012: Value encoding inside triggers
 
-- **Status:** Proposed, pending M1 evidence
+- **Status:** Proposed, pending M1 evidence. The M1 experiment plan that will decide it was accepted on 2026-12-23 (decision D-11).
 - **Date:** 2026-12-17
 - **Deciders:** repository owner
 - **Requirements:** FR-006, FR-007, FR-011, FR-012, COMP-010
@@ -58,5 +58,5 @@ R-09 (BLOB and large values), R-19 (encoding correctness).
 
 ## Validation
 
-M1 probe and benchmark results; owner decision D-11 approves the M1
-experiment plan, not the encoding itself.
+M1 probe and benchmark results; owner decision D-11 (2026-12-23) approved the
+M1 experiment plan, not the encoding itself.

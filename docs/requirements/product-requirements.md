@@ -2,12 +2,13 @@
 
 | | |
 |---|---|
-| **Status** | Proposed baseline, awaiting owner approval |
+| **Status** | Baseline approved (2026-12-23, decision D-13) |
 | **Date** | 2026-12-17 |
 
 This document states the product goals, the scope of the first release, and
-how detailed requirements are organised. Every requirement in this folder is
-`proposed` until the owner approves the baseline.
+how detailed requirements are organised. The owner approved the
+baseline on 2026-12-23 (decision D-13), so every requirement in this folder is
+`approved`. None is implemented or verified yet.
 
 ## 1. Product goals
 
@@ -62,7 +63,8 @@ and risks, and status.
 Status values follow the charter: `proposed`, `approved`, `implemented`,
 `verified`, `deferred`, `rejected`. A requirement becomes `verified` only when
 its stated verification method has passed. The agent never marks a
-requirement `approved`.
+requirement `approved` on its own: only the repository owner approves, and the
+approval is recorded in the [decision log](../project/decision-log.md).
 
 ## 5. Constraints that shape every requirement
 

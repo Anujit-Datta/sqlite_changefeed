@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Proposed |
+| **Status** | Approved (2026-12-23, decision D-13) |
 | **Date** | 2026-12-17 |
 | **Requirements** | FR-001 to FR-008, FR-011, FR-012, FR-016, FR-024, FR-025 |
 | **Related** | [ADR-0003](../adr/0003-event-payload-policy.md), [ADR-0004](../adr/0004-row-identity-and-keys.md), [ADR-0005](../adr/0005-change-log-schema-and-retention.md), [ADR-0012](../adr/0012-value-encoding-in-triggers.md) |

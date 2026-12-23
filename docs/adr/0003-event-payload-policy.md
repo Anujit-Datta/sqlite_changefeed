@@ -1,6 +1,6 @@
 # ADR-0003: Event payload policy
 
-- **Status:** Proposed
+- **Status:** Accepted (2026-12-23, repository owner, decision D-13)
 - **Date:** 2026-12-17
 - **Deciders:** repository owner
 - **Requirements:** FR-011, FR-012, NFR-005, NFR-006, SEC-004, SEC-005
@@ -22,7 +22,7 @@ personal data.
 | Before and after | Also supports diffs, audit, conflict checks on the server | Highest | Highest |
 | Hybrid: policy per table | Chosen per table | Chosen per table | Chosen per table |
 
-## Decision (proposed)
+## Decision
 
 Hybrid. Each monitored table has a policy, `keys`, `after` or `full`, with
 `after` as the default, plus per-table column exclusion. Events state their
@@ -46,4 +46,4 @@ retention).
 
 ## Validation
 
-Benchmark per policy (NFR-005); owner approval of the default (D-03).
+Benchmark per policy (NFR-005); the owner accepted `after` as the default on 2026-12-23 (D-03).

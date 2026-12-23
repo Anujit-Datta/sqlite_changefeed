@@ -1,6 +1,6 @@
 # ADR-0004: Row identity, composite keys and tables without a primary key
 
-- **Status:** Proposed
+- **Status:** Accepted (2026-12-23, repository owner, decision D-13)
 - **Date:** 2026-12-17
 - **Deciders:** repository owner
 - **Requirements:** FR-007, FR-008, FR-009, FR-013
@@ -23,7 +23,7 @@ explicit INTEGER PRIMARY KEY" (sqlite.org, VACUUM).
 3. **Declared primary key; tables without one only by explicit opt-in to
    rowid identity, with the limitation documented.**
 
-## Decision (proposed)
+## Decision
 
 Option 3. The key is the declared primary key in declared order, single or
 composite, for rowid and `WITHOUT ROWID` tables alike. Tables without a
@@ -48,4 +48,4 @@ opt-in tables).
 ## Validation
 
 Integration tests with composite keys, `WITHOUT ROWID`, key-changing UPDATE,
-and VACUUM on an opt-in rowid table. Owner decision D-06.
+and VACUUM on an opt-in rowid table. Owner decision D-06 (2026-12-23): reject by default, rowid by opt-in.

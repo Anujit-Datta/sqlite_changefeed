@@ -1,6 +1,6 @@
 # ADR-0011: No Rust in the core
 
-- **Status:** Proposed
+- **Status:** Accepted (2026-12-23, repository owner, decision D-13)
 - **Date:** 2026-12-17
 - **Deciders:** repository owner
 - **Requirements:** NFR-007, NFR-013
@@ -17,7 +17,7 @@ write path. A native component would add build tooling for every platform.
 2. **Pure Dart and SQL; revisit only if benchmarks identify a hot spot that
    native code would fix.**
 
-## Decision (proposed)
+## Decision
 
 Option 2. No Rust or other native code in the core or the P0 adapters. Any
 future native component must be optional and isolated, and justified by

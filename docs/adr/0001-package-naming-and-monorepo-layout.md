@@ -1,6 +1,6 @@
 # ADR-0001: Package naming and monorepo layout
 
-- **Status:** Proposed
+- **Status:** Accepted (2026-12-23, repository owner, decision D-13)
 - **Date:** 2026-12-17
 - **Deciders:** repository owner
 - **Requirements:** NFR-012, NFR-013
@@ -31,7 +31,7 @@ a trademark search (risk R-17).
    - Strong isolation, but cross-package changes need coordinated PRs; too
      heavy for a small team.
 
-## Decision (proposed)
+## Decision
 
 Option 2. One public repository, one pub workspace:
 
@@ -68,5 +68,5 @@ The CLI executable name `changefeed` is a proposal.
 
 ## Validation
 
-Owner approval (decision request D-02). Re-check pub.dev availability right
+Accepted by the owner on 2026-12-23 (decision D-02). Re-check pub.dev availability right
 before the first publish.

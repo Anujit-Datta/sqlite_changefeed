@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Proposed, awaiting owner review |
+| **Status** | Approved (2026-12-23, decision D-13) |
 | **Date** | 2026-12-17 |
 | **Product name** | SQLite change feed (`sqlite_changefeed`) |
 

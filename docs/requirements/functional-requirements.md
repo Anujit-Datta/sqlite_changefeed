@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | All requirements `proposed` |
+| **Status** | All requirements `approved` (2026-12-23, decision D-13) |
 | **Date** | 2026-12-17 |
 
 Requirements follow the format in [product requirements](product-requirements.md#4-requirement-format-and-lifecycle). Evidence labelled "host probe" refers to [`experiments/m0-trigger-probe/RESULTS.md`](../../experiments/m0-trigger-probe/RESULTS.md): it shows behaviour of one host SQLite build and does not verify any requirement.
@@ -11,50 +11,50 @@ Requirements follow the format in [product requirements](product-requirements.md
 
 | ID | Title | Priority | Status |
 |---|---|---|---|
-| [FR-001](#fr-001-capture-insert) | Capture INSERT | P0 | proposed |
-| [FR-002](#fr-002-capture-update) | Capture UPDATE | P0 | proposed |
-| [FR-003](#fr-003-capture-delete) | Capture DELETE | P0 | proposed |
-| [FR-004](#fr-004-atomic-coupling-of-writes-and-events) | Atomic coupling of writes and events | P0 | proposed |
-| [FR-005](#fr-005-monotonic-never-reused-sequence) | Monotonic, never-reused sequence | P0 | proposed |
-| [FR-006](#fr-006-versioned-event-schema) | Versioned event schema | P0 | proposed |
-| [FR-007](#fr-007-primary-key-identification) | Primary key identification | P0 | proposed |
-| [FR-008](#fr-008-tables-without-a-declared-primary-key) | Tables without a declared primary key | P0 | proposed |
-| [FR-009](#fr-009-without-rowid-tables) | WITHOUT ROWID tables | P0 | proposed |
-| [FR-010](#fr-010-objects-that-are-not-captured) | Objects that are not captured | P0 | proposed |
-| [FR-011](#fr-011-payload-policy-per-table) | Payload policy per table | P0 | proposed |
-| [FR-012](#fr-012-blob-and-large-values) | BLOB and large values | P0 | proposed |
-| [FR-013](#fr-013-replace-conflict-deletions) | REPLACE conflict deletions | P0 | proposed |
-| [FR-014](#fr-014-no-op-update-filtering) | No-op update filtering | P1 | proposed |
-| [FR-015](#fr-015-coexistence-with-application-triggers) | Coexistence with application triggers | P0 | proposed |
-| [FR-016](#fr-016-ordered-paginated-reads) | Ordered, paginated reads | P0 | proposed |
-| [FR-017](#fr-017-acknowledgement-and-compaction) | Acknowledgement and compaction | P0 | proposed |
-| [FR-018](#fr-018-retention-limits) | Retention limits | P1 | proposed |
-| [FR-019](#fr-019-in-process-change-signal) | In-process change signal | P1 | proposed |
-| [FR-020](#fr-020-idempotent-installation) | Idempotent installation | P0 | proposed |
-| [FR-021](#fr-021-verification) | Verification | P0 | proposed |
-| [FR-022](#fr-022-clean-uninstall) | Clean uninstall | P0 | proposed |
-| [FR-023](#fr-023-schema-changes) | Schema changes | P0 | proposed |
-| [FR-024](#fr-024-suppressing-capture-of-remote-changes) | Suppressing capture of remote changes | P0 | proposed |
-| [FR-025](#fr-025-transaction-grouping) | Transaction grouping | P1 | proposed |
-| [FR-026](#fr-026-sqflite-adapter) | sqflite adapter | P0 | proposed |
-| [FR-027](#fr-027-adapter-conformance-suite) | Adapter conformance suite | P0 | proposed |
-| [FR-028](#fr-028-packagesqlite3-and-drift-adapters) | package:sqlite3 and Drift adapters | P1 | proposed |
-| [FR-030](#fr-030-read-only-project-inspection) | Read-only project inspection | P0 | proposed |
-| [FR-031](#fr-031-machine-readable-output) | Machine-readable output | P0 | proposed |
-| [FR-032](#fr-032-integration-plan-and-questions) | Integration plan and questions | P0 | proposed |
-| [FR-033](#fr-033-safe-apply) | Safe apply | P0 | proposed |
-| [FR-034](#fr-034-reviewable-configuration-file) | Reviewable configuration file | P0 | proposed |
-| [FR-035](#fr-035-diagnostics-doctor-and-status) | Diagnostics: doctor and status | P0 | proposed |
-| [FR-036](#fr-036-deterministic-exit-codes) | Deterministic exit codes | P0 | proposed |
-| [FR-037](#fr-037-cli-uninstall) | CLI uninstall | P1 | proposed |
-| [FR-040](#fr-040-optional-dart-first-schema-and-query-api) | Optional Dart-first schema and query API | P2 | proposed |
+| [FR-001](#fr-001-capture-insert) | Capture INSERT | P0 | approved |
+| [FR-002](#fr-002-capture-update) | Capture UPDATE | P0 | approved |
+| [FR-003](#fr-003-capture-delete) | Capture DELETE | P0 | approved |
+| [FR-004](#fr-004-atomic-coupling-of-writes-and-events) | Atomic coupling of writes and events | P0 | approved |
+| [FR-005](#fr-005-monotonic-never-reused-sequence) | Monotonic, never-reused sequence | P0 | approved |
+| [FR-006](#fr-006-versioned-event-schema) | Versioned event schema | P0 | approved |
+| [FR-007](#fr-007-primary-key-identification) | Primary key identification | P0 | approved |
+| [FR-008](#fr-008-tables-without-a-declared-primary-key) | Tables without a declared primary key | P0 | approved |
+| [FR-009](#fr-009-without-rowid-tables) | WITHOUT ROWID tables | P0 | approved |
+| [FR-010](#fr-010-objects-that-are-not-captured) | Objects that are not captured | P0 | approved |
+| [FR-011](#fr-011-payload-policy-per-table) | Payload policy per table | P0 | approved |
+| [FR-012](#fr-012-blob-and-large-values) | BLOB and large values | P0 | approved |
+| [FR-013](#fr-013-replace-conflict-deletions) | REPLACE conflict deletions | P0 | approved |
+| [FR-014](#fr-014-no-op-update-filtering) | No-op update filtering | P1 | approved |
+| [FR-015](#fr-015-coexistence-with-application-triggers) | Coexistence with application triggers | P0 | approved |
+| [FR-016](#fr-016-ordered-paginated-reads) | Ordered, paginated reads | P0 | approved |
+| [FR-017](#fr-017-acknowledgement-and-compaction) | Acknowledgement and compaction | P0 | approved |
+| [FR-018](#fr-018-retention-limits) | Retention limits | P1 | approved |
+| [FR-019](#fr-019-in-process-change-signal) | In-process change signal | P1 | approved |
+| [FR-020](#fr-020-idempotent-installation) | Idempotent installation | P0 | approved |
+| [FR-021](#fr-021-verification) | Verification | P0 | approved |
+| [FR-022](#fr-022-clean-uninstall) | Clean uninstall | P0 | approved |
+| [FR-023](#fr-023-schema-changes) | Schema changes | P0 | approved |
+| [FR-024](#fr-024-suppressing-capture-of-remote-changes) | Suppressing capture of remote changes | P0 | approved |
+| [FR-025](#fr-025-transaction-grouping) | Transaction grouping | P1 | approved |
+| [FR-026](#fr-026-sqflite-adapter) | sqflite adapter | P0 | approved |
+| [FR-027](#fr-027-adapter-conformance-suite) | Adapter conformance suite | P0 | approved |
+| [FR-028](#fr-028-packagesqlite3-and-drift-adapters) | package:sqlite3 and Drift adapters | P1 | approved |
+| [FR-030](#fr-030-read-only-project-inspection) | Read-only project inspection | P0 | approved |
+| [FR-031](#fr-031-machine-readable-output) | Machine-readable output | P0 | approved |
+| [FR-032](#fr-032-integration-plan-and-questions) | Integration plan and questions | P0 | approved |
+| [FR-033](#fr-033-safe-apply) | Safe apply | P0 | approved |
+| [FR-034](#fr-034-reviewable-configuration-file) | Reviewable configuration file | P0 | approved |
+| [FR-035](#fr-035-diagnostics-doctor-and-status) | Diagnostics: doctor and status | P0 | approved |
+| [FR-036](#fr-036-deterministic-exit-codes) | Deterministic exit codes | P0 | approved |
+| [FR-037](#fr-037-cli-uninstall) | CLI uninstall | P1 | approved |
+| [FR-040](#fr-040-optional-dart-first-schema-and-query-api) | Optional Dart-first schema and query API | P2 | approved |
 
 ## A. Change capture
 
 ### FR-001 Capture INSERT
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** When a row is inserted into a monitored table and the transaction commits, exactly one change event with operation `insert` is present in the change log.
 - **Rationale:** Core purpose of the product (G-01).
 - **Acceptance criteria:**
@@ -67,7 +67,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-002 Capture UPDATE
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** When a row in a monitored table is updated and the transaction commits, an `update` event is recorded for that row.
 - **Rationale:** Core purpose of the product.
 - **Acceptance criteria:**
@@ -80,7 +80,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-003 Capture DELETE
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** When a row is deleted from a monitored table and the transaction commits, a `delete` event is recorded for that row.
 - **Rationale:** Consumers must learn about deletions; polling cannot see them.
 - **Acceptance criteria:**
@@ -92,7 +92,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-004 Atomic coupling of writes and events
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** A change event is written in the same transaction as the write that caused it. A rolled-back write leaves no event; a committed write always has its event.
 - **Rationale:** Without atomicity the log can contain phantom changes or miss real ones (charter Section 2, principle 4).
 - **Acceptance criteria:**
@@ -105,7 +105,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-005 Monotonic, never-reused sequence
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** Each event has a sequence number that is strictly increasing in commit order for the database file and is never reused, including after compaction.
 - **Rationale:** Consumers track progress with a cursor; reuse would make them skip or repeat events.
 - **Acceptance criteria:**
@@ -118,7 +118,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-006 Versioned event schema
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** Every event and the change-log schema carry an explicit format version, so consumers can detect and handle format changes.
 - **Rationale:** Backend consumers (P-3) need a stable contract.
 - **Acceptance criteria:**
@@ -131,7 +131,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-007 Primary key identification
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** Each event identifies its row by the table's declared primary key, including composite keys, encoded in a stable, documented form.
 - **Rationale:** Consumers need a stable identity to apply a change elsewhere.
 - **Acceptance criteria:**
@@ -144,7 +144,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-008 Tables without a declared primary key
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** Tables without a declared primary key are rejected by default. Monitoring them requires explicit opt-in to rowid identity, with its limitations documented.
 - **Rationale:** SQLite's `VACUUM` may change rowids of tables without an `INTEGER PRIMARY KEY`, so rowid is not a stable identity (sqlite.org, VACUUM).
 - **Acceptance criteria:**
@@ -152,12 +152,12 @@ Requirements follow the format in [product requirements](product-requirements.md
   2. Installing capture on such a table without opt-in fails with a specific error code.
   3. With opt-in, events use the rowid and the documentation states the VACUUM limitation.
 - **Verification:** CLI fixture test; core integration test.
-- **Dependencies and risks:** ADR-0004. Decision request D-06.
+- **Dependencies and risks:** ADR-0004. Owner decision D-06 (2026-12-23): reject by default, rowid by opt-in.
 
 ### FR-009 WITHOUT ROWID tables
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** `WITHOUT ROWID` tables with a declared primary key are captured like any other table.
 - **Rationale:** SQLite's update hook does not report these tables; triggers do (sqlite.org, update hook).
 - **Acceptance criteria:**
@@ -168,7 +168,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-010 Objects that are not captured
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** Views, virtual tables, SQLite internal tables (`sqlite_%`) and the product's own tables are never monitored, and diagnostics list them as excluded with a reason.
 - **Rationale:** BEFORE/AFTER triggers work only on ordinary tables (sqlite.org, CREATE TRIGGER). Reporting exclusions prevents silent gaps (charter principle 5).
 - **Acceptance criteria:**
@@ -180,7 +180,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-011 Payload policy per table
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** Each monitored table has a payload policy: `keys` (primary key only), `after` (key plus new row, default proposal) or `full` (key plus old and new row). Individual columns can be excluded from payloads.
 - **Rationale:** Trades event fidelity against write amplification and sensitive-data exposure (charter Section 5.2).
 - **Acceptance criteria:**
@@ -188,12 +188,12 @@ Requirements follow the format in [product requirements](product-requirements.md
   2. Excluded columns never appear in any payload.
   3. Changing the policy regenerates triggers and records the change in metadata.
 - **Verification:** Unit tests on SQL generation; integration tests per policy.
-- **Dependencies and risks:** ADR-0003. Decision request D-03.
+- **Dependencies and risks:** ADR-0003. Owner decision D-03 (2026-12-23): default policy `after`.
 
 ### FR-012 BLOB and large values
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** BLOB columns are encoded in payloads by a documented method or excluded; values larger than a configurable limit are replaced by a marker instead of being copied.
 - **Rationale:** `json_object()` raises an error for a plain BLOB (sqlite.org JSON docs; host probe P10), which would abort the application's write.
 - **Acceptance criteria:**
@@ -206,7 +206,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-013 REPLACE conflict deletions
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** Rows deleted implicitly by `REPLACE` conflict resolution are either captured or reported as a known gap; the product never claims to capture them when it does not.
 - **Rationale:** SQLite fires delete triggers for these rows only when recursive triggers are enabled (sqlite.org, ON CONFLICT; host probe P04).
 - **Acceptance criteria:**
@@ -219,7 +219,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-014 No-op update filtering
 
 - **Priority:** P1
-- **Status:** proposed
+- **Status:** approved
 - **Description:** Optionally suppress `update` events when no captured column changed.
 - **Rationale:** SQLite fires UPDATE triggers even when values are unchanged (host probe P11); some consumers want less noise.
 - **Acceptance criteria:**
@@ -231,7 +231,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-015 Coexistence with application triggers
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** Capture never creates, alters or drops triggers it does not own. Its triggers and tables use a reserved, documented name prefix.
 - **Rationale:** Apps may already have triggers; collisions would break them (risk R-04).
 - **Acceptance criteria:**
@@ -246,7 +246,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-016 Ordered, paginated reads
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** Consumers read events after a given sequence number, in sequence order, in pages of a requested size.
 - **Rationale:** Enables upload batching and resumable processing (UC-02).
 - **Acceptance criteria:**
@@ -259,7 +259,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-017 Acknowledgement and compaction
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** Consumers acknowledge processed events up to a sequence number; acknowledged events can be deleted by compaction.
 - **Rationale:** Bounds storage growth and limits how long sensitive data stays in the log.
 - **Acceptance criteria:**
@@ -267,12 +267,12 @@ Requirements follow the format in [product requirements](product-requirements.md
   2. Compaction deletes only acknowledged events.
   3. Compaction never causes a sequence number to be reused (FR-005).
 - **Verification:** Integration tests.
-- **Dependencies and risks:** ADR-0005. Decision request D-08 (default retention).
+- **Dependencies and risks:** ADR-0005. Owner decision D-08 (2026-12-23): keep until every consumer acknowledges.
 
 ### FR-018 Retention limits
 
 - **Priority:** P1
-- **Status:** proposed
+- **Status:** approved
 - **Description:** Optional limits by age or count for unacknowledged events, with an explicit, documented behaviour when exceeded (report only, by default).
 - **Rationale:** Prevents unbounded growth when no consumer runs, without silently dropping data.
 - **Acceptance criteria:**
@@ -284,7 +284,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-019 In-process change signal
 
 - **Priority:** P1
-- **Status:** proposed
+- **Status:** approved
 - **Description:** The adapter exposes a best-effort Dart stream that signals when new events may be available. The change log remains the source of truth.
 - **Rationale:** Lets UIs and upload workers react without polling (UC-10).
 - **Acceptance criteria:**
@@ -298,7 +298,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-020 Idempotent installation
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** Installing capture is idempotent and atomic: re-running it never duplicates triggers or metadata, and a failure leaves the previous state intact.
 - **Rationale:** Setup must be safe to repeat (charter Section 6, reliability).
 - **Acceptance criteria:**
@@ -311,7 +311,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-021 Verification
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** The installed state can be verified against the expected state: every monitored table has exactly its expected triggers, with expected definitions.
 - **Rationale:** Detects schema drift, manual edits and partial installs (risk R-07).
 - **Acceptance criteria:**
@@ -323,7 +323,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-022 Clean uninstall
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** Uninstall removes all product-owned triggers and, on request, the change log and metadata, without touching application objects.
 - **Rationale:** Users must be able to leave without residue (UC-09).
 - **Acceptance criteria:**
@@ -335,7 +335,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-023 Schema changes
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** The product provides a documented way to keep triggers correct across application migrations: drop capture triggers before structural changes to monitored tables and regenerate them afterwards.
 - **Rationale:** A trigger blocks `DROP COLUMN` on a column it references (host probe P12), and `RENAME COLUMN` leaves payload keys stale (host probe P13).
 - **Acceptance criteria:**
@@ -347,7 +347,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-024 Suppressing capture of remote changes
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** A consumer can apply changes received from elsewhere without them being captured as new local changes.
 - **Rationale:** Without this, a sync loop would echo every server change back to the server (UC-03).
 - **Acceptance criteria:**
@@ -360,7 +360,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-025 Transaction grouping
 
 - **Priority:** P1
-- **Status:** proposed
+- **Status:** approved
 - **Description:** Events written by the same transaction can be identified as a group.
 - **Rationale:** Lets consumers apply a group atomically on the server.
 - **Acceptance criteria:**
@@ -373,19 +373,19 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-026 sqflite adapter
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** An adapter for sqflite installs, verifies and uses capture on a sqflite `Database` without changing how the app writes data.
 - **Rationale:** sqflite is the most-used Flutter SQLite package (pub.dev: 5,584 likes and about 4.4 million downloads in 30 days, read 2026-12-17).
 - **Acceptance criteria:**
   1. The adapter passes the full conformance suite on Android and iOS (COMP-001, COMP-002).
   2. The app's existing `insert`, `update`, `delete`, `rawQuery`, `execute`, `batch` and `transaction` calls are captured unchanged.
 - **Verification:** Conformance suite on emulators and simulators.
-- **Dependencies and risks:** Decision request D-05 (first adapter).
+- **Dependencies and risks:** Owner decision D-05 (2026-12-23): sqflite is the first adapter.
 
 ### FR-027 Adapter conformance suite
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** A reusable test suite that every adapter, including third-party adapters, must pass.
 - **Rationale:** Makes compatibility claims evidence-based (charter Section 7).
 - **Acceptance criteria:**
@@ -397,7 +397,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-028 package:sqlite3 and Drift adapters
 
 - **Priority:** P1
-- **Status:** proposed
+- **Status:** approved
 - **Description:** Adapters for `package:sqlite3` and Drift (native).
 - **Rationale:** These cover the modern, bundled-SQLite part of the ecosystem.
 - **Acceptance criteria:**
@@ -410,7 +410,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-030 Read-only project inspection
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** `inspect` analyses `pubspec.yaml`, `pubspec.lock` and Dart sources to detect SQLite packages, versions, database opening code and migrations, without modifying anything.
 - **Rationale:** Existing-app adoption starts with understanding the project (UC-04).
 - **Acceptance criteria:**
@@ -423,7 +423,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-031 Machine-readable output
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** Every command supports `--json` with a versioned, documented schema and never prompts when `--json` is set.
 - **Rationale:** Coding agents and CI need stable output (P-4).
 - **Acceptance criteria:**
@@ -435,7 +435,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-032 Integration plan and questions
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** `init --dry-run` produces a complete plan of file and database changes and lists only the questions it could not answer, each with an identifier and allowed values.
 - **Rationale:** Safe setup and explicit consent (charter principle 7).
 - **Acceptance criteria:**
@@ -447,7 +447,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-033 Safe apply
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** `init --apply` performs exactly the dry-run plan, only after all safety-critical questions are answered, backs up files it changes, and refuses to overwrite modified files.
 - **Rationale:** Prevents unsafe automatic edits (risk R-08).
 - **Acceptance criteria:**
@@ -460,7 +460,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-034 Reviewable configuration file
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** Setup writes a configuration file that can be reviewed and committed, describing monitored tables and payload policies.
 - **Rationale:** Makes capture settings explicit and versionable.
 - **Acceptance criteria:**
@@ -471,7 +471,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-035 Diagnostics: doctor and status
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** `doctor` verifies configuration, code integration and (when given a database file) installed triggers; `status` reports log size and acknowledgement state.
 - **Rationale:** Users must be able to confirm capture is working (UC-06).
 - **Acceptance criteria:**
@@ -483,7 +483,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-036 Deterministic exit codes
 
 - **Priority:** P0
-- **Status:** proposed
+- **Status:** approved
 - **Description:** Commands use a documented, stable set of exit codes.
 - **Rationale:** CI and agents branch on exit codes.
 - **Acceptance criteria:**
@@ -494,7 +494,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-037 CLI uninstall
 
 - **Priority:** P1
-- **Status:** proposed
+- **Status:** approved
 - **Description:** `uninstall` removes integration code and configuration the CLI added, with a dry run.
 - **Rationale:** Symmetry with `init`.
 - **Acceptance criteria:**
@@ -507,7 +507,7 @@ Requirements follow the format in [product requirements](product-requirements.md
 ### FR-040 Optional Dart-first schema and query API
 
 - **Priority:** P2
-- **Status:** proposed
+- **Status:** approved
 - **Description:** A separate, optional package for defining schema and queries in Dart, participating in capture automatically.
 - **Rationale:** Adoption path 2 in the vision.
 - **Acceptance criteria:**

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Proposed. Illustrative; no public API is committed until M2 review. |
+| **Status** | Direction approved (2026-12-23, decision D-13). Illustrative; no public API is committed until M2 review. |
 | **Date** | 2026-12-17 |
 | **Requirements** | FR-011, FR-016 to FR-024, FR-026, NFR-009 |
 

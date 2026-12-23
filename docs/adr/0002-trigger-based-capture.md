@@ -1,6 +1,6 @@
 # ADR-0002: Trigger-based capture instead of update hooks or sessions
 
-- **Status:** Proposed
+- **Status:** Accepted (2026-12-23, repository owner, decision D-13)
 - **Date:** 2026-12-17
 - **Deciders:** repository owner
 - **Requirements:** FR-001 to FR-010, NFR-001, NFR-007
@@ -36,7 +36,7 @@ for writes from any code path, on old Android SQLite builds.
      tables, and need only long-standing SQL. Costs: write amplification and
      schema coupling (migrations), plus the REPLACE caveat.
 
-## Decision (proposed)
+## Decision
 
 Option 4. Capture uses persistent (non-TEMP) AFTER INSERT, UPDATE and DELETE
 triggers that insert into `_cf_changes`. TEMP triggers are not used because

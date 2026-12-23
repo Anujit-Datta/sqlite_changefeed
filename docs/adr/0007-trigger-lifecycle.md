@@ -1,6 +1,6 @@
 # ADR-0007: Trigger installation, upgrade, removal and verification
 
-- **Status:** Proposed
+- **Status:** Accepted (2026-12-23, repository owner, decision D-13)
 - **Date:** 2026-12-17
 - **Deciders:** repository owner
 - **Requirements:** FR-015, FR-020 to FR-023, NFR-004
@@ -22,7 +22,7 @@ product does not own.
    triggers; all in one write transaction; record fingerprints in
    `_cf_tables`.
 
-## Decision (proposed)
+## Decision
 
 Option 2. SQLite executes DDL inside transactions, so a failed reconcile
 rolls back completely. Only objects with the `_cf_` prefix **and** recorded

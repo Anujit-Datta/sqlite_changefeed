@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Proposed, awaiting approval (decision requests D-11, D-13) |
+| **Status** | Approved (2026-12-23, decisions D-11 and D-13) |
 | **Date** | 2026-12-17 |
 
 ## Goal
@@ -39,5 +39,5 @@ Public API, package publishing, CLI, any change to an application.
 
 Flutter stable with Android emulator images and Xcode simulators. The cloud
 environment used for M0 has neither; M1 runs either in CI (GitHub Actions
-macOS and Linux runners with emulators) or on the owner's machine. Choosing
-where is part of D-13.
+macOS and Linux runners with emulators) or on the owner's machine. Where it
+runs is chosen at the start of M1.

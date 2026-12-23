@@ -35,7 +35,7 @@ agent, with the owner's permission) creates its first commit.
 | Repository structure and package layout | None. Proposed in [ADR-0001](../adr/0001-package-naming-and-monorepo-layout.md). |
 | Dart/Flutter SDK constraints | None. Proposed in [NFR-012](../requirements/non-functional-requirements.md#nfr-012-supported-sdk-floor). |
 | Lint, formatting, testing, CI, release conventions | None. Proposed in [CONTRIBUTING.md](../../CONTRIBUTING.md) and [test strategy](../testing/test-strategy.md). |
-| Dependencies and licenses | None. The project license is a decision request (D-01 in the [decision log](decision-log.md)). |
+| Dependencies and licenses | None. The project license was a decision request; the owner chose Apache-2.0 on 2026-12-23 (D-01 in the [decision log](decision-log.md)). |
 | Existing code, tests, examples, documentation | None. |
 | Git status and branch state | No commits; clean. |
 | Empty, prototype or existing product | Empty. |

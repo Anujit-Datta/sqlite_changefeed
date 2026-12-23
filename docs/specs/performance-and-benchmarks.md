@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Proposed methodology. **No performance claims are made.** |
+| **Status** | Methodology approved (2026-12-23, decision D-13). **No performance claims are made.** |
 | **Date** | 2026-12-17 |
 | **Requirements** | NFR-005, NFR-006, NFR-007 |
 
@@ -47,5 +47,5 @@ memory of the reading isolate.
 ## 4. Release gates
 
 Numeric gates are agreed with the owner after the first M1 results
-(decision request D-09). Until then, documentation may only state measured
+(owner decision D-09, 2026-12-23). Until then, documentation may only state measured
 results with their conditions.

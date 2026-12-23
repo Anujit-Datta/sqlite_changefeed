@@ -1,6 +1,6 @@
 # ADR-0008: Single versus multiple database connections
 
-- **Status:** Proposed
+- **Status:** Accepted (2026-12-23, repository owner, decision D-13)
 - **Date:** 2026-12-17
 - **Deciders:** repository owner
 - **Requirements:** FR-004, FR-005, FR-013, FR-019, FR-024
@@ -29,9 +29,9 @@ modify their own table (risk R-06).
 3. Option 2, **plus** the adapter turns `recursive_triggers` on for every
    connection it controls, by default, with an opt-out.
 
-## Decision (proposed)
+## Decision
 
-Option 3, pending owner decision D-04 on the default:
+Option 3, with `recursive_triggers` on by default and an opt-out (owner decision D-04, 2026-12-23):
 
 - Capture of INSERT, UPDATE and DELETE is guaranteed for every connection.
 - Capture of REPLACE-conflict deletions is guaranteed only for connections

@@ -2,15 +2,16 @@
 
 | | |
 |---|---|
-| **Status** | Open decision requests for the M0 review |
-| **Date** | 2026-12-17 |
+| **Status** | All 13 M0 decision requests accepted on 2026-12-23 |
+| **Date** | 2026-12-17, updated 2026-12-23 |
 
 Each request lists the options, the agent's recommendation and what it
-blocks. Nothing here is decided until the owner answers. Answers will be
-recorded below with the date, and the related ADR or requirement will move
-from `proposed` to `approved` (or be revised).
+blocked. On 2026-12-23 the repository owner accepted every recommendation
+("Accept all", in reply to the numbered list of D-01 to D-13). The outcomes
+are recorded in [Recorded decisions](#recorded-decisions); the related
+requirements moved to `approved` and ADRs 0001 to 0011 to `Accepted`.
 
-## Open decision requests
+## M0 decision requests
 
 ### D-01: Project license (blocks: LICENSE file, first package publish)
 
@@ -112,3 +113,16 @@ any changes from D-01 to D-12) and the M1 scope in
 | Date | Decision | By | Source |
 |---|---|---|---|
 | 2026-12-17 | Product name "SQLite change feed", package `sqlite_changefeed`, repository `sqlite_changefeed` | Owner | Project conversation |
+| 2026-12-23 | D-01: license is **Apache-2.0**; `LICENSE` added | Owner | "Accept all" |
+| 2026-12-23 | D-02: three P0 packages in a pub workspace; `package:args` and `package:analyzer` allowed in the CLI only (ADR-0001, ADR-0009) | Owner | "Accept all" |
+| 2026-12-23 | D-03: default payload policy `after`, with per-table override and column exclusion (ADR-0003) | Owner | "Accept all" |
+| 2026-12-23 | D-04: the sqflite adapter turns `recursive_triggers` on by default, with an opt-out (ADR-0008) | Owner | "Accept all" |
+| 2026-12-23 | D-05: sqflite is the first adapter (M3); `package:sqlite3` follows in M5 | Owner | "Accept all" |
+| 2026-12-23 | D-06: tables without a primary key are rejected unless the app opts in to rowid identity (ADR-0004) | Owner | "Accept all" |
+| 2026-12-23 | D-07: remote-apply suppression (FR-024) stays P0, validated in M1 | Owner | "Accept all" |
+| 2026-12-23 | D-08: events are kept until every registered consumer acknowledges them; limits only warn (ADR-0005) | Owner | "Accept all" |
+| 2026-12-23 | D-09: numeric performance gates are set after M1 measurements | Owner | "Accept all" |
+| 2026-12-23 | D-10: core and CLI require Dart `>=3.10.0`; the sqflite adapter follows sqflite's floor | Owner | "Accept all" |
+| 2026-12-23 | D-11: the M1 encoding experiment plan is approved; ADR-0012 is decided on its evidence | Owner | "Accept all" |
+| 2026-12-23 | D-12: Contributor Covenant 2.1 adopted; `CODE_OF_CONDUCT.md` added with the reporting contact the owner chose | Owner | "Accept all", then the contact address |
+| 2026-12-23 | D-13: the M0 requirements baseline and the M1 scope are approved | Owner | "Accept all" |
