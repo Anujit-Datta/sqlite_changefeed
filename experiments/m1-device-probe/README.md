@@ -18,6 +18,7 @@ documents that cite them.
 | `compat` | E1, E2: SQLite features (F01 to F17) and trigger behaviour (P01 to P14, P16) | [`lib/src/suite_compat.dart`](lib/src/suite_compat.dart) |
 | `connection` | E3: connection model and `recursive_triggers` (C01 to C09) | [`lib/src/suite_connection.dart`](lib/src/suite_connection.dart) |
 | `suppression` | E4: remote-apply suppression under a concurrent writer (S01 to S07, S06 in two variants) | [`lib/src/suite_suppression.dart`](lib/src/suite_suppression.dart) |
+| `encoding` | E5: JSON versus `quote()` value encoding (V01 to V03), decoders in [`lib/src/codecs.dart`](lib/src/codecs.dart) with unit tests | [`lib/src/suite_encoding.dart`](lib/src/suite_encoding.dart) |
 | `grouping` | E7: transaction grouping candidate (G01 to G06) | [`lib/src/suite_grouping.dart`](lib/src/suite_grouping.dart) |
 
 The behaviour probes are a Dart port of
@@ -35,13 +36,13 @@ cd experiments/m1-device-probe
 flutter pub get
 
 # Host, through sqflite_common_ffi:
-M1_SUITES=compat,connection,suppression,grouping M1_OUT=build/host.json flutter test test/host_ffi_test.dart
+M1_SUITES=compat,connection,suppression,encoding,grouping M1_OUT=build/host.json flutter test test/host_ffi_test.dart
 
 # A connected emulator, simulator or device, through sqflite:
 M1_OUT=build/device.json flutter drive \
   --driver=test_driver/integration_test.dart \
   --target=integration_test/m1_test.dart \
-  --dart-define=M1_SUITES=compat,connection,suppression,grouping --dart-define=M1_LABEL=my-device
+  --dart-define=M1_SUITES=compat,connection,suppression,encoding,grouping --dart-define=M1_LABEL=my-device
 ```
 
 `M1_SUITES` is a comma-separated list; names this revision does not contain
