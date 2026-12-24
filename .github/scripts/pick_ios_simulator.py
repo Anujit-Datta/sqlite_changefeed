@@ -7,6 +7,7 @@ Prints shell assignments: RUNTIME_ID, RUNTIME_VERSION, DEVICE_TYPE.
 """
 
 import json
+import re
 import sys
 
 FLOOR = (15, 0)
@@ -33,7 +34,12 @@ def main():
         sys.exit(f"no iPhone device type for {rt['identifier']}")
     print(f"RUNTIME_ID={rt['identifier']}")
     print(f"RUNTIME_VERSION={rt['version']}")
-    print(f"DEVICE_TYPE={phones[-1]['identifier']}")
+    # Prefer a current model: the highest-numbered plain "iPhone N" type.
+    def model_number(d):
+        m = re.fullmatch(r"iPhone (\d+)", d.get("name", ""))
+        return int(m.group(1)) if m else -1
+    phone = max(phones, key=model_number)
+    print(f"DEVICE_TYPE={phone['identifier']}")
     print(f"ALL_IOS_RUNTIMES=\"{' '.join(r['version'] for r in runtimes)}\"")
 
 

@@ -56,6 +56,10 @@ jobs:
       - name: Machine details
         run: |
           { echo "runner: ${{ runner.name }} (${{ runner.os }} ${{ runner.arch }})"; uname -a; lscpu | head -20; free -m; } > "$GITHUB_WORKSPACE/out/linux-ffi.machine.txt"
+      - name: Print result files to the log
+        if: always()
+        run: .github/scripts/print_results.sh out
+        working-directory: ${{ github.workspace }}
       - uses: actions/upload-artifact@v4
         with:
           name: m1-linux-ffi
@@ -105,6 +109,9 @@ jobs:
             mkdir -p "$GITHUB_WORKSPACE/out"
             adb shell getprop > "$GITHUB_WORKSPACE/out/android-api${{ matrix.api }}.getprop.txt"
             flutter drive --driver=test_driver/integration_test.dart --target=integration_test/m1_test.dart -d emulator-5554 --dart-define=M1_SUITES=${{ env.PROBE_SUITES }} --dart-define=M1_LABEL=android-api${{ matrix.api }}
+      - name: Print result files to the log
+        if: always()
+        run: .github/scripts/print_results.sh out
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -152,6 +159,9 @@ jobs:
         env:
           M1_OUT: ${{ github.workspace }}/out/ios-${{ matrix.pick }}.json
         run: flutter drive --driver=test_driver/integration_test.dart --target=integration_test/m1_test.dart -d ${{ steps.sim.outputs.udid }} --dart-define=M1_SUITES=${{ env.PROBE_SUITES }} --dart-define=M1_LABEL=${{ steps.sim.outputs.label }}
+      - name: Print result files to the log
+        if: always()
+        run: .github/scripts/print_results.sh out
       - uses: actions/upload-artifact@v4
         if: always()
         with:
