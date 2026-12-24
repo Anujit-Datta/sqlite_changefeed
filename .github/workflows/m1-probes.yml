@@ -27,7 +27,7 @@ concurrency:
 env:
   FLUTTER_VERSION: '3.50.4'
   PROBE_DIR: experiments/m1-device-probe
-  # Suites run on every platform.
+  # Every suite except the benchmark; the benchmark has its own jobs (E6).
   PROBE_SUITES: compat,connection,suppression,encoding,grouping
 
 jobs:
@@ -49,9 +49,9 @@ jobs:
       - run: dart analyze --fatal-infos
       - name: Decoder unit tests
         run: flutter test test/codecs_test.dart
-      - name: Probes (host)
+      - name: Probes and benchmark (host)
         env:
-          M1_SUITES: ${{ env.PROBE_SUITES }}
+          M1_SUITES: ${{ env.PROBE_SUITES }},bench
           M1_LABEL: linux-ffi
           M1_OUT: ${{ github.workspace }}/out/linux-ffi.json
         run: flutter test test/host_ffi_test.dart
@@ -119,6 +119,52 @@ jobs:
         if: always()
         with:
           name: m1-android-api${{ matrix.api }}
+          path: out/
+          if-no-files-found: warn
+
+  android-bench:
+    name: Android API 34 / sqflite / benchmark (profile mode)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+      - run: flutter pub get
+        working-directory: ${{ env.PROBE_DIR }}
+      - name: Run the benchmark on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          M1_OUT: ${{ github.workspace }}/out/android-api34-bench.json
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          working-directory: ${{ env.PROBE_DIR }}
+          script: |
+            mkdir -p "$GITHUB_WORKSPACE/out"
+            adb shell getprop > "$GITHUB_WORKSPACE/out/android-api34-bench.getprop.txt"
+            flutter drive --profile --driver=test_driver/integration_test.dart --target=integration_test/m1_test.dart -d emulator-5554 --dart-define=M1_SUITES=bench --dart-define=M1_LABEL=android-api34-bench-profile
+      - name: Print result files to the log
+        if: always()
+        run: .github/scripts/print_results.sh out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m1-android-api34-bench
           path: out/
           if-no-files-found: warn
 
