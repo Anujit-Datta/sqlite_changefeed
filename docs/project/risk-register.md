@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Status** | Maintained from M0 onward |
-| **Date** | 2026-12-17 |
+| **Date** | 2026-12-17, updated 2026-12-24 with M1 results |
 
 Likelihood and impact use **L**ow, **M**edium, **H**igh. "Validated" means a
 mitigation has evidence behind it; today no mitigation is validated on a
@@ -15,9 +15,9 @@ target platform.
 | R-02 | Write amplification and log growth | Slower writes, larger database | H | M | Payload policies, compaction, benchmarks before claims (NFR-005, NFR-006) | Agent, M1 | Indicative only (P15) |
 | R-03 | Primary-key changes mishandled | Consumers apply an update to the wrong row | L | H | `previousKey` field (ADR-0004); consumer guidance | Agent, M2 | No |
 | R-04 | Trigger or table name collisions | Breaks app triggers or product install | L | M | Reserved `_cf_` prefix, ownership records, `name_conflict` error (ADR-0007) | Agent, M2 | No |
-| R-05 | Adapter cannot configure every connection | `recursive_triggers` off somewhere, REPLACE gap | M | M | Adapter reports what it controls; DX-007 warning (ADR-0008) | Agent, M1 (Q-02) | No |
-| R-06 | Enabling recursive triggers changes app trigger behaviour | App triggers that write to their own table start to recurse | L | H | Opt-out; documentation; owner decision D-04 (on by default, 2026-12-23) | Owner | No |
-| R-07 | Schema drift | New or changed columns not captured, stale payload keys, blocked migrations | H | H | Migration helper, fingerprints, `doctor` (FR-021, FR-023); probes P12, P13 | Agent, M2 | Host probe only |
+| R-05 | Adapter cannot configure every connection | `recursive_triggers` off somewhere, REPLACE gap | M | M | Set the pragma in `onConfigure`; adapter reports what it controls; DX-007 warning (ADR-0008) | Agent, M3 | M1: works for the adapter's `Database`; a second `Database` is not covered (C05) |
+| R-06 | Enabling recursive triggers changes app trigger behaviour | App triggers that write to their own table start to recurse | L | H | Opt-out; documentation; owner decision D-04 (on by default, 2026-12-23) | Owner | Risk confirmed in M1 (C08) |
+| R-07 | Schema drift | New or changed columns not captured, stale payload keys, blocked migrations | H | H | Migration helper, fingerprints, `doctor` (FR-021, FR-023); probes P12, P13 | Agent, M2 | M1 probes on every target; see R-23 |
 | R-08 | Unsafe automatic edits by the CLI | Broken app code | M | H | Dry run, checksums, backups, explicit apply (FR-032, FR-033) | Agent, M4 | No |
 | R-09 | BLOB and large values | Capture aborts writes (P10) or bloats log | M | H | Explicit encoding, size limit marker (FR-012, ADR-0012) | Agent, M1 | Host probe only |
 | R-10 | Remote-apply suppression flaw | Echo loops, or local writes not captured | M | H | Transaction-scoped flag; concurrency test (FR-024) | Agent, M1 | No |
@@ -30,6 +30,7 @@ target platform.
 | R-17 | Name or trademark conflict | Forced rename after publication | L | M | Trademark search before first publish; pub.dev re-check | Owner | Partially (pub.dev names free on 2026-12-17) |
 | R-18 | Premature native code | Build complexity without benefit | L | L | No Rust in core (ADR-0011) | — | — |
 | R-19 | Encoding correctness | Values decoded with wrong type or precision | M | H | Choose encoding on evidence (ADR-0012); property tests | Agent, M1 | Host probe only (P16) |
-| R-20 | Platform SQLite fragmentation | Old or OEM-modified SQLite behaves differently | M | H | SQL feature floor (COMP-010); emulator matrix; device probes (Q-04) | Agent, M1 | No |
+| R-20 | Platform SQLite fragmentation | Old or OEM-modified SQLite behaves differently | M | H | SQL feature floor (COMP-010); emulator matrix; device probes (Q-04) | Agent, M1 | Emulators and simulators in M1; physical and OEM devices open (Q-04) |
 | R-21 | Event semantics misunderstood | Consumers assume latest-state when log is mutation-based, or the reverse | M | M | Explicit semantics in the event model; tests of repeated updates | Agent, M2 | No |
 | R-22 | Single-maintainer project | Slow reviews, bus factor | M | M | Small PRs, clear docs, CI gates | Owner | — |
+| R-23 | `DROP COLUMN` does not protect capture triggers on Android 14+ and iOS | With `legacy_alter_table` on by default, dropping a captured column succeeds and the app's next write to the table fails (M1, P12) | M | H | Migration helper drops or regenerates triggers before schema changes; install and `doctor` self-test (proposal D-14) | Agent, M2 | Found in M1 |
