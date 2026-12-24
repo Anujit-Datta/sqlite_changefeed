@@ -67,5 +67,5 @@ product does not override the app's busy settings; product operations
 
 | ID | Question |
 |---|---|
-| Q-02 | Does sqflite use more than one native connection per `Database` in any configuration, and can the adapter configure all of them? |
+| Q-02 | Does sqflite use more than one native connection per `Database` in any configuration, and can the adapter configure all of them? **Answered in M1:** one connection per `Database`, except that `androidWalEnabled` lets Android use pooled readers ([results](../testing/compatibility-results.md#6-q-02-connection-model-and-recursive_triggers-e3)). |
 | Q-05 | How should transaction grouping (FR-025) be implemented without a transaction identifier from SQLite? Candidate: a counter in `_cf_context` incremented by the adapter at the start of each write transaction it runs, with `NULL` for writes from other code. |
