@@ -55,6 +55,13 @@ Each document (`schema: sqlite_changefeed.m1-results/1`) holds:
 - `results`: one entry per suite, each a list of observations with `id`,
   `question`, `reference`, `observed`, optional `error`, and `elapsed_ms`.
 
-Committed raw results are in [`results/`](results/), with
-[`results/RUNS.md`](results/RUNS.md) recording the workflow run and commit
-that produced each file.
+Committed raw results are in [`results/`](results/), one directory per
+experiment group, each with a `PROVENANCE.md` recording the workflow run,
+job and SHA-256 of every file.
+
+## Tools
+
+| Script | Purpose |
+|---|---|
+| [`tool/extract_from_log.py`](tool/extract_from_log.py) | Decodes the result files a CI job printed to its log and checks their SHA-256 |
+| [`tool/summarize.py`](tool/summarize.py) | Prints one Markdown table per probe across several result files |

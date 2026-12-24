@@ -1,0 +1,570 @@
+{
+  "schema": "sqlite_changefeed.m1-results/1",
+  "started_utc": "2026-12-24T15:33:57.439091Z",
+  "finished_utc": "2026-12-24T15:34:01.825553Z",
+  "environment": {
+    "labels": {
+      "label": "android-api30",
+      "options": ""
+    },
+    "adapter": "sqflite",
+    "pinned_packages": {
+      "sqflite": "2.4.8",
+      "sqflite_common_ffi": "2.4.8"
+    },
+    "dart_version": "3.14.4 (stable) (Tue Dec 15 00:00:34 2026 -0800) on \"android_x64\"",
+    "os": "android",
+    "os_version": "sdk_gphone_x86_64-userdebug 11 RSR1.240422.006 12134477 dev-keys",
+    "processors": 2,
+    "android_sdk_int": "30",
+    "sqlite_version": "3.28.0",
+    "sqlite_source_id": "2020-05-06 18:46:38 b2325a6e1cfa19e9fd533c1f7dacfc8e5aa4f2e111fa066a5c7d3040418falt2",
+    "compile_options": [],
+    "defaults": {
+      "journal_mode": "truncate",
+      "synchronous": 2,
+      "page_size": 4096,
+      "foreign_keys": 0,
+      "recursive_triggers": 0,
+      "legacy_alter_table": 1,
+      "busy_timeout": 2500
+    },
+    "databases_path": "/data/user/0/org.sqlitechangefeed.experiments.m1_probe/databases"
+  },
+  "suites_run": [
+    "compat",
+    "connection"
+  ],
+  "suites_not_in_this_revision": [],
+  "results": [
+    {
+      "suite": "compat",
+      "observations": [
+        {
+          "id": "F01",
+          "question": "SQLite library version",
+          "reference": "sqlite.org/lang_corefunc.html#sqlite_version",
+          "observed": "3.28.0",
+          "elapsed_ms": 3
+        },
+        {
+          "id": "F02",
+          "question": "Is json_object() available? (Q-01)",
+          "reference": "sqlite.org/json1.html",
+          "observed": null,
+          "error": "DatabaseException(no such function: json_object (code 1 SQLITE_ERROR): , while compiling: SELECT json_object('a', 1, 'b', 'x')) sql 'SELECT json_object('a', 1, 'b', 'x')' args []",
+          "elapsed_ms": 10
+        },
+        {
+          "id": "F03",
+          "question": "Is json_array() available? (Q-01)",
+          "reference": "sqlite.org/json1.html",
+          "observed": null,
+          "error": "DatabaseException(no such function: json_array (code 1 SQLITE_ERROR): , while compiling: SELECT json_array(1, 'a', NULL)) sql 'SELECT json_array(1, 'a', NULL)' args []",
+          "elapsed_ms": 3
+        },
+        {
+          "id": "F04",
+          "question": "Is json_valid() available?",
+          "reference": "sqlite.org/json1.html",
+          "observed": null,
+          "error": "DatabaseException(no such function: json_valid (code 1 SQLITE_ERROR): , while compiling: SELECT json_valid('[1]')) sql 'SELECT json_valid('[1]')' args []",
+          "elapsed_ms": 2
+        },
+        {
+          "id": "F05",
+          "question": "Is the ->> operator available? (3.38.0)",
+          "reference": "sqlite.org/json1.html#jptr",
+          "observed": null,
+          "error": "DatabaseException(near \">>\": syntax error (code 1 SQLITE_ERROR): , while compiling: SELECT json('{\"a\":1}') ->> '$.a') sql 'SELECT json('{\"a\":1}') ->> '$.a'' args []",
+          "elapsed_ms": 1
+        },
+        {
+          "id": "F06",
+          "question": "Is printf() available?",
+          "reference": "sqlite.org/printf.html",
+          "observed": "7-x",
+          "elapsed_ms": 1
+        },
+        {
+          "id": "F07",
+          "question": "Is iif() available? (3.32.0)",
+          "reference": "sqlite.org/lang_corefunc.html#iif",
+          "observed": null,
+          "error": "DatabaseException(no such function: iif (code 1 SQLITE_ERROR): , while compiling: SELECT iif(1, 'y', 'n')) sql 'SELECT iif(1, 'y', 'n')' args []",
+          "elapsed_ms": 1
+        },
+        {
+          "id": "F08",
+          "question": "Is unixepoch() available? (3.38.0)",
+          "reference": "sqlite.org/lang_datefunc.html",
+          "observed": null,
+          "error": "DatabaseException(no such function: unixepoch (code 1 SQLITE_ERROR): , while compiling: SELECT unixepoch('2026-01-01')) sql 'SELECT unixepoch('2026-01-01')' args []",
+          "elapsed_ms": 1
+        },
+        {
+          "id": "F09",
+          "question": "Are window functions available? (3.25.0)",
+          "reference": "sqlite.org/windowfunctions.html",
+          "observed": 3,
+          "elapsed_ms": 4
+        },
+        {
+          "id": "F10",
+          "question": "quote(), hex() and typeof() basics",
+          "reference": "sqlite.org/lang_corefunc.html",
+          "observed": "1|00FF|real",
+          "elapsed_ms": 3
+        },
+        {
+          "id": "F11",
+          "question": "Is UPSERT available? (3.24.0)",
+          "reference": "sqlite.org/lang_upsert.html",
+          "observed": 2,
+          "elapsed_ms": 23
+        },
+        {
+          "id": "F12",
+          "question": "Is RETURNING available? (3.35.0)",
+          "reference": "sqlite.org/lang_returning.html",
+          "observed": null,
+          "error": "DatabaseException(near \"RETURNING\": syntax error (code 1 SQLITE_ERROR): , while compiling: INSERT INTO ret(v) VALUES ('a') RETURNING id) sql 'INSERT INTO ret(v) VALUES ('a') RETURNING id' args []",
+          "elapsed_ms": 11
+        },
+        {
+          "id": "F13",
+          "question": "Is ALTER TABLE RENAME COLUMN available? (3.25.0)",
+          "reference": "sqlite.org/lang_altertable.html",
+          "observed": "CREATE TABLE ren(b INTEGER)",
+          "elapsed_ms": 20
+        },
+        {
+          "id": "F14",
+          "question": "Is ALTER TABLE DROP COLUMN available? (3.35.0)",
+          "reference": "sqlite.org/lang_altertable.html",
+          "observed": null,
+          "error": "DatabaseException(near \"DROP\": syntax error (code 1 SQLITE_ERROR): , while compiling: ALTER TABLE dropc DROP COLUMN b) sql 'ALTER TABLE dropc DROP COLUMN b' args []",
+          "elapsed_ms": 11
+        },
+        {
+          "id": "F15",
+          "question": "Are STRICT tables available? (3.37.0)",
+          "reference": "sqlite.org/stricttables.html",
+          "observed": null,
+          "error": "DatabaseException(near \"STRICT\": syntax error (code 1 SQLITE_ERROR): , while compiling: CREATE TABLE st(a INTEGER) STRICT) sql 'CREATE TABLE st(a INTEGER) STRICT' args []",
+          "elapsed_ms": 3
+        },
+        {
+          "id": "F16",
+          "question": "Which json functions does PRAGMA function_list report?",
+          "reference": "sqlite.org/pragma.html#pragma_function_list",
+          "observed": [],
+          "elapsed_ms": 9
+        },
+        {
+          "id": "F17",
+          "question": "A trigger that calls an unknown function: does CREATE TRIGGER fail, or does the application write fail later?",
+          "reference": "sqlite.org/lang_createtrigger.html",
+          "observed": {
+            "create_trigger": "created",
+            "app_write": "error: DatabaseException(no such function: cf_no_such_function (code 1 SQLITE_ERROR): , while compiling: INSERT INTO fnt VALUES (1)) sql 'INSERT INTO fnt VALUES (1)' args []",
+            "rows_in_table": 0
+          },
+          "elapsed_ms": 27
+        },
+        {
+          "id": "P01",
+          "question": "AFTER INSERT/UPDATE/DELETE triggers capture each row change",
+          "reference": "sqlite.org/lang_createtrigger.html",
+          "observed": [
+            "I",
+            "U",
+            "D"
+          ],
+          "elapsed_ms": 75
+        },
+        {
+          "id": "P02",
+          "question": "Rolled-back transaction leaves neither row nor event",
+          "reference": "sqlite.org/lang_transaction.html",
+          "observed": {
+            "rows": 0,
+            "events": 0
+          },
+          "elapsed_ms": 70
+        },
+        {
+          "id": "P03",
+          "question": "ROLLBACK TO savepoint removes only that savepoint's events",
+          "reference": "sqlite.org/lang_savepoint.html",
+          "observed": [
+            "1"
+          ],
+          "elapsed_ms": 62
+        },
+        {
+          "id": "P04-OFF",
+          "question": "INSERT OR REPLACE deleting a conflicting row, recursive_triggers=OFF",
+          "reference": "sqlite.org/lang_conflict.html (REPLACE)",
+          "observed": {
+            "pragma_read_back": 0,
+            "events": [
+              "I:1",
+              "I:2"
+            ]
+          },
+          "elapsed_ms": 77
+        },
+        {
+          "id": "P04-ON",
+          "question": "INSERT OR REPLACE deleting a conflicting row, recursive_triggers=ON",
+          "reference": "sqlite.org/lang_conflict.html (REPLACE)",
+          "observed": {
+            "pragma_read_back": 1,
+            "events": [
+              "I:1",
+              "D:1",
+              "I:2"
+            ]
+          },
+          "elapsed_ms": 52
+        },
+        {
+          "id": "P05",
+          "question": "UPSERT (ON CONFLICT DO UPDATE) is captured as I then U",
+          "reference": "sqlite.org/lang_upsert.html",
+          "observed": [
+            "I",
+            "U"
+          ],
+          "elapsed_ms": 71
+        },
+        {
+          "id": "P06",
+          "question": "WITHOUT ROWID table with composite key is captured by triggers",
+          "reference": "sqlite.org/withoutrowid.html",
+          "observed": [
+            [
+              "stock",
+              "I",
+              "'dhaka','kbd'"
+            ],
+            [
+              "stock",
+              "U",
+              "'dhaka','kbd'"
+            ]
+          ],
+          "elapsed_ms": 129
+        },
+        {
+          "id": "P07",
+          "question": "DELETE without WHERE on a table with triggers emits one event per row",
+          "reference": "sqlite.org/lang_delete.html (truncate optimization)",
+          "observed": 5,
+          "elapsed_ms": 90
+        },
+        {
+          "id": "P08",
+          "question": "Write through a second connection (no app code involved) is captured",
+          "reference": "sqlite.org/lang_createtrigger.html",
+          "observed": [
+            "7"
+          ],
+          "elapsed_ms": 75
+        },
+        {
+          "id": "P09",
+          "question": "TEMP trigger fires only for the connection that created it",
+          "reference": "sqlite.org/lang_createtrigger.html (TEMP triggers)",
+          "observed": [
+            "2"
+          ],
+          "elapsed_ms": 57
+        },
+        {
+          "id": "P10",
+          "question": "json_object() with a BLOB argument, and with hex()",
+          "reference": "sqlite.org/json1.html (json_object)",
+          "observed": {
+            "raw_blob": "error: DatabaseException(no such function: json_object (code 1 SQLITE_ERROR): , while compiling: SELECT json_object('b', x'00ff')) sql 'SELECT json_object('b', x'00ff')' args []",
+            "hex_encoded": "error: DatabaseException(no such function: json_object (code 1 SQLITE_ERROR): , while compiling: SELECT json_object('b', hex(x'00ff'))) sql 'SELECT json_object('b', hex(x'00ff'))' args []"
+          },
+          "elapsed_ms": 34
+        },
+        {
+          "id": "P11",
+          "question": "UPDATE that changes nothing fires the trigger unless a WHEN clause filters it",
+          "reference": "sqlite.org/lang_createtrigger.html (WHEN)",
+          "observed": {
+            "unfiltered_events": 1,
+            "filtered_events": 0
+          },
+          "elapsed_ms": 88
+        },
+        {
+          "id": "P12",
+          "question": "ALTER TABLE DROP COLUMN on a column referenced by a capture trigger, and the next application write",
+          "reference": "sqlite.org/lang_altertable.html (DROP COLUMN)",
+          "observed": {
+            "drop_column": "error: DatabaseException(near \"DROP\": syntax error (code 1 SQLITE_ERROR): , while compiling: ALTER TABLE items DROP COLUMN qty) sql 'ALTER TABLE items DROP COLUMN qty' args []",
+            "legacy_alter_table": 1,
+            "next_app_write": "write succeeded",
+            "events": [
+              "I"
+            ]
+          },
+          "elapsed_ms": 82
+        },
+        {
+          "id": "P13",
+          "question": "RENAME COLUMN rewrites column references inside trigger bodies",
+          "reference": "sqlite.org/lang_altertable.html (RENAME COLUMN)",
+          "observed": {
+            "new_name_in_body": true,
+            "old_name_in_body": false
+          },
+          "elapsed_ms": 106
+        },
+        {
+          "id": "P14-rowid",
+          "question": "Next sequence after deleting the newest entries (rowid)",
+          "reference": "sqlite.org/autoinc.html",
+          "observed": 2,
+          "elapsed_ms": 150
+        },
+        {
+          "id": "P14-autoincrement",
+          "question": "Next sequence after deleting the newest entries (autoincrement)",
+          "reference": "sqlite.org/autoinc.html",
+          "observed": 4,
+          "elapsed_ms": 163
+        },
+        {
+          "id": "P16",
+          "question": "quote() keeps storage classes distinct (detailed round-trip tests are in E5)",
+          "reference": "sqlite.org/lang_corefunc.html (quote)",
+          "observed": [
+            1,
+            "'1'",
+            "X'00FF'",
+            "NULL",
+            "'it''s'"
+          ],
+          "elapsed_ms": 120
+        }
+      ]
+    },
+    {
+      "suite": "connection",
+      "observations": [
+        {
+          "id": "C01",
+          "question": "Does recursive_triggers stay ON across ordinary calls, a transaction, a batch and 50 queries on one Database?",
+          "reference": "sqlite.org/pragma.html#pragma_recursive_triggers",
+          "observed": {
+            "readings": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              "[[{recursive_triggers: 1}]]"
+            ],
+            "replace_events": [
+              "I:10",
+              "D:10",
+              "I:11"
+            ]
+          },
+          "elapsed_ms": 743
+        },
+        {
+          "id": "C02",
+          "question": "Do 20 concurrent queries on one Database all see the setting (would reveal a pool of native connections)?",
+          "reference": "ADR-0008; sqflite connection model",
+          "observed": {
+            "rollback_journal": [
+              1
+            ],
+            "journal_mode_after_set": "wal",
+            "wal": [
+              1
+            ]
+          },
+          "elapsed_ms": 375
+        },
+        {
+          "id": "C03",
+          "question": "Is the setting applied through onConfigure, and does it survive close and reopen?",
+          "reference": "sqflite OpenDatabaseOptions.onConfigure",
+          "observed": {
+            "via_onConfigure": 1,
+            "replace_events": [
+              "I:20",
+              "D:20",
+              "I:21"
+            ],
+            "after_reopen_without_onConfigure": 0
+          },
+          "elapsed_ms": 189
+        },
+        {
+          "id": "C04",
+          "question": "Does opening the same path twice with singleInstance: true return the same Database object?",
+          "reference": "sqflite openDatabase singleInstance",
+          "observed": {
+            "identical": true,
+            "pragma_on_second_handle": 1
+          },
+          "elapsed_ms": 122
+        },
+        {
+          "id": "C05",
+          "question": "A second Database opened with singleInstance: false: does it inherit the setting, and is a REPLACE delete lost there?",
+          "reference": "sqlite.org/lang_conflict.html (REPLACE); FR-013",
+          "observed": {
+            "pragma_on_first": 1,
+            "pragma_on_second": 0,
+            "replace_events_on_second": [
+              "I:30",
+              "I:31"
+            ]
+          },
+          "elapsed_ms": 90
+        },
+        {
+          "id": "C06",
+          "question": "Does setting the pragma inside a transaction take effect?",
+          "reference": "sqlite.org/pragma.html#pragma_recursive_triggers",
+          "observed": {
+            "read_inside_transaction": 1,
+            "read_after_commit": 1,
+            "replace_events": [
+              "I:40",
+              "D:40",
+              "I:41"
+            ]
+          },
+          "elapsed_ms": 53
+        },
+        {
+          "id": "C07",
+          "question": "Does db.insert(conflictAlgorithm: replace) produce the delete event when the pragma is ON?",
+          "reference": "sqflite ConflictAlgorithm.replace; FR-013",
+          "observed": [
+            "I:1",
+            "D:1",
+            "I:2"
+          ],
+          "elapsed_ms": 70
+        },
+        {
+          "id": "C08-OFF",
+          "question": "An application trigger that updates its own table: how deep does it run with recursive_triggers=OFF (risk R-06)?",
+          "reference": "sqlite.org/lang_createtrigger.html; sqlite.org/limits.html#max_trigger_depth",
+          "observed": {
+            "update": "ok",
+            "final_qty": 2,
+            "events": [
+              "I",
+              "U",
+              "U"
+            ]
+          },
+          "elapsed_ms": 90
+        },
+        {
+          "id": "C08-ON",
+          "question": "An application trigger that updates its own table: how deep does it run with recursive_triggers=ON (risk R-06)?",
+          "reference": "sqlite.org/lang_createtrigger.html; sqlite.org/limits.html#max_trigger_depth",
+          "observed": {
+            "update": "ok",
+            "final_qty": 5,
+            "events": [
+              "I",
+              "U",
+              "U",
+              "U",
+              "U",
+              "U"
+            ]
+          },
+          "elapsed_ms": 101
+        },
+        {
+          "id": "C09",
+          "question": "sqflite Android-managed WAL (androidWalEnabled: true): do queries still see the setting, and is the REPLACE delete captured?",
+          "reference": "sqflite OpenDatabaseOptionsSqflitePlugin.androidWalEnabled; Android SQLiteConnectionPool",
+          "observed": {
+            "rawQuery": {
+              "journal_mode": "wal",
+              "concurrent_reads": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "read_inside_transaction": 1,
+              "replace_events": [
+                "I:50",
+                "D:50",
+                "I:51"
+              ]
+            },
+            "onConfigure": {
+              "journal_mode": "wal",
+              "concurrent_reads": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "read_inside_transaction": 1,
+              "replace_events": [
+                "I:50",
+                "D:50",
+                "I:51"
+              ]
+            }
+          },
+          "elapsed_ms": 260
+        }
+      ]
+    }
+  ]
+}
