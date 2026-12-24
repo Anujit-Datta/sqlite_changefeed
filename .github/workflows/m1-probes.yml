@@ -28,7 +28,7 @@ env:
   FLUTTER_VERSION: '3.50.4'
   PROBE_DIR: experiments/m1-device-probe
   # Suites run on every platform.
-  PROBE_SUITES: compat,connection
+  PROBE_SUITES: compat,connection,suppression,grouping
 
 jobs:
   linux-ffi:
