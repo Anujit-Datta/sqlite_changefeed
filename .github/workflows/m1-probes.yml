@@ -91,7 +91,8 @@ jobs:
       - run: flutter pub get
         working-directory: ${{ env.PROBE_DIR }}
       - name: Build once before the emulator starts
-        run: flutter build apk --debug
+        # One retry: Gradle's plugin downloads occasionally fail on runners.
+        run: flutter build apk --debug || { sleep 30; flutter build apk --debug; }
         working-directory: ${{ env.PROBE_DIR }}
       - name: Run probes on the emulator
         uses: reactivecircus/android-emulator-runner@v2
@@ -120,17 +121,26 @@ jobs:
           if-no-files-found: warn
 
   ios:
-    name: iOS ${{ matrix.pick }} installed runtime (${{ matrix.runner }}) / sqflite
+    name: iOS ${{ matrix.pick }} runtime (${{ matrix.runner }}) / sqflite
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 75
+    timeout-minutes: 90
+    # The floor entry downloads an older runtime than the runner image ships;
+    # if Apple's download is not available it fails without failing the run.
+    continue-on-error: ${{ matrix.download != '' }}
     strategy:
       fail-fast: false
       matrix:
         include:
           - runner: macos-15
             pick: oldest
+            download: ''
           - runner: macos-latest
             pick: newest
+            download: ''
+          # Flutter 3.50's iOS floor is 15.0; GitHub's images start at 18.5.
+          - runner: macos-15
+            pick: floor
+            download: '15.5'
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
@@ -139,13 +149,16 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
       - run: flutter pub get
         working-directory: ${{ env.PROBE_DIR }}
+      - name: Download the iOS ${{ matrix.download }} simulator runtime
+        if: matrix.download != ''
+        run: xcodebuild -downloadPlatform iOS -buildVersion ${{ matrix.download }}
       - name: Create and boot a simulator
         id: sim
         run: |
           mkdir -p out
           xcodebuild -version > out/ios-${{ matrix.pick }}.xcode.txt
           xcrun simctl list runtimes -j > out/ios-${{ matrix.pick }}.runtimes.json
-          python3 .github/scripts/pick_ios_simulator.py out/ios-${{ matrix.pick }}.runtimes.json ${{ matrix.pick }} > sim.env
+          python3 .github/scripts/pick_ios_simulator.py out/ios-${{ matrix.pick }}.runtimes.json ${{ matrix.pick == 'newest' && 'newest' || 'oldest' }} > sim.env
           cat sim.env
           . ./sim.env
           UDID=$(xcrun simctl create m1-probe "$DEVICE_TYPE" "$RUNTIME_ID")
