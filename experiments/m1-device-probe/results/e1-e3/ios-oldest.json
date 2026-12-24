@@ -1,0 +1,901 @@
+{
+  "schema": "sqlite_changefeed.m1-results/1",
+  "started_utc": "2026-12-24T15:36:42.820150Z",
+  "finished_utc": "2026-12-24T15:36:48.948260Z",
+  "environment": {
+    "labels": {
+      "label": "ios-oldest-18.5",
+      "options": ""
+    },
+    "adapter": "sqflite",
+    "pinned_packages": {
+      "sqflite": "2.4.8",
+      "sqflite_common_ffi": "2.4.8"
+    },
+    "dart_version": "3.14.4 (stable) (Tue Dec 15 00:00:34 2026 -0800) on \"ios_arm64\"",
+    "os": "ios",
+    "os_version": "Version 18.5 (Build 22F77)",
+    "processors": 3,
+    "android_sdk_int": null,
+    "sqlite_version": "3.43.2",
+    "sqlite_source_id": "2023-10-10 13:08:14 1b37c146ee9ebb7acd0160c0ab1fd11017a419fa8a3187386ed8cb32b709aapl",
+    "compile_options": [
+      "ATOMIC_INTRINSICS=1",
+      "BUG_COMPATIBLE_20160819",
+      "CCCRYPT256",
+      "COMPILER=clang-17.0.0",
+      "DEFAULT_AUTOVACUUM",
+      "DEFAULT_CACHE_SIZE=128",
+      "DEFAULT_CKPTFULLFSYNC",
+      "DEFAULT_FILE_FORMAT=4",
+      "DEFAULT_JOURNAL_SIZE_LIMIT=32768",
+      "DEFAULT_LOOKASIDE=1200,40",
+      "DEFAULT_MEMSTATUS=0",
+      "DEFAULT_MMAP_SIZE=0",
+      "DEFAULT_PAGE_SIZE=4096",
+      "DEFAULT_PCACHE_INITSZ=20",
+      "DEFAULT_RECURSIVE_TRIGGERS",
+      "DEFAULT_SECTOR_SIZE=4096",
+      "DEFAULT_SYNCHRONOUS=2",
+      "DEFAULT_WAL_AUTOCHECKPOINT=1000",
+      "DEFAULT_WAL_SYNCHRONOUS=1",
+      "DEFAULT_WORKER_THREADS=0",
+      "DQS=3",
+      "ENABLE_API_ARMOR",
+      "ENABLE_BYTECODE_VTAB",
+      "ENABLE_COLUMN_METADATA",
+      "ENABLE_DBSTAT_VTAB",
+      "ENABLE_FTS3",
+      "ENABLE_FTS3_PARENTHESIS",
+      "ENABLE_FTS3_TOKENIZER",
+      "ENABLE_FTS4",
+      "ENABLE_FTS5",
+      "ENABLE_LOCKING_STYLE=1",
+      "ENABLE_MATH_FUNCTIONS",
+      "ENABLE_NORMALIZE",
+      "ENABLE_PREUPDATE_HOOK",
+      "ENABLE_RTREE",
+      "ENABLE_SESSION",
+      "ENABLE_SNAPSHOT",
+      "ENABLE_SQLLOG",
+      "ENABLE_STMT_SCANSTATUS",
+      "ENABLE_UNKNOWN_SQL_FUNCTION",
+      "ENABLE_UPDATE_DELETE_LIMIT",
+      "HAS_CODEC_RESTRICTED",
+      "HAVE_ISNAN",
+      "MALLOC_SOFT_LIMIT=1024",
+      "MAX_ATTACHED=10",
+      "MAX_COLUMN=2000",
+      "MAX_COMPOUND_SELECT=500",
+      "MAX_DEFAULT_PAGE_SIZE=8192",
+      "MAX_EXPR_DEPTH=1000",
+      "MAX_FUNCTION_ARG=127",
+      "MAX_LENGTH=2147483645",
+      "MAX_LIKE_PATTERN_LENGTH=50000",
+      "MAX_MMAP_SIZE=20971520",
+      "MAX_PAGE_COUNT=1073741823",
+      "MAX_PAGE_SIZE=65536",
+      "MAX_SQL_LENGTH=1000000000",
+      "MAX_TRIGGER_DEPTH=1000",
+      "MAX_VARIABLE_NUMBER=500000",
+      "MAX_VDBE_OP=250000000",
+      "MAX_WORKER_THREADS=8",
+      "MUTEX_UNFAIR",
+      "OMIT_AUTORESET",
+      "OMIT_LOAD_EXTENSION",
+      "STMTJRNL_SPILL=131072",
+      "SUBSTR_COMPATIBILITY",
+      "SYSTEM_MALLOC",
+      "TEMP_STORE=1",
+      "THREADSAFE=2",
+      "USE_URI"
+    ],
+    "defaults": {
+      "journal_mode": "delete",
+      "synchronous": 2,
+      "page_size": 4096,
+      "foreign_keys": 0,
+      "recursive_triggers": 0,
+      "legacy_alter_table": 1,
+      "busy_timeout": 0
+    },
+    "databases_path": "/Users/runner/Library/Developer/CoreSimulator/Devices/D111ED54-1601-45AF-9B8E-11453EFACC97/data/Containers/Data/Application/9917D5E9-BC10-44B8-A6DF-0898E9A15023/Documents"
+  },
+  "suites_run": [
+    "compat",
+    "connection",
+    "suppression",
+    "grouping"
+  ],
+  "suites_not_in_this_revision": [],
+  "results": [
+    {
+      "suite": "compat",
+      "observations": [
+        {
+          "id": "F01",
+          "question": "SQLite library version",
+          "reference": "sqlite.org/lang_corefunc.html#sqlite_version",
+          "observed": "3.43.2",
+          "elapsed_ms": 6
+        },
+        {
+          "id": "F02",
+          "question": "Is json_object() available? (Q-01)",
+          "reference": "sqlite.org/json1.html",
+          "observed": "{\"a\":1,\"b\":\"x\"}",
+          "elapsed_ms": 4
+        },
+        {
+          "id": "F03",
+          "question": "Is json_array() available? (Q-01)",
+          "reference": "sqlite.org/json1.html",
+          "observed": "[1,\"a\",null]",
+          "elapsed_ms": 1
+        },
+        {
+          "id": "F04",
+          "question": "Is json_valid() available?",
+          "reference": "sqlite.org/json1.html",
+          "observed": 1,
+          "elapsed_ms": 1
+        },
+        {
+          "id": "F05",
+          "question": "Is the ->> operator available? (3.38.0)",
+          "reference": "sqlite.org/json1.html#jptr",
+          "observed": 1,
+          "elapsed_ms": 1
+        },
+        {
+          "id": "F06",
+          "question": "Is printf() available?",
+          "reference": "sqlite.org/printf.html",
+          "observed": "7-x",
+          "elapsed_ms": 0
+        },
+        {
+          "id": "F07",
+          "question": "Is iif() available? (3.32.0)",
+          "reference": "sqlite.org/lang_corefunc.html#iif",
+          "observed": "y",
+          "elapsed_ms": 0
+        },
+        {
+          "id": "F08",
+          "question": "Is unixepoch() available? (3.38.0)",
+          "reference": "sqlite.org/lang_datefunc.html",
+          "observed": 1767225600,
+          "elapsed_ms": 0
+        },
+        {
+          "id": "F09",
+          "question": "Are window functions available? (3.25.0)",
+          "reference": "sqlite.org/windowfunctions.html",
+          "observed": 3,
+          "elapsed_ms": 0
+        },
+        {
+          "id": "F10",
+          "question": "quote(), hex() and typeof() basics",
+          "reference": "sqlite.org/lang_corefunc.html",
+          "observed": "1|00FF|real",
+          "elapsed_ms": 0
+        },
+        {
+          "id": "F11",
+          "question": "Is UPSERT available? (3.24.0)",
+          "reference": "sqlite.org/lang_upsert.html",
+          "observed": 2,
+          "elapsed_ms": 84
+        },
+        {
+          "id": "F12",
+          "question": "Is RETURNING available? (3.35.0)",
+          "reference": "sqlite.org/lang_returning.html",
+          "observed": [
+            {
+              "id": 1
+            }
+          ],
+          "elapsed_ms": 14
+        },
+        {
+          "id": "F13",
+          "question": "Is ALTER TABLE RENAME COLUMN available? (3.25.0)",
+          "reference": "sqlite.org/lang_altertable.html",
+          "observed": "CREATE TABLE ren(b INTEGER)",
+          "elapsed_ms": 22
+        },
+        {
+          "id": "F14",
+          "question": "Is ALTER TABLE DROP COLUMN available? (3.35.0)",
+          "reference": "sqlite.org/lang_altertable.html",
+          "observed": "CREATE TABLE dropc(a INTEGER)",
+          "elapsed_ms": 14
+        },
+        {
+          "id": "F15",
+          "question": "Are STRICT tables available? (3.37.0)",
+          "reference": "sqlite.org/stricttables.html",
+          "observed": "created",
+          "elapsed_ms": 5
+        },
+        {
+          "id": "F16",
+          "question": "Which json functions does PRAGMA function_list report?",
+          "reference": "sqlite.org/pragma.html#pragma_function_list",
+          "observed": [
+            "json",
+            "json_array",
+            "json_array_length",
+            "json_error_position",
+            "json_extract",
+            "json_group_array",
+            "json_group_object",
+            "json_insert",
+            "json_object",
+            "json_patch",
+            "json_quote",
+            "json_remove",
+            "json_replace",
+            "json_set",
+            "json_type",
+            "json_valid"
+          ],
+          "elapsed_ms": 8
+        },
+        {
+          "id": "F17",
+          "question": "A trigger that calls an unknown function: does CREATE TRIGGER fail, or does the application write fail later?",
+          "reference": "sqlite.org/lang_createtrigger.html",
+          "observed": {
+            "create_trigger": "created",
+            "app_write": "error: DatabaseException(Error Domain=SqfliteDarwinDatabase Code=1 \"no such function: cf_no_such_function\" UserInfo={NSLocalizedDescription=no such function: cf_no_such_function}) sql 'INSERT INTO fnt VALUES (1)' args []",
+            "rows_in_table": 0
+          },
+          "elapsed_ms": 24
+        },
+        {
+          "id": "P01",
+          "question": "AFTER INSERT/UPDATE/DELETE triggers capture each row change",
+          "reference": "sqlite.org/lang_createtrigger.html",
+          "observed": [
+            "I",
+            "U",
+            "D"
+          ],
+          "elapsed_ms": 119
+        },
+        {
+          "id": "P02",
+          "question": "Rolled-back transaction leaves neither row nor event",
+          "reference": "sqlite.org/lang_transaction.html",
+          "observed": {
+            "rows": 0,
+            "events": 0
+          },
+          "elapsed_ms": 31
+        },
+        {
+          "id": "P03",
+          "question": "ROLLBACK TO savepoint removes only that savepoint's events",
+          "reference": "sqlite.org/lang_savepoint.html",
+          "observed": [
+            "1"
+          ],
+          "elapsed_ms": 26
+        },
+        {
+          "id": "P04-OFF",
+          "question": "INSERT OR REPLACE deleting a conflicting row, recursive_triggers=OFF",
+          "reference": "sqlite.org/lang_conflict.html (REPLACE)",
+          "observed": {
+            "pragma_read_back": 0,
+            "events": [
+              "I:1",
+              "I:2"
+            ]
+          },
+          "elapsed_ms": 23
+        },
+        {
+          "id": "P04-ON",
+          "question": "INSERT OR REPLACE deleting a conflicting row, recursive_triggers=ON",
+          "reference": "sqlite.org/lang_conflict.html (REPLACE)",
+          "observed": {
+            "pragma_read_back": 1,
+            "events": [
+              "I:1",
+              "D:1",
+              "I:2"
+            ]
+          },
+          "elapsed_ms": 18
+        },
+        {
+          "id": "P05",
+          "question": "UPSERT (ON CONFLICT DO UPDATE) is captured as I then U",
+          "reference": "sqlite.org/lang_upsert.html",
+          "observed": [
+            "I",
+            "U"
+          ],
+          "elapsed_ms": 21
+        },
+        {
+          "id": "P06",
+          "question": "WITHOUT ROWID table with composite key is captured by triggers",
+          "reference": "sqlite.org/withoutrowid.html",
+          "observed": [
+            [
+              "stock",
+              "I",
+              "'dhaka','kbd'"
+            ],
+            [
+              "stock",
+              "U",
+              "'dhaka','kbd'"
+            ]
+          ],
+          "elapsed_ms": 28
+        },
+        {
+          "id": "P07",
+          "question": "DELETE without WHERE on a table with triggers emits one event per row",
+          "reference": "sqlite.org/lang_delete.html (truncate optimization)",
+          "observed": 5,
+          "elapsed_ms": 49
+        },
+        {
+          "id": "P08",
+          "question": "Write through a second connection (no app code involved) is captured",
+          "reference": "sqlite.org/lang_createtrigger.html",
+          "observed": [
+            "7"
+          ],
+          "elapsed_ms": 29
+        },
+        {
+          "id": "P09",
+          "question": "TEMP trigger fires only for the connection that created it",
+          "reference": "sqlite.org/lang_createtrigger.html (TEMP triggers)",
+          "observed": [
+            "2"
+          ],
+          "elapsed_ms": 21
+        },
+        {
+          "id": "P10",
+          "question": "json_object() with a BLOB argument, and with hex()",
+          "reference": "sqlite.org/json1.html (json_object)",
+          "observed": {
+            "raw_blob": "error: DatabaseException(Error Domain=SqfliteDarwinDatabase Code=1 \"JSON cannot hold BLOB values\" UserInfo={NSLocalizedDescription=JSON cannot hold BLOB values}) sql 'SELECT json_object('b', x'00ff')' args []",
+            "hex_encoded": "{\"b\":\"00FF\"}"
+          },
+          "elapsed_ms": 3
+        },
+        {
+          "id": "P11",
+          "question": "UPDATE that changes nothing fires the trigger unless a WHEN clause filters it",
+          "reference": "sqlite.org/lang_createtrigger.html (WHEN)",
+          "observed": {
+            "unfiltered_events": 1,
+            "filtered_events": 0
+          },
+          "elapsed_ms": 41
+        },
+        {
+          "id": "P12",
+          "question": "ALTER TABLE DROP COLUMN on a column referenced by a capture trigger, and the next application write",
+          "reference": "sqlite.org/lang_altertable.html (DROP COLUMN)",
+          "observed": {
+            "drop_column": "succeeded",
+            "legacy_alter_table": 1,
+            "next_app_write": "error: DatabaseException(Error Domain=SqfliteDarwinDatabase Code=1 \"no such column: NEW.qty\" UserInfo={NSLocalizedDescription=no such column: NEW.qty}) sql 'INSERT INTO items(id, name) VALUES (1, 'after-drop')' args []",
+            "events": []
+          },
+          "elapsed_ms": 33
+        },
+        {
+          "id": "P13",
+          "question": "RENAME COLUMN rewrites column references inside trigger bodies",
+          "reference": "sqlite.org/lang_altertable.html (RENAME COLUMN)",
+          "observed": {
+            "new_name_in_body": true,
+            "old_name_in_body": false
+          },
+          "elapsed_ms": 20
+        },
+        {
+          "id": "P14-rowid",
+          "question": "Next sequence after deleting the newest entries (rowid)",
+          "reference": "sqlite.org/autoinc.html",
+          "observed": 2,
+          "elapsed_ms": 9
+        },
+        {
+          "id": "P14-autoincrement",
+          "question": "Next sequence after deleting the newest entries (autoincrement)",
+          "reference": "sqlite.org/autoinc.html",
+          "observed": 4,
+          "elapsed_ms": 7
+        },
+        {
+          "id": "P16",
+          "question": "quote() keeps storage classes distinct (detailed round-trip tests are in E5)",
+          "reference": "sqlite.org/lang_corefunc.html (quote)",
+          "observed": [
+            "1",
+            "'1'",
+            "X'00FF'",
+            "NULL",
+            "'it''s'"
+          ],
+          "elapsed_ms": 2
+        }
+      ]
+    },
+    {
+      "suite": "connection",
+      "observations": [
+        {
+          "id": "C01",
+          "question": "Does recursive_triggers stay ON across ordinary calls, a transaction, a batch and 50 queries on one Database?",
+          "reference": "sqlite.org/pragma.html#pragma_recursive_triggers",
+          "observed": {
+            "readings": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              "[[{recursive_triggers: 1}]]"
+            ],
+            "replace_events": [
+              "I:10",
+              "D:10",
+              "I:11"
+            ]
+          },
+          "elapsed_ms": 33
+        },
+        {
+          "id": "C02",
+          "question": "Do 20 concurrent queries on one Database all see the setting (would reveal a pool of native connections)?",
+          "reference": "ADR-0008; sqflite connection model",
+          "observed": {
+            "rollback_journal": [
+              1
+            ],
+            "journal_mode_after_set": "wal",
+            "wal": [
+              1
+            ]
+          },
+          "elapsed_ms": 28
+        },
+        {
+          "id": "C03",
+          "question": "Is the setting applied through onConfigure, and does it survive close and reopen?",
+          "reference": "sqflite OpenDatabaseOptions.onConfigure",
+          "observed": {
+            "via_onConfigure": 1,
+            "replace_events": [
+              "I:20",
+              "D:20",
+              "I:21"
+            ],
+            "after_reopen_without_onConfigure": 0
+          },
+          "elapsed_ms": 23
+        },
+        {
+          "id": "C04",
+          "question": "Does opening the same path twice with singleInstance: true return the same Database object?",
+          "reference": "sqflite openDatabase singleInstance",
+          "observed": {
+            "identical": true,
+            "pragma_on_second_handle": 1
+          },
+          "elapsed_ms": 11
+        },
+        {
+          "id": "C05",
+          "question": "A second Database opened with singleInstance: false: does it inherit the setting, and is a REPLACE delete lost there?",
+          "reference": "sqlite.org/lang_conflict.html (REPLACE); FR-013",
+          "observed": {
+            "pragma_on_first": 1,
+            "pragma_on_second": 0,
+            "replace_events_on_second": [
+              "I:30",
+              "I:31"
+            ]
+          },
+          "elapsed_ms": 26
+        },
+        {
+          "id": "C06",
+          "question": "Does setting the pragma inside a transaction take effect?",
+          "reference": "sqlite.org/pragma.html#pragma_recursive_triggers",
+          "observed": {
+            "read_inside_transaction": 1,
+            "read_after_commit": 1,
+            "replace_events": [
+              "I:40",
+              "D:40",
+              "I:41"
+            ]
+          },
+          "elapsed_ms": 33
+        },
+        {
+          "id": "C07",
+          "question": "Does db.insert(conflictAlgorithm: replace) produce the delete event when the pragma is ON?",
+          "reference": "sqflite ConflictAlgorithm.replace; FR-013",
+          "observed": [
+            "I:1",
+            "D:1",
+            "I:2"
+          ],
+          "elapsed_ms": 33
+        },
+        {
+          "id": "C08-OFF",
+          "question": "An application trigger that updates its own table: how deep does it run with recursive_triggers=OFF (risk R-06)?",
+          "reference": "sqlite.org/lang_createtrigger.html; sqlite.org/limits.html#max_trigger_depth",
+          "observed": {
+            "update": "ok",
+            "final_qty": 2,
+            "events": [
+              "I",
+              "U",
+              "U"
+            ]
+          },
+          "elapsed_ms": 48
+        },
+        {
+          "id": "C08-ON",
+          "question": "An application trigger that updates its own table: how deep does it run with recursive_triggers=ON (risk R-06)?",
+          "reference": "sqlite.org/lang_createtrigger.html; sqlite.org/limits.html#max_trigger_depth",
+          "observed": {
+            "update": "ok",
+            "final_qty": 5,
+            "events": [
+              "I",
+              "U",
+              "U",
+              "U",
+              "U",
+              "U"
+            ]
+          },
+          "elapsed_ms": 23
+        },
+        {
+          "id": "C09",
+          "question": "sqflite Android-managed WAL (androidWalEnabled: true): do queries still see the setting, and is the REPLACE delete captured?",
+          "reference": "sqflite OpenDatabaseOptionsSqflitePlugin.androidWalEnabled; Android SQLiteConnectionPool",
+          "observed": "not applicable: no Android-managed WAL option on this adapter or platform",
+          "elapsed_ms": 0
+        }
+      ]
+    },
+    {
+      "suite": "suppression",
+      "observations": [
+        {
+          "id": "S01",
+          "question": "Sequential baseline: remote rows are not captured, a later local write is",
+          "reference": "docs/specs/sqlite-trigger-design.md section 4",
+          "observed": {
+            "rows": 3,
+            "events": [
+              [
+                "items",
+                "I",
+                "3"
+              ]
+            ],
+            "flag_after": 0
+          },
+          "elapsed_ms": 31
+        },
+        {
+          "id": "S02",
+          "question": "Error inside the scope: does rollback restore the flag and drop the applied rows?",
+          "reference": "sqlite.org/lang_transaction.html",
+          "observed": {
+            "transaction": "error: IntentionalRollback",
+            "flag_after": 0,
+            "rows": "2",
+            "events": [
+              [
+                "items",
+                "I",
+                "2"
+              ]
+            ]
+          },
+          "elapsed_ms": 17
+        },
+        {
+          "id": "S03",
+          "question": "Fault injection: the scope commits without clearing the flag. What happens to later local writes?",
+          "reference": "risk R-10",
+          "observed": {
+            "flag_after_commit": 1,
+            "events": []
+          },
+          "elapsed_ms": 24
+        },
+        {
+          "id": "S04-delete",
+          "question": "Concurrent writer on a second connection while a remote-apply scope is open (delete journal): is its write captured?",
+          "reference": "sqlite.org/lockingv3.html; sqlite.org/wal.html",
+          "observed": {
+            "b_started_ms": 103,
+            "b_write": "ok",
+            "b_finished_ms": 501,
+            "a_committed_ms": 464,
+            "events": [
+              [
+                "items",
+                "I",
+                "100"
+              ]
+            ],
+            "flag_after": 0
+          },
+          "elapsed_ms": 514
+        },
+        {
+          "id": "S04-wal",
+          "question": "Concurrent writer on a second connection while a remote-apply scope is open (wal journal): is its write captured?",
+          "reference": "sqlite.org/lockingv3.html; sqlite.org/wal.html",
+          "observed": {
+            "b_started_ms": 103,
+            "b_write": "ok",
+            "b_finished_ms": 488,
+            "a_committed_ms": 465,
+            "events": [
+              [
+                "items",
+                "I",
+                "100"
+              ]
+            ],
+            "flag_after": 0
+          },
+          "elapsed_ms": 527
+        },
+        {
+          "id": "S05",
+          "question": "Same Database object: a write issued outside the transaction while the scope is open",
+          "reference": "sqflite transaction locking",
+          "observed": {
+            "outside_write": "ok",
+            "outside_write_finished_ms": 311,
+            "scope_committed_ms": 310,
+            "events": [
+              [
+                "items",
+                "I",
+                "100"
+              ]
+            ]
+          },
+          "elapsed_ms": 326
+        },
+        {
+          "id": "S06a",
+          "question": "WAL: a second connection runs a raw BEGIN and reads before the scope commits, then writes. Is the write captured or refused?",
+          "reference": "sqlite.org/wal.html; SQLITE_BUSY_SNAPSHOT",
+          "observed": {
+            "b_begin": "ok",
+            "flag_seen_by_b_before": 0,
+            "scope": "committed",
+            "b_write": "error: DatabaseException(Error Domain=SqfliteDarwinDatabase Code=517 \"database is locked\" UserInfo={NSLocalizedDescription=database is locked}) sql 'INSERT INTO items(id, name) VALUES (100, 'local-after-read')' args []",
+            "b_commit": "committed",
+            "events": []
+          },
+          "elapsed_ms": 20
+        },
+        {
+          "id": "S06b",
+          "question": "WAL: a second connection holds an open read cursor from before the scope committed, then writes",
+          "reference": "sqlite.org/wal.html; sqflite rawQueryCursor",
+          "observed": {
+            "scope": "committed",
+            "b_write": "error: DatabaseException(Error Domain=SqfliteDarwinDatabase Code=517 \"database is locked\" UserInfo={NSLocalizedDescription=database is locked}) sql 'INSERT INTO items(id, name) VALUES (100, 'local-with-open-cursor')' args []",
+            "events": [
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          "elapsed_ms": 19
+        },
+        {
+          "id": "S07",
+          "question": "Can a persistent trigger read a connection-local TEMP table (an alternative to a shared flag)?",
+          "reference": "sqlite.org/lang_createtrigger.html",
+          "observed": {
+            "create_trigger": "created",
+            "write": "error: DatabaseException(Error Domain=SqfliteDarwinDatabase Code=1 \"no such table: main.cf_local\" UserInfo={NSLocalizedDescription=no such table: main.cf_local}) sql 'INSERT INTO items(id, name) VALUES (1, 'a')' args []",
+            "events": []
+          },
+          "elapsed_ms": 12
+        }
+      ]
+    },
+    {
+      "suite": "grouping",
+      "observations": [
+        {
+          "id": "G01",
+          "question": "Two wrapped transactions across two tables, plus one unwrapped autocommit write",
+          "reference": "FR-025; Q-05",
+          "observed": [
+            [
+              "items",
+              "I",
+              "1",
+              1
+            ],
+            [
+              "notes",
+              "I",
+              "1",
+              1
+            ],
+            [
+              "items",
+              "U",
+              "1",
+              1
+            ],
+            [
+              "items",
+              "I",
+              "2",
+              null
+            ],
+            [
+              "items",
+              "D",
+              "2",
+              2
+            ],
+            [
+              "notes",
+              "U",
+              "1",
+              2
+            ]
+          ],
+          "elapsed_ms": 31
+        },
+        {
+          "id": "G02",
+          "question": "A rolled-back wrapped transaction: are the counter and the log consistent afterwards?",
+          "reference": "sqlite.org/lang_transaction.html",
+          "observed": {
+            "rolled_back": "error: IntentionalRollback",
+            "events": [
+              [
+                "items",
+                "I",
+                "1",
+                1
+              ],
+              [
+                "items",
+                "I",
+                "3",
+                2
+              ]
+            ],
+            "context": {
+              "tx": null,
+              "tx_next": 2
+            }
+          },
+          "elapsed_ms": 17
+        },
+        {
+          "id": "G03",
+          "question": "A savepoint rolled back inside a wrapped transaction keeps the outer group id",
+          "reference": "sqlite.org/lang_savepoint.html",
+          "observed": [
+            [
+              "items",
+              "I",
+              "1",
+              1
+            ],
+            [
+              "items",
+              "I",
+              "3",
+              1
+            ]
+          ],
+          "elapsed_ms": 14
+        },
+        {
+          "id": "G04",
+          "question": "A write on a second connection right after a wrapped transaction gets NULL",
+          "reference": "FR-025",
+          "observed": [
+            [
+              "items",
+              "I",
+              "1",
+              1
+            ],
+            [
+              "items",
+              "I",
+              "2",
+              null
+            ]
+          ],
+          "elapsed_ms": 24
+        },
+        {
+          "id": "G05",
+          "question": "Fault injection: the wrapper commits without clearing tx. Which group do later unwrapped writes get?",
+          "reference": "risk R-11",
+          "observed": [
+            [
+              "items",
+              "I",
+              "1",
+              1
+            ],
+            [
+              "items",
+              "I",
+              "2",
+              1
+            ]
+          ],
+          "elapsed_ms": 22
+        },
+        {
+          "id": "G06",
+          "question": "Indicative cost of the tx subquery: 5,000 inserts in one transaction, median of 7 runs",
+          "reference": "NFR-005 (indicative only; benchmarks are in E6)",
+          "observed": {
+            "median_us_without_tx": 210613,
+            "median_us_with_tx": 218543,
+            "raw_us_without_tx": [
+              212137,
+              246162,
+              191332,
+              176450,
+              210613,
+              203979,
+              222414
+            ],
+            "raw_us_with_tx": [
+              217429,
+              218543,
+              174145,
+              223990,
+              235613,
+              361797,
+              195364
+            ]
+          },
+          "elapsed_ms": 3369
+        }
+      ]
+    }
+  ]
+}
