@@ -143,6 +143,9 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
       - run: flutter pub get
         working-directory: ${{ env.PROBE_DIR }}
+      - name: Build once before the emulator starts
+        run: flutter build apk --profile || { sleep 30; flutter build apk --profile; }
+        working-directory: ${{ env.PROBE_DIR }}
       - name: Run the benchmark on the emulator
         uses: reactivecircus/android-emulator-runner@v2
         env:
