@@ -18,7 +18,7 @@ documents that cite them.
 | `compat` | E1, E2: SQLite features (F01 to F17) and trigger behaviour (P01 to P14, P16) | [`lib/src/suite_compat.dart`](lib/src/suite_compat.dart) |
 | `connection` | E3: connection model and `recursive_triggers` (C01 to C09) | [`lib/src/suite_connection.dart`](lib/src/suite_connection.dart) |
 | `suppression` | E4: remote-apply suppression under a concurrent writer (S01 to S07, S06 in two variants) | [`lib/src/suite_suppression.dart`](lib/src/suite_suppression.dart) |
-| `encoding` | E5: JSON versus `quote()` value encoding (V01 to V03), decoders in [`lib/src/codecs.dart`](lib/src/codecs.dart) with unit tests | [`lib/src/suite_encoding.dart`](lib/src/suite_encoding.dart) |
+| `encoding` | E5: JSON versus `quote()` value encoding, including native-value alternatives (V01 to V04), decoders in [`lib/src/codecs.dart`](lib/src/codecs.dart) with unit tests | [`lib/src/suite_encoding.dart`](lib/src/suite_encoding.dart) |
 | `grouping` | E7: transaction grouping candidate (G01 to G06) | [`lib/src/suite_grouping.dart`](lib/src/suite_grouping.dart) |
 
 The behaviour probes are a Dart port of

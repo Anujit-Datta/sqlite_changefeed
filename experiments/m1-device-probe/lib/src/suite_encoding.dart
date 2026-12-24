@@ -15,9 +15,12 @@ import 'dart:typed_data';
 import 'codecs.dart';
 import 'harness.dart';
 
-/// SQL expressions under test. `v` is the column being encoded.
+/// SQL expressions under test. `v` is the column being encoded. The quote()
+/// form is concatenated with '' because a trigger builds a row image by
+/// concatenation, which converts quote()'s result to text; older SQLite
+/// versions return numbers from quote() unchanged rather than as text.
 const Map<String, String> encodings = {
-  'quote': 'quote(v)',
+  'quote': "quote(v) || ''",
   'json_typed': "json_array(typeof(v), CASE typeof(v) WHEN 'blob' THEN hex(v) ELSE v END)",
   'json_untyped': 'json_array(v)',
   'printf_17g': "printf('%!.17g', v)",
@@ -32,7 +35,7 @@ Object? decodeWith(String encoding, String text) {
     case 'json_untyped':
       return decodeUntypedJson(text);
     case 'printf_17g':
-      return parseSqlNumber(text) is int ? int.parse(text) : double.parse(text);
+      return parseSqlNumber(text);
   }
   throw ArgumentError(encoding);
 }
@@ -127,6 +130,8 @@ Future<Recorder> runEncodingSuite(ProbeContext ctx) async {
           .first;
       final app = stored['v'];
       row['stored_type'] = stored['t'];
+      row['typeof_quote_raw'] =
+          await outcome(() => scalar(db, 'SELECT typeof(quote(v)) FROM enc WHERE id = ?', [id]));
       row['stored_bytes'] = stored['n'];
       row['bound_equals_read_back'] = sameValue(value, app);
       final results = <String, Object?>{};
@@ -146,7 +151,7 @@ Future<Recorder> runEncodingSuite(ProbeContext ctx) async {
           res['encoded'] = null;
           res['round_trip_exact'] = app == null;
         } else {
-          final s = text as String;
+          final s = text is String ? text : '$text';
           res['encoded'] = s.length > 60 ? '${s.substring(0, 60)}... (${s.length} chars)' : s;
           final dec = await outcome(() async => decodeWith(enc, s));
           if (dec is String && dec.startsWith('error: ') && !(app is String && app == dec)) {
@@ -192,7 +197,7 @@ Future<Recorder> runEncodingSuite(ProbeContext ctx) async {
         final bad = <Object?>[];
         for (final row in rs) {
           final app = row['v'];
-          final dec = await outcome(() async => decodeWith(enc, row['e'] as String));
+          final dec = await outcome(() async => decodeWith(enc, '${row['e']}'));
           if (sameValue(app, dec)) {
             exact++;
           } else if (bad.length < 5) {
@@ -204,7 +209,7 @@ Future<Recorder> runEncodingSuite(ProbeContext ctx) async {
       out[enc] = res;
     }
     out['quote_sqlite_reparse_equal'] = await outcome(() => scalar(db,
-        'SELECT sum(CASE WHEN v = CAST(quote(v) AS REAL) THEN 1 ELSE 0 END) FROM reals'));
+        "SELECT sum(CASE WHEN v = CAST(quote(v) || '' AS REAL) THEN 1 ELSE 0 END) FROM reals"));
     out['app_read_equals_bound'] = await outcome(() async {
       final rs = await db.rawQuery('SELECT id, v FROM reals ORDER BY id');
       return rs.where((row) => sameValue(row['v'], values[row['id'] as int])).length;
@@ -225,6 +230,10 @@ Future<Recorder> runEncodingSuite(ProbeContext ctx) async {
       'json_object': "json_object('id', NEW.id, 'name', NEW.name, 'qty', NEW.qty, "
           "'price', NEW.price, 'note', NEW.note, 'img', hex(NEW.img))",
       'json_array': 'json_array(NEW.id, NEW.name, NEW.qty, NEW.price, NEW.note, hex(NEW.img))',
+      // Native values, no text encoding: one typeless shadow row per event.
+      'shadow_table': '',
+      // Native values, one row per column (ADR-0012 option 3).
+      'typed_side_table': '',
     };
     final out = <String, Object?>{'rows_per_run': rows, 'runs': runs};
     for (final MapEntry(key: name, value: expr) in rowExprs.entries) {
@@ -236,7 +245,22 @@ Future<Recorder> runEncodingSuite(ProbeContext ctx) async {
           await d.execute(changeLogDdl);
           await d.execute('CREATE TABLE r(id INTEGER PRIMARY KEY, name TEXT, qty INTEGER, '
               'price REAL, note TEXT, img BLOB)');
-          if (expr != null) {
+          if (name == 'shadow_table') {
+            await d.execute('CREATE TABLE _cf_img_r(seq INTEGER PRIMARY KEY, '
+                'id, name, qty, price, note, img)');
+            await d.execute('CREATE TRIGGER r_ai AFTER INSERT ON r BEGIN '
+                "INSERT INTO _cf_changes(tbl, op, pk) VALUES ('r', 'I', quote(NEW.id)); "
+                'INSERT INTO _cf_img_r VALUES (last_insert_rowid(), NEW.id, NEW.name, '
+                'NEW.qty, NEW.price, NEW.note, NEW.img); END');
+          } else if (name == 'typed_side_table') {
+            await d.execute('CREATE TABLE _cf_vals(seq INTEGER, col TEXT, v, '
+                'PRIMARY KEY (seq, col)) WITHOUT ROWID');
+            final perCol = cols
+                .map((c) => "INSERT INTO _cf_vals VALUES ((SELECT max(seq) FROM _cf_changes), '$c', NEW.\"$c\");")
+                .join(' ');
+            await d.execute('CREATE TRIGGER r_ai AFTER INSERT ON r BEGIN '
+                "INSERT INTO _cf_changes(tbl, op, pk) VALUES ('r', 'I', quote(NEW.id)); $perCol END");
+          } else if (expr != null) {
             await d.execute('CREATE TRIGGER r_ai AFTER INSERT ON r BEGIN '
                 "INSERT INTO _cf_changes(tbl, op, pk, new_row) VALUES ('r', 'I', quote(NEW.id), $expr); END");
           }
@@ -257,9 +281,13 @@ Future<Recorder> runEncodingSuite(ProbeContext ctx) async {
           });
           sw.stop();
           times.add(sw.elapsedMicroseconds);
-          if (run == 0 && expr != null) {
-            bytesPerEvent = await scalar(d,
-                'SELECT avg(length(CAST(new_row AS BLOB))) FROM _cf_changes');
+          if (run == 0) {
+            bytesPerEvent = {
+              'avg_new_row_text_bytes': await scalar(d,
+                  'SELECT avg(length(CAST(new_row AS BLOB))) FROM _cf_changes'),
+              'page_count': await pragma(d, 'page_count'),
+              'page_size': await pragma(d, 'page_size'),
+            };
           }
           await d.close();
         }
@@ -267,10 +295,86 @@ Future<Recorder> runEncodingSuite(ProbeContext ctx) async {
         return {
           'median_us': sorted[sorted.length ~/ 2],
           'raw_us': times,
-          'avg_new_row_bytes': bytesPerEvent,
+          'size': bytesPerEvent,
         };
       });
     }
+    return out;
+  });
+
+  // V04: the real pipeline. Values written by the application, captured by
+  // triggers, decoded from the change log.
+  await r.probe('V04', 'Trigger pipeline: application writes the corpus and 2,000 random doubles; are the captured images exact?',
+      'ADR-0012; FR-012; risk R-19', () async {
+    final d = await ctx.fresh('e5_v04');
+    final jsonOk = await outcome(() => scalar(d, "SELECT json_array(1)"));
+    final hasJson = jsonOk == '[1]';
+    await d.execute('CREATE TABLE t(id INTEGER PRIMARY KEY, v)');
+    await d.execute('CREATE TABLE log(seq INTEGER PRIMARY KEY AUTOINCREMENT, id INTEGER, '
+        'q TEXT, p TEXT, j TEXT)');
+    await d.execute('CREATE TABLE img(seq INTEGER PRIMARY KEY, id, v)');
+    final j = hasJson
+        ? "json_array(typeof(NEW.v), CASE typeof(NEW.v) WHEN 'blob' THEN hex(NEW.v) ELSE NEW.v END)"
+        : 'NULL';
+    await d.execute('CREATE TRIGGER t_ai AFTER INSERT ON t BEGIN '
+        "INSERT INTO log(id, q, p, j) VALUES (NEW.id, quote(NEW.v) || '', "
+        "CASE typeof(NEW.v) WHEN 'real' THEN printf('%!.17g', NEW.v) END, $j); "
+        'INSERT INTO img VALUES (last_insert_rowid(), NEW.id, NEW.v); END');
+    final values = <Object?>[
+      for (final (_, v) in corpus()) v,
+      ...randomDoubles(2000, seed: 7),
+    ];
+    final insertErrors = <Object?>[];
+    await d.transaction((txn) async {
+      for (var i = 0; i < values.length; i++) {
+        final res = await outcome(() async {
+          await txn.insert('t', {'id': i, 'v': values[i]});
+          return 'ok';
+        });
+        if (res != 'ok' && insertErrors.length < 5) insertErrors.add({'id': i, 'error': res});
+      }
+    });
+    final rows = await d.rawQuery('SELECT t.id, t.v AS app, log.seq, log.q, log.p, log.j, '
+        'img.seq AS img_seq, img.v AS img_v FROM t JOIN log ON log.id = t.id '
+        'JOIN img ON img.id = t.id ORDER BY t.id');
+    final exact = <String, int>{'quote': 0, 'printf_17g_reals': 0, 'json_typed': 0, 'shadow_image': 0};
+    final reals = {'count': 0};
+    final examples = <String, List<Object?>>{for (final k in exact.keys) k: []};
+    var seqMatches = 0;
+    void check(String k, Object? app, Object? dec, Object? encoded) {
+      if (sameValue(app, dec)) {
+        exact[k] = exact[k]! + 1;
+      } else if (examples[k]!.length < 4) {
+        examples[k]!.add({'app': describeValue(app), 'encoded': '$encoded'.length > 50 ? '${'$encoded'.substring(0, 50)}...' : '$encoded', 'decoded': describeValue(dec)});
+      }
+    }
+    for (final row in rows) {
+      final app = row['app'];
+      if (row['seq'] == row['img_seq']) seqMatches++;
+      final q = row['q'];
+      check('quote', app, q == null ? null : await outcome(() async => decodeQuoteLiteral(q as String)), q);
+      if (app is double) {
+        reals['count'] = reals['count']! + 1;
+        final p = row['p'] as String?;
+        check('printf_17g_reals', app, p == null ? null : await outcome(() async => parseSqlNumber(p)), p);
+      }
+      if (hasJson) {
+        final js = row['j'] as String?;
+        check('json_typed', app, js == null ? null : await outcome(() async => decodeTypedJson(js)), js);
+      }
+      check('shadow_image', app, row['img_v'], 'native');
+    }
+    final out = {
+      'values_written': values.length,
+      'rows_captured': rows.length,
+      'insert_errors': insertErrors,
+      'json_available': hasJson,
+      'image_seq_equals_log_seq': seqMatches,
+      'reals_captured': reals['count'],
+      'exact': exact,
+      'examples_not_exact': examples,
+    };
+    await d.close();
     return out;
   });
 
