@@ -29,6 +29,18 @@ String _jsonImage(String rec) =>
 /// after-image for INSERT and UPDATE and keys only for DELETE.
 Future<void> _installPolicy(DatabaseExecutor db, String policy) async {
   if (policy == 'none') return;
+  if (policy == 'after_shadow') {
+    // Native-value after-image in a typeless shadow table (ADR-0012 candidate).
+    await db.execute('CREATE TABLE _cf_img_items(seq INTEGER PRIMARY KEY, id, name, qty, price)');
+    for (final (suffix, ev, op) in [('ai', 'INSERT', 'I'), ('au', 'UPDATE', 'U')]) {
+      await db.execute('CREATE TRIGGER "_cf_items_$suffix" AFTER $ev ON items BEGIN '
+          "INSERT INTO _cf_changes(tbl, op, pk) VALUES ('items', '$op', quote(NEW.id)); "
+          'INSERT INTO _cf_img_items VALUES (last_insert_rowid(), NEW.id, NEW.name, NEW.qty, NEW.price); END');
+    }
+    await db.execute('CREATE TRIGGER "_cf_items_ad" AFTER DELETE ON items BEGIN '
+        "INSERT INTO _cf_changes(tbl, op, pk) VALUES ('items', 'D', quote(OLD.id)); END");
+    return;
+  }
   String? image(String rec) => switch (policy) {
         'keys' => null,
         'after_quote' => _quoteImage(rec),
@@ -106,6 +118,7 @@ Future<Recorder> runBenchSuite(ProbeContext ctx) async {
     'keys',
     'after_quote',
     if (jsonOk is String && !jsonOk.startsWith('error')) 'after_json',
+    'after_shadow',
   ];
 
   await r.probe('B00', 'Benchmark configuration', 'docs/specs/performance-and-benchmarks.md',
@@ -117,7 +130,8 @@ Future<Recorder> runBenchSuite(ProbeContext ctx) async {
             'policies': policies,
             'journal_mode': 'wal',
             'synchronous': 'platform default (recorded in environment)',
-            'order': 'policies interleaved within each run index',
+            'order': 'policies interleaved within each run index; the order rotates by one '
+                'position per run so no policy always runs first',
           });
 
   for (final shape in ['bulk', 'single']) {
@@ -130,12 +144,17 @@ Future<Recorder> runBenchSuite(ProbeContext ctx) async {
         final p50 = {for (final p in policies) p: <int>[]};
         final p95 = {for (final p in policies) p: <int>[]};
         final bytes = <String, Object?>{};
+        Object? synchronousInWal;
         for (var run = 0; run < warmup + runs; run++) {
-          for (final policy in policies) {
+          final order = [
+            for (var i = 0; i < policies.length; i++) policies[(i + run) % policies.length]
+          ];
+          for (final policy in order) {
             final name = 'bench_${op}_${shape}_$policy';
             final db = await ctx.fresh(name);
             final path = await ctx.pathFor(name);
             await db.rawQuery("PRAGMA journal_mode = 'wal'");
+            synchronousInWal ??= await pragma(db, 'synchronous');
             await db.execute(changeLogDdl);
             await db.execute(_benchItemsDdl);
             if (op != 'insert') {
@@ -194,6 +213,7 @@ Future<Recorder> runBenchSuite(ProbeContext ctx) async {
         }
         return {
           'rows_per_run': n,
+          'synchronous_in_wal': synchronousInWal,
           'elapsed_us': {for (final p in policies) p: _stats(elapsed[p]!)},
           'raw_elapsed_us': elapsed,
           if (shape == 'single') 'per_transaction_p50_us': {for (final p in policies) p: _stats(p50[p]!)},

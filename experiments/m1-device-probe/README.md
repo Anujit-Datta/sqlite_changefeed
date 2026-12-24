@@ -19,7 +19,7 @@ documents that cite them.
 | `connection` | E3: connection model and `recursive_triggers` (C01 to C09) | [`lib/src/suite_connection.dart`](lib/src/suite_connection.dart) |
 | `suppression` | E4: remote-apply suppression under a concurrent writer (S01 to S07, S06 in two variants) | [`lib/src/suite_suppression.dart`](lib/src/suite_suppression.dart) |
 | `encoding` | E5: JSON versus `quote()` value encoding, including native-value alternatives (V01 to V04), decoders in [`lib/src/codecs.dart`](lib/src/codecs.dart) with unit tests | [`lib/src/suite_encoding.dart`](lib/src/suite_encoding.dart) |
-| `bench` | E6: first benchmark slice (insert, update, delete; 1 and 10,000 rows per transaction; no capture, `keys`, `after`; WAL). Not run by default. | [`lib/src/suite_bench.dart`](lib/src/suite_bench.dart) |
+| `bench` | E6: first benchmark slice (insert, update, delete; 1 and 10,000 rows per transaction; no capture, `keys`, `after` as `quote()` text, JSON text or a native shadow row; WAL). Not run by default. | [`lib/src/suite_bench.dart`](lib/src/suite_bench.dart) |
 | `grouping` | E7: transaction grouping candidate (G01 to G06) | [`lib/src/suite_grouping.dart`](lib/src/suite_grouping.dart) |
 
 The behaviour probes are a Dart port of
