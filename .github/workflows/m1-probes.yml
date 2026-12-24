@@ -1,0 +1,160 @@
+# M1 technical proof: runs the probe harness in experiments/m1-device-probe on
+# Linux (sqflite_common_ffi), Android emulators and iOS simulators, and uploads
+# one result document per environment as a workflow artifact.
+#
+# The raw result files committed under experiments/m1-device-probe/results/
+# are copied from these artifacts; results/RUNS.md records which run and
+# commit produced each file.
+
+name: M1 probes
+
+on:
+  push:
+    paths:
+      - 'experiments/m1-device-probe/**'
+      - '!experiments/m1-device-probe/results/**'
+      - '!experiments/m1-device-probe/**.md'
+      - '.github/workflows/m1-probes.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: m1-probes-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: '3.50.4'
+  PROBE_DIR: experiments/m1-device-probe
+  # Suites run on every platform.
+  PROBE_SUITES: compat,connection
+
+jobs:
+  linux-ffi:
+    name: Linux / sqflite_common_ffi
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: ${{ env.PROBE_DIR }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+      - run: flutter --version
+      - run: flutter pub get
+      - run: dart analyze --fatal-infos
+      - name: Probes (host)
+        env:
+          M1_SUITES: ${{ env.PROBE_SUITES }}
+          M1_LABEL: linux-ffi
+          M1_OUT: ${{ github.workspace }}/out/linux-ffi.json
+        run: flutter test test/host_ffi_test.dart
+      - name: Machine details
+        run: |
+          { echo "runner: ${{ runner.name }} (${{ runner.os }} ${{ runner.arch }})"; uname -a; lscpu | head -20; free -m; } > "$GITHUB_WORKSPACE/out/linux-ffi.machine.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: m1-linux-ffi
+          path: out/
+
+  android:
+    name: Android API ${{ matrix.api }} / sqflite
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [24, 28, 30, 33, 34, 35, 36]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+      - run: flutter pub get
+        working-directory: ${{ env.PROBE_DIR }}
+      - name: Build once before the emulator starts
+        run: flutter build apk --debug
+        working-directory: ${{ env.PROBE_DIR }}
+      - name: Run probes on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          M1_OUT: ${{ github.workspace }}/out/android-api${{ matrix.api }}.json
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          force-avd-creation: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          working-directory: ${{ env.PROBE_DIR }}
+          script: |
+            mkdir -p "$GITHUB_WORKSPACE/out"
+            adb shell getprop > "$GITHUB_WORKSPACE/out/android-api${{ matrix.api }}.getprop.txt"
+            flutter drive --driver=test_driver/integration_test.dart --target=integration_test/m1_test.dart -d emulator-5554 --dart-define=M1_SUITES=${{ env.PROBE_SUITES }} --dart-define=M1_LABEL=android-api${{ matrix.api }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m1-android-api${{ matrix.api }}
+          path: out/
+          if-no-files-found: warn
+
+  ios:
+    name: iOS ${{ matrix.pick }} installed runtime (${{ matrix.runner }}) / sqflite
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            pick: oldest
+          - runner: macos-latest
+            pick: newest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+      - run: flutter pub get
+        working-directory: ${{ env.PROBE_DIR }}
+      - name: Create and boot a simulator
+        id: sim
+        run: |
+          mkdir -p out
+          xcodebuild -version > out/ios-${{ matrix.pick }}.xcode.txt
+          xcrun simctl list runtimes -j > out/ios-${{ matrix.pick }}.runtimes.json
+          python3 .github/scripts/pick_ios_simulator.py out/ios-${{ matrix.pick }}.runtimes.json ${{ matrix.pick }} > sim.env
+          cat sim.env
+          . ./sim.env
+          UDID=$(xcrun simctl create m1-probe "$DEVICE_TYPE" "$RUNTIME_ID")
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          echo "label=ios-${{ matrix.pick }}-$RUNTIME_VERSION" >> "$GITHUB_OUTPUT"
+          cp sim.env out/ios-${{ matrix.pick }}.sim.env
+      - name: Run probes on the simulator
+        working-directory: ${{ env.PROBE_DIR }}
+        env:
+          M1_OUT: ${{ github.workspace }}/out/ios-${{ matrix.pick }}.json
+        run: flutter drive --driver=test_driver/integration_test.dart --target=integration_test/m1_test.dart -d ${{ steps.sim.outputs.udid }} --dart-define=M1_SUITES=${{ env.PROBE_SUITES }} --dart-define=M1_LABEL=${{ steps.sim.outputs.label }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m1-ios-${{ matrix.pick }}
+          path: out/
+          if-no-files-found: warn

@@ -1,0 +1,60 @@
+# M1 device probe harness
+
+> **Status:** non-production experiment for milestone M1
+> ([plan](../../docs/plans/milestone-m1.md)). This is not a package, not a
+> reference implementation and never published. Code here may take shortcuts
+> that product code must not.
+
+A small Flutter app whose integration test runs SQLite probes through
+`sqflite` on Android emulators and iOS simulators, and through
+`sqflite_common_ffi` on the Linux host. Each run produces one JSON result
+document. Probes record what they observe; interpretation lives in the
+documents that cite them.
+
+## Suites
+
+| Suite | Experiment | File |
+|---|---|---|
+| `compat` | E1, E2: SQLite features (F01 to F17) and trigger behaviour (P01 to P14, P16) | [`lib/src/suite_compat.dart`](lib/src/suite_compat.dart) |
+| `connection` | E3: connection model and `recursive_triggers` (C01 to C08) | [`lib/src/suite_connection.dart`](lib/src/suite_connection.dart) |
+
+The behaviour probes are a Dart port of
+[`experiments/m0-trigger-probe`](../m0-trigger-probe/), with keys and row
+images encoded by `quote()` so that missing JSON support cannot hide other
+results. P15 (indicative timing) is replaced by the benchmark experiment E6.
+
+## Running
+
+CI runs everything: [`.github/workflows/m1-probes.yml`](../../.github/workflows/m1-probes.yml).
+To run locally (Flutter 3.50.4):
+
+```bash
+cd experiments/m1-device-probe
+flutter pub get
+
+# Host, through sqflite_common_ffi:
+M1_SUITES=compat,connection M1_OUT=build/host.json flutter test test/host_ffi_test.dart
+
+# A connected emulator, simulator or device, through sqflite:
+M1_OUT=build/device.json flutter drive \
+  --driver=test_driver/integration_test.dart \
+  --target=integration_test/m1_test.dart \
+  --dart-define=M1_SUITES=compat,connection --dart-define=M1_LABEL=my-device
+```
+
+`M1_SUITES` is a comma-separated list; names this revision does not contain
+are listed under `suites_not_in_this_revision` in the output instead of
+failing the run.
+
+## Result documents
+
+Each document (`schema: sqlite_changefeed.m1-results/1`) holds:
+
+- `environment`: adapter, pinned package versions, Dart version, OS, SQLite
+  version and source id, compile options, and connection defaults.
+- `results`: one entry per suite, each a list of observations with `id`,
+  `question`, `reference`, `observed`, optional `error`, and `elapsed_ms`.
+
+Committed raw results are in [`results/`](results/), with
+[`results/RUNS.md`](results/RUNS.md) recording the workflow run and commit
+that produced each file.
