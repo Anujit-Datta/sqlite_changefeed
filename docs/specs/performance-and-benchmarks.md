@@ -15,6 +15,9 @@ best of three repetitions). This shows that
 overhead is material and worth designing for. It is **not** a benchmark: one
 machine, one table shape, one payload policy, no device, no variance analysis.
 
+M1 ran the first slice of the suite below on the Linux host and an Android
+API 34 emulator: see [benchmark results](../testing/benchmark-results.md).
+
 ## 2. Benchmark suite (to build in M1 and M2)
 
 **Baseline:** the same workload on the same database with capture disabled.
