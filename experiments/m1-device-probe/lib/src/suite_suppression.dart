@@ -164,25 +164,67 @@ Future<Recorder> runSuppressionSuite(ProbeContext ctx) async {
     return out;
   });
 
-  await r.probe('S06', 'WAL: a second connection that read before the scope committed, then writes. Is the write captured or refused?',
+  await r.probe('S06a', 'WAL: a second connection runs a raw BEGIN and reads before the scope commits, then writes. Is the write captured or refused?',
       'sqlite.org/wal.html; SQLITE_BUSY_SNAPSHOT', () async {
-    final a = await freshSuppressionDb(ctx, 's06',
+    final a = await freshSuppressionDb(ctx, 's06a',
         singleInstance: false, journalMode: 'wal');
-    final b = await ctx.reopen('s06');
+    final b = await ctx.reopen('s06a');
     await setPragma(b, 'busy_timeout', 2000);
-    await b.execute('BEGIN');
-    final flagSeenByB = await flag(b);
-    await a.transaction((txn) => applyRemote(txn, [1]));
+    final begin = await outcome(() async {
+      await b.execute('BEGIN');
+      return 'ok';
+    });
+    final flagSeenByB = await outcome(() => flag(b));
+    final scope = await outcome(() async {
+      await a.transaction((txn) => applyRemote(txn, [1]));
+      return 'committed';
+    });
     final write = await outcome(() async {
       await b.execute("INSERT INTO items(id, name) VALUES (100, 'local-after-read')");
       return 'ok';
     });
-    await outcome(() => b.execute('COMMIT'));
+    final end = await outcome(() async {
+      await b.execute('COMMIT');
+      return 'committed';
+    });
     await outcome(() => b.execute('ROLLBACK'));
     final out = {
+      'b_begin': begin,
       'flag_seen_by_b_before': flagSeenByB,
+      'scope': scope,
       'b_write': write,
+      'b_commit': end,
       'events': await events(a),
+    };
+    await b.close();
+    await a.close();
+    return out;
+  });
+
+  await r.probe('S06b', 'WAL: a second connection holds an open read cursor from before the scope committed, then writes',
+      'sqlite.org/wal.html; sqflite rawQueryCursor', () async {
+    final a = await freshSuppressionDb(ctx, 's06b',
+        singleInstance: false, journalMode: 'wal');
+    for (var i = 1; i <= 3; i++) {
+      await a.execute("INSERT INTO items(id, name) VALUES ($i, 'local$i')");
+    }
+    final b = await ctx.reopen('s06b');
+    await setPragma(b, 'busy_timeout', 2000);
+    final cursor = await b.rawQueryCursor('SELECT id FROM items ORDER BY id', null, bufferSize: 1);
+    await cursor.moveNext();
+    final scope = await outcome(() async {
+      await a.transaction((txn) => applyRemote(txn, [10]));
+      return 'committed';
+    });
+    final write = await outcome(() async {
+      await b.execute("INSERT INTO items(id, name) VALUES (100, 'local-with-open-cursor')");
+      return 'ok';
+    });
+    await cursor.close();
+    final out = {
+      'scope': scope,
+      'b_write': write,
+      'events': [for (final e in await events(a)) e[2]],
     };
     await b.close();
     await a.close();
