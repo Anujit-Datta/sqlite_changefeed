@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | All 13 M0 decision requests accepted on 2026-12-23 |
-| **Date** | 2026-12-17, updated 2026-12-23 |
+| **Status** | All 13 M0 decision requests accepted on 2026-12-23; M1 decision requests open |
+| **Date** | 2026-12-17, updated 2026-12-24 |
 
 Each request lists the options, the agent's recommendation and what it
 blocked. On 2026-12-23 the repository owner accepted every recommendation
@@ -107,6 +107,26 @@ information only the owner should choose to publish.
 Recommendation: approve the requirements baseline (all `proposed` items, with
 any changes from D-01 to D-12) and the M1 scope in
 [`docs/plans/milestone-m1.md`](../plans/milestone-m1.md).
+
+## M1 decision requests
+
+### D-14: Design consequences of E1 to E3 (blocks: M2 trigger generator and migration helper)
+
+Evidence: [compatibility results, section 7](../testing/compatibility-results.md#7-consequences-for-the-design-proposals).
+Recommendation: accept all five proposals there: the SQL feature floor
+without JSON and newer syntax, an install-time write-and-roll-back
+self-test, regenerating triggers before schema changes (new risk R-23),
+setting `recursive_triggers` in `onConfigure` with behavioural
+verification, and keeping the D-04 opt-out.
+
+### D-15: iOS versions below 18.5 (blocks: the COMP-002 evidence statement)
+
+GitHub's macOS images ship iOS 18.5 as the oldest simulator runtime, and
+downloading the iOS 15.5 runtime in CI failed (`xcodebuild` exit code 70).
+Options: (a) state iOS 18.5 and later as measured and keep 15.0 to 18.4 as
+an open gap (recommended for now); (b) keep trying older runtimes in CI;
+(c) the owner runs the probe on an older device or simulator. The failing
+CI job is marked `continue-on-error`; option (a) would also remove it.
 
 ## Recorded decisions
 
