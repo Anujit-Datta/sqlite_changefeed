@@ -7,7 +7,7 @@ import 'src/harness.dart';
 import 'src/suite_compat.dart';
 import 'src/suite_connection.dart';
 
-export 'src/harness.dart' show ProbeContext;
+export 'src/harness.dart' show OpenOptionsBuilder, ProbeContext;
 
 /// Result file format version. Bump when the JSON layout changes.
 const String resultSchema = 'sqlite_changefeed.m1-results/1';

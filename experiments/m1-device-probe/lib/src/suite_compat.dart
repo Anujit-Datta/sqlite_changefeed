@@ -253,13 +253,25 @@ Future<void> _behaviour(ProbeContext ctx, Recorder r) async {
     return {'unfiltered_events': noop, 'filtered_events': filtered};
   });
 
-  await r.probe('P12', 'ALTER TABLE DROP COLUMN on a column referenced by a capture trigger',
+  await r.probe('P12', 'ALTER TABLE DROP COLUMN on a column referenced by a capture trigger, and the next application write',
       'sqlite.org/lang_altertable.html (DROP COLUMN)', () async {
     final db = await freshItemsDb(ctx, 'p12');
-    final res = await outcome(() async {
+    final drop = await outcome(() async {
       await db.execute('ALTER TABLE items DROP COLUMN qty');
       return 'succeeded';
     });
+    // If the drop succeeded, the capture trigger still names the dropped
+    // column. Does the application's next write still work?
+    final write = await outcome(() async {
+      await db.execute("INSERT INTO items(id, name) VALUES (1, 'after-drop')");
+      return 'write succeeded';
+    });
+    final res = {
+      'drop_column': drop,
+      'legacy_alter_table': await outcome(() => pragma(db, 'legacy_alter_table')),
+      'next_app_write': write,
+      'events': await outcome(() => ops(db)),
+    };
     await db.close();
     return res;
   });

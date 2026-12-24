@@ -158,5 +158,37 @@ Future<Recorder> runConnectionSuite(ProbeContext ctx) async {
     });
   }
 
+  await r.probe('C09', 'sqflite Android-managed WAL (androidWalEnabled: true): do queries still see the setting, and is the REPLACE delete captured?',
+      'sqflite OpenDatabaseOptionsSqflitePlugin.androidWalEnabled; Android SQLiteConnectionPool', () async {
+    final build = ctx.androidWalOptions;
+    if (build == null) return 'not applicable: no Android-managed WAL option on this adapter or platform';
+    final out = <String, Object?>{};
+    for (final via in ['rawQuery', 'onConfigure']) {
+      final path = await ctx.pathFor('c09_$via');
+      await ctx.factory.deleteDatabase(path);
+      final db = await ctx.factory.openDatabase(path,
+          options: build(
+              singleInstance: true,
+              onConfigure: via == 'onConfigure'
+                  ? (d) async => d.rawQuery('PRAGMA recursive_triggers = ON')
+                  : null));
+      await db.execute(changeLogDdl);
+      await db.execute(itemsDdl);
+      await installTriggers(db);
+      if (via == 'rawQuery') await db.rawQuery('PRAGMA recursive_triggers = ON');
+      final reads = await Future.wait(
+          [for (var i = 0; i < 20; i++) pragma(db, 'recursive_triggers')]);
+      final inTxn = await db.transaction((txn) => pragma(txn, 'recursive_triggers'));
+      out[via] = {
+        'journal_mode': await pragma(db, 'journal_mode'),
+        'concurrent_reads': reads,
+        'read_inside_transaction': inTxn,
+        'replace_events': await replaceEvents(db, 50),
+      };
+      await db.close();
+    }
+    return out;
+  });
+
   return r;
 }

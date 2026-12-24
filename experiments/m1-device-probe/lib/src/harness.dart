@@ -82,10 +82,19 @@ Future<Object?> outcome(Future<Object?> Function() body) async {
 }
 
 /// Context passed to every suite.
+/// Builds adapter-specific open options, for probes that need an option
+/// only one adapter has (for example sqflite's Android-managed WAL).
+typedef OpenOptionsBuilder = OpenDatabaseOptions Function(
+    {OnDatabaseConfigureFn? onConfigure, bool singleInstance});
+
 class ProbeContext {
-  ProbeContext(this.factory, {this.options = const {}});
+  ProbeContext(this.factory, {this.options = const {}, this.androidWalOptions});
 
   final DatabaseFactory factory;
+
+  /// Open options with sqflite's `androidWalEnabled: true`; null where the
+  /// adapter or platform has no such option.
+  final OpenOptionsBuilder? androidWalOptions;
 
   /// Suite options, from `--dart-define` values or the host test.
   final Map<String, String> options;

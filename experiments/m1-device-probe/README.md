@@ -16,7 +16,7 @@ documents that cite them.
 | Suite | Experiment | File |
 |---|---|---|
 | `compat` | E1, E2: SQLite features (F01 to F17) and trigger behaviour (P01 to P14, P16) | [`lib/src/suite_compat.dart`](lib/src/suite_compat.dart) |
-| `connection` | E3: connection model and `recursive_triggers` (C01 to C08) | [`lib/src/suite_connection.dart`](lib/src/suite_connection.dart) |
+| `connection` | E3: connection model and `recursive_triggers` (C01 to C09) | [`lib/src/suite_connection.dart`](lib/src/suite_connection.dart) |
 
 The behaviour probes are a Dart port of
 [`experiments/m0-trigger-probe`](../m0-trigger-probe/), with keys and row
