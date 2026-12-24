@@ -19,7 +19,7 @@ ADR is changed only by a new ADR that supersedes it.
 | [0009](0009-cli-implementation-and-protocol.md) | CLI implementation and machine-readable protocol | Accepted | D-02 |
 | [0010](0010-new-app-api-separate-and-deferred.md) | New-app query builder as a separate, deferred package | Accepted | — |
 | [0011](0011-no-rust-in-core.md) | No Rust in the core | Accepted | — |
-| [0012](0012-value-encoding-in-triggers.md) | Value encoding inside triggers | Proposed, pending M1 evidence | D-11 |
+| [0012](0012-value-encoding-in-triggers.md) | Value encoding inside triggers | Proposed; M1 evidence complete, owner decision pending | D-11, D-17 |
 
 Decision requests (`D-xx`) are listed in
 [`docs/project/decision-log.md`](../project/decision-log.md).

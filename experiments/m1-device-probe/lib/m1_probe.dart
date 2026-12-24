@@ -6,6 +6,7 @@ import 'src/env.dart';
 import 'src/harness.dart';
 import 'src/suite_compat.dart';
 import 'src/suite_connection.dart';
+import 'src/suite_encoding.dart';
 import 'src/suite_grouping.dart';
 import 'src/suite_suppression.dart';
 
@@ -19,6 +20,7 @@ final Map<String, Future<Recorder> Function(ProbeContext)> suites = {
   'compat': runCompatSuite, // E1, E2
   'connection': runConnectionSuite, // E3
   'suppression': runSuppressionSuite, // E4
+  'encoding': runEncodingSuite, // E5
   'grouping': runGroupingSuite, // E7
 };
 
