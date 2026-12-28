@@ -14,9 +14,14 @@ this wrapper:
 3. if flutter drive has not exited GRACE seconds after the tests passed,
    stops it and writes the device's copy to --out (compact JSON, as the
    device produced it), with a sidecar note saying where it came from;
-4. exits 0 only when the tests reported success and --out exists.
+4. if flutter drive prints nothing for IDLE seconds before the tests pass
+   (an iOS simulator install or launch that never returned), or fails before
+   the tests pass (an emulator going offline, a dependency download refused
+   with HTTP 429), stops it and runs it again, up to RETRIES more times;
+5. exits 0 only when the tests reported success and --out exists.
 
-Usage: run_drive.py --out PATH [--grace SECONDS] [--timeout SECONDS] -- CMD...
+Usage: run_drive.py --out PATH [--grace S] [--idle S] [--retries N]
+                    [--pause S] [--timeout S] -- CMD...
 """
 
 import argparse
@@ -57,23 +62,14 @@ def stop(proc):
             continue
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", required=True)
-    ap.add_argument("--grace", type=int, default=120)
-    ap.add_argument("--timeout", type=int, default=3600)
-    ap.add_argument("cmd", nargs=argparse.REMAINDER)
-    args = ap.parse_args()
-    cmd = args.cmd[1:] if args.cmd[:1] == ["--"] else args.cmd
-    if not cmd:
-        sys.exit("no command given")
-
+def run_once(cmd, grace, idle, deadline):
+    """Run CMD once. Returns (exit code, stop reason, passed, device copy)."""
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                             start_new_session=True)
     lines = queue.Queue()
     threading.Thread(target=reader, args=(proc.stdout, lines), daemon=True).start()
 
-    started = time.monotonic()
+    last_output = time.monotonic()
     collecting, chunks = False, []
     device_copy = None
     passed_at = None
@@ -82,9 +78,11 @@ def main():
 
     while True:
         now = time.monotonic()
-        if passed_at is not None and device_copy is not None and now - passed_at > args.grace:
+        if passed_at is not None and device_copy is not None and now - passed_at > grace:
             stopped_by = "grace"
-        elif now - started > args.timeout:
+        elif passed_at is None and now - last_output > idle:
+            stopped_by = "idle"
+        elif now > deadline:
             stopped_by = "timeout"
         if stopped_by:
             print(f"::warning::flutter drive still running ({stopped_by}); stopping it", flush=True)
@@ -106,10 +104,11 @@ def main():
             if proc.poll() is not None:
                 break
             continue
+        last_output = time.monotonic()
         sys.stdout.write(line)
         sys.stdout.flush()
         if PASSED in line and passed_at is None:
-            passed_at = time.monotonic()
+            passed_at = last_output
         if BEGIN in line:
             collecting, chunks = True, []
             continue
@@ -132,22 +131,50 @@ def main():
 
     rc = proc.wait()
     print(f"flutter drive exit code: {rc}", flush=True)
-    if os.path.exists(args.out):
-        # The driver wrote the file; keep its exit code unless we stopped it
-        # after the tests had passed.
-        if stopped_by == "grace":
+    return rc, stopped_by, passed_at is not None, device_copy
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--grace", type=int, default=120)
+    ap.add_argument("--idle", type=int, default=600)
+    ap.add_argument("--retries", type=int, default=1)
+    ap.add_argument("--pause", type=int, default=60)
+    ap.add_argument("--timeout", type=int, default=3600)
+    ap.add_argument("cmd", nargs=argparse.REMAINDER)
+    args = ap.parse_args()
+    cmd = args.cmd[1:] if args.cmd[:1] == ["--"] else args.cmd
+    if not cmd:
+        sys.exit("no command given")
+
+    deadline = time.monotonic() + args.timeout
+    rc = 1
+    for attempt in range(1, args.retries + 2):
+        if attempt > 1:
+            print(f"::warning::retrying flutter drive (attempt {attempt}) in {args.pause} s", flush=True)
+            time.sleep(args.pause)
+        rc, stopped_by, passed, device_copy = run_once(cmd, args.grace, args.idle, deadline)
+        if os.path.exists(args.out):
+            # The driver wrote the file. Keep its exit code unless we
+            # stopped it after the tests had passed.
+            return 0 if stopped_by == "grace" else rc
+        if passed and device_copy is not None:
+            os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+            with open(args.out, "wb") as fh:
+                fh.write(device_copy)
+            with open(args.out + ".recovered.txt", "w", encoding="utf-8") as fh:
+                fh.write("The driver did not deliver reportData. This file is the copy the\n"
+                         "device printed to its console, decoded by .github/scripts/run_drive.py.\n"
+                         f"Attempt {attempt}; flutter drive was stopped: {stopped_by or 'no, it exited without writing'}.\n")
+            print(f"::warning::wrote {args.out} from the device console copy", flush=True)
             return 0
-        return rc
-    if passed_at is not None and device_copy is not None:
-        os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
-        with open(args.out, "wb") as fh:
-            fh.write(device_copy)
-        with open(args.out + ".recovered.txt", "w", encoding="utf-8") as fh:
-            fh.write("The driver did not deliver reportData. This file is the copy the\n"
-                     "device printed to its console, decoded by .github/scripts/run_drive.py.\n"
-                     f"Reason flutter drive was stopped: {stopped_by or 'exited without writing'}.\n")
-        print(f"::warning::wrote {args.out} from the device console copy", flush=True)
-        return 0
+        if passed:
+            # The tests ran and passed but no copy arrived; a retry would
+            # only repeat a passing run, so report it as it is.
+            break
+        if stopped_by == "timeout":
+            break
     print("::error::no result file: the tests did not pass or the device copy was not received", flush=True)
     return rc or 1
 
