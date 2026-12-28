@@ -48,6 +48,16 @@ M1_OUT=build/device.json flutter drive \
 are listed under `suites_not_in_this_revision` in the output instead of
 failing the run.
 
+In CI, `flutter drive` runs under
+[`.github/scripts/run_drive.py`](../../.github/scripts/run_drive.py). On some
+Android API 34 emulator runs the probes passed but the driver never received
+the result document, and `flutter drive` waited until the job timed out. The
+device therefore also prints the document to its console (gzip and base64
+between `M1-DEVICE` markers), and the wrapper writes that copy to `M1_OUT` when
+the driver has not delivered it two minutes after the tests pass. A result
+recovered this way has a `.recovered.txt` note beside it. The wrapper changes
+no probe; it only makes sure a passing run keeps its result.
+
 ## Result documents
 
 Each document (`schema: sqlite_changefeed.m1-results/1`) holds:
