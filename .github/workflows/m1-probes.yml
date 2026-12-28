@@ -160,7 +160,7 @@ jobs:
           script: |
             mkdir -p "$GITHUB_WORKSPACE/out"
             adb shell getprop > "$GITHUB_WORKSPACE/out/android-api34-bench.getprop.txt"
-            flutter drive --profile --driver=test_driver/integration_test.dart --target=integration_test/m1_test.dart -d emulator-5554 --dart-define=M1_SUITES=bench --dart-define=M1_LABEL=android-api34-bench-profile
+            python3 "$GITHUB_WORKSPACE/.github/scripts/run_drive.py" --out "$M1_OUT" --timeout 4200 -- flutter drive --profile --driver=test_driver/integration_test.dart --target=integration_test/m1_test.dart -d emulator-5554 --dart-define=M1_SUITES=bench --dart-define=M1_LABEL=android-api34-bench-profile
       - name: Print result files to the log
         if: always()
         run: .github/scripts/print_results.sh out
