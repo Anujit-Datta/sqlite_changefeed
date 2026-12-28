@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Status** | Maintained from M0 onward |
-| **Date** | 2026-12-17, updated 2026-12-24 with M1 results |
+| **Date** | 2026-12-17, updated 2026-12-28 with M1 results and decisions |
 
 Likelihood and impact use **L**ow, **M**edium, **H**igh. "Validated" means a
 mitigation has evidence behind it; today no mitigation is validated on a
@@ -33,4 +33,4 @@ target platform.
 | R-20 | Platform SQLite fragmentation | Old or OEM-modified SQLite behaves differently | M | H | SQL feature floor (COMP-010); emulator matrix; device probes (Q-04) | Agent, M1 | Emulators and simulators in M1; physical and OEM devices open (Q-04) |
 | R-21 | Event semantics misunderstood | Consumers assume latest-state when log is mutation-based, or the reverse | M | M | Explicit semantics in the event model; tests of repeated updates | Agent, M2 | No |
 | R-22 | Single-maintainer project | Slow reviews, bus factor | M | M | Small PRs, clear docs, CI gates | Owner | — |
-| R-23 | `DROP COLUMN` does not protect capture triggers on Android 14+ and iOS | With `legacy_alter_table` on by default, dropping a captured column succeeds and the app's next write to the table fails (M1, P12) | M | H | Migration helper drops or regenerates triggers before schema changes; install and `doctor` self-test (proposal D-14) | Agent, M2 | Found in M1 |
+| R-23 | `DROP COLUMN` does not protect capture triggers on Android 14+ and iOS | With `legacy_alter_table` on by default, dropping a captured column succeeds and the app's next write to the table fails (M1, P12) | M | H | Migration helper drops or regenerates triggers before schema changes; install and `doctor` self-test (decision D-14, 2026-12-28) | Agent, M2 | Found in M1 |
