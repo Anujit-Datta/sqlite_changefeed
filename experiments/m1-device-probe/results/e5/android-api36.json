@@ -1,0 +1,2475 @@
+{
+  "schema": "sqlite_changefeed.m1-results/1",
+  "started_utc": "2026-12-24T15:34:20.988185Z",
+  "finished_utc": "2026-12-24T15:35:17.562380Z",
+  "environment": {
+    "labels": {
+      "label": "android-api36",
+      "options": ""
+    },
+    "adapter": "sqflite",
+    "pinned_packages": {
+      "sqflite": "2.4.8",
+      "sqflite_common_ffi": "2.4.8"
+    },
+    "dart_version": "3.14.4 (stable) (Tue Dec 15 00:00:34 2026 -0800) on \"android_x64\"",
+    "os": "android",
+    "os_version": "sdk_gphone64_x86_64-userdebug 16 BE2A.250530.026.F3 13894323 dev-keys",
+    "processors": 2,
+    "android_sdk_int": "36",
+    "sqlite_version": "3.44.3",
+    "sqlite_source_id": "2024-03-24 21:15:01 d68fb8b5dbb8305e00d2dd14d8fe6b3d9f67e2459102ff160d956a6b75ddc18e",
+    "compile_options": [],
+    "defaults": {
+      "journal_mode": "truncate",
+      "synchronous": 2,
+      "page_size": 4096,
+      "foreign_keys": 0,
+      "recursive_triggers": 0,
+      "legacy_alter_table": 1,
+      "busy_timeout": 2500
+    },
+    "databases_path": "/data/user/0/org.sqlitechangefeed.experiments.m1_probe/databases"
+  },
+  "suites_run": [
+    "compat",
+    "connection",
+    "suppression",
+    "encoding",
+    "grouping"
+  ],
+  "suites_not_in_this_revision": [],
+  "results": [
+    {
+      "suite": "compat",
+      "observations": [
+        {
+          "id": "F01",
+          "question": "SQLite library version",
+          "reference": "sqlite.org/lang_corefunc.html#sqlite_version",
+          "observed": "3.44.3",
+          "elapsed_ms": 9
+        },
+        {
+          "id": "F02",
+          "question": "Is json_object() available? (Q-01)",
+          "reference": "sqlite.org/json1.html",
+          "observed": "{\"a\":1,\"b\":\"x\"}",
+          "elapsed_ms": 9
+        },
+        {
+          "id": "F03",
+          "question": "Is json_array() available? (Q-01)",
+          "reference": "sqlite.org/json1.html",
+          "observed": "[1,\"a\",null]",
+          "elapsed_ms": 3
+        },
+        {
+          "id": "F04",
+          "question": "Is json_valid() available?",
+          "reference": "sqlite.org/json1.html",
+          "observed": 1,
+          "elapsed_ms": 2
+        },
+        {
+          "id": "F05",
+          "question": "Is the ->> operator available? (3.38.0)",
+          "reference": "sqlite.org/json1.html#jptr",
+          "observed": 1,
+          "elapsed_ms": 8
+        },
+        {
+          "id": "F06",
+          "question": "Is printf() available?",
+          "reference": "sqlite.org/printf.html",
+          "observed": "7-x",
+          "elapsed_ms": 1
+        },
+        {
+          "id": "F07",
+          "question": "Is iif() available? (3.32.0)",
+          "reference": "sqlite.org/lang_corefunc.html#iif",
+          "observed": "y",
+          "elapsed_ms": 2
+        },
+        {
+          "id": "F08",
+          "question": "Is unixepoch() available? (3.38.0)",
+          "reference": "sqlite.org/lang_datefunc.html",
+          "observed": 1767225600,
+          "elapsed_ms": 4
+        },
+        {
+          "id": "F09",
+          "question": "Are window functions available? (3.25.0)",
+          "reference": "sqlite.org/windowfunctions.html",
+          "observed": 3,
+          "elapsed_ms": 2
+        },
+        {
+          "id": "F10",
+          "question": "quote(), hex() and typeof() basics",
+          "reference": "sqlite.org/lang_corefunc.html",
+          "observed": "1|00FF|real",
+          "elapsed_ms": 9
+        },
+        {
+          "id": "F11",
+          "question": "Is UPSERT available? (3.24.0)",
+          "reference": "sqlite.org/lang_upsert.html",
+          "observed": 2,
+          "elapsed_ms": 37
+        },
+        {
+          "id": "F12",
+          "question": "Is RETURNING available? (3.35.0)",
+          "reference": "sqlite.org/lang_returning.html",
+          "observed": [
+            {
+              "id": 1
+            }
+          ],
+          "elapsed_ms": 14
+        },
+        {
+          "id": "F13",
+          "question": "Is ALTER TABLE RENAME COLUMN available? (3.25.0)",
+          "reference": "sqlite.org/lang_altertable.html",
+          "observed": "CREATE TABLE ren(b INTEGER)",
+          "elapsed_ms": 20
+        },
+        {
+          "id": "F14",
+          "question": "Is ALTER TABLE DROP COLUMN available? (3.35.0)",
+          "reference": "sqlite.org/lang_altertable.html",
+          "observed": "CREATE TABLE dropc(a INTEGER)",
+          "elapsed_ms": 21
+        },
+        {
+          "id": "F15",
+          "question": "Are STRICT tables available? (3.37.0)",
+          "reference": "sqlite.org/stricttables.html",
+          "observed": "created",
+          "elapsed_ms": 10
+        },
+        {
+          "id": "F16",
+          "question": "Which json functions does PRAGMA function_list report?",
+          "reference": "sqlite.org/pragma.html#pragma_function_list",
+          "observed": [
+            "json",
+            "json_array",
+            "json_array_length",
+            "json_error_position",
+            "json_extract",
+            "json_group_array",
+            "json_group_object",
+            "json_insert",
+            "json_object",
+            "json_patch",
+            "json_quote",
+            "json_remove",
+            "json_replace",
+            "json_set",
+            "json_type",
+            "json_valid"
+          ],
+          "elapsed_ms": 16
+        },
+        {
+          "id": "F17",
+          "question": "A trigger that calls an unknown function: does CREATE TRIGGER fail, or does the application write fail later?",
+          "reference": "sqlite.org/lang_createtrigger.html",
+          "observed": {
+            "create_trigger": "created",
+            "app_write": "error: DatabaseException(no such function: cf_no_such_function (code 1 SQLITE_ERROR): , while compiling: INSERT INTO fnt VALUES (1)) sql 'INSERT INTO fnt VALUES (1)' args []",
+            "rows_in_table": 0
+          },
+          "elapsed_ms": 44
+        },
+        {
+          "id": "P01",
+          "question": "AFTER INSERT/UPDATE/DELETE triggers capture each row change",
+          "reference": "sqlite.org/lang_createtrigger.html",
+          "observed": [
+            "I",
+            "U",
+            "D"
+          ],
+          "elapsed_ms": 91
+        },
+        {
+          "id": "P02",
+          "question": "Rolled-back transaction leaves neither row nor event",
+          "reference": "sqlite.org/lang_transaction.html",
+          "observed": {
+            "rows": 0,
+            "events": 0
+          },
+          "elapsed_ms": 93
+        },
+        {
+          "id": "P03",
+          "question": "ROLLBACK TO savepoint removes only that savepoint's events",
+          "reference": "sqlite.org/lang_savepoint.html",
+          "observed": [
+            "1"
+          ],
+          "elapsed_ms": 123
+        },
+        {
+          "id": "P04-OFF",
+          "question": "INSERT OR REPLACE deleting a conflicting row, recursive_triggers=OFF",
+          "reference": "sqlite.org/lang_conflict.html (REPLACE)",
+          "observed": {
+            "pragma_read_back": 0,
+            "events": [
+              "I:1",
+              "I:2"
+            ]
+          },
+          "elapsed_ms": 117
+        },
+        {
+          "id": "P04-ON",
+          "question": "INSERT OR REPLACE deleting a conflicting row, recursive_triggers=ON",
+          "reference": "sqlite.org/lang_conflict.html (REPLACE)",
+          "observed": {
+            "pragma_read_back": 1,
+            "events": [
+              "I:1",
+              "D:1",
+              "I:2"
+            ]
+          },
+          "elapsed_ms": 103
+        },
+        {
+          "id": "P05",
+          "question": "UPSERT (ON CONFLICT DO UPDATE) is captured as I then U",
+          "reference": "sqlite.org/lang_upsert.html",
+          "observed": [
+            "I",
+            "U"
+          ],
+          "elapsed_ms": 119
+        },
+        {
+          "id": "P06",
+          "question": "WITHOUT ROWID table with composite key is captured by triggers",
+          "reference": "sqlite.org/withoutrowid.html",
+          "observed": [
+            [
+              "stock",
+              "I",
+              "'dhaka','kbd'"
+            ],
+            [
+              "stock",
+              "U",
+              "'dhaka','kbd'"
+            ]
+          ],
+          "elapsed_ms": 139
+        },
+        {
+          "id": "P07",
+          "question": "DELETE without WHERE on a table with triggers emits one event per row",
+          "reference": "sqlite.org/lang_delete.html (truncate optimization)",
+          "observed": 5,
+          "elapsed_ms": 106
+        },
+        {
+          "id": "P08",
+          "question": "Write through a second connection (no app code involved) is captured",
+          "reference": "sqlite.org/lang_createtrigger.html",
+          "observed": [
+            "7"
+          ],
+          "elapsed_ms": 100
+        },
+        {
+          "id": "P09",
+          "question": "TEMP trigger fires only for the connection that created it",
+          "reference": "sqlite.org/lang_createtrigger.html (TEMP triggers)",
+          "observed": [
+            "2"
+          ],
+          "elapsed_ms": 82
+        },
+        {
+          "id": "P10",
+          "question": "json_object() with a BLOB argument, and with hex()",
+          "reference": "sqlite.org/json1.html (json_object)",
+          "observed": {
+            "raw_blob": "error: DatabaseException(JSON cannot hold BLOB values (code 1 SQLITE_ERROR)) sql 'SELECT json_object('b', x'00ff')' args []",
+            "hex_encoded": "{\"b\":\"00FF\"}"
+          },
+          "elapsed_ms": 35
+        },
+        {
+          "id": "P11",
+          "question": "UPDATE that changes nothing fires the trigger unless a WHEN clause filters it",
+          "reference": "sqlite.org/lang_createtrigger.html (WHEN)",
+          "observed": {
+            "unfiltered_events": 1,
+            "filtered_events": 0
+          },
+          "elapsed_ms": 93
+        },
+        {
+          "id": "P12",
+          "question": "ALTER TABLE DROP COLUMN on a column referenced by a capture trigger, and the next application write",
+          "reference": "sqlite.org/lang_altertable.html (DROP COLUMN)",
+          "observed": {
+            "drop_column": "succeeded",
+            "legacy_alter_table": 1,
+            "next_app_write": "error: DatabaseException(no such column: NEW.qty (code 1 SQLITE_ERROR): , while compiling: INSERT INTO items(id, name) VALUES (1, 'after-drop')) sql 'INSERT INTO items(id, name) VALUES (1, 'after-drop')' args []",
+            "events": []
+          },
+          "elapsed_ms": 57
+        },
+        {
+          "id": "P13",
+          "question": "RENAME COLUMN rewrites column references inside trigger bodies",
+          "reference": "sqlite.org/lang_altertable.html (RENAME COLUMN)",
+          "observed": {
+            "new_name_in_body": true,
+            "old_name_in_body": false
+          },
+          "elapsed_ms": 61
+        },
+        {
+          "id": "P14-rowid",
+          "question": "Next sequence after deleting the newest entries (rowid)",
+          "reference": "sqlite.org/autoinc.html",
+          "observed": 2,
+          "elapsed_ms": 51
+        },
+        {
+          "id": "P14-autoincrement",
+          "question": "Next sequence after deleting the newest entries (autoincrement)",
+          "reference": "sqlite.org/autoinc.html",
+          "observed": 4,
+          "elapsed_ms": 55
+        },
+        {
+          "id": "P16",
+          "question": "quote() keeps storage classes distinct (detailed round-trip tests are in E5)",
+          "reference": "sqlite.org/lang_corefunc.html (quote)",
+          "observed": [
+            "1",
+            "'1'",
+            "X'00FF'",
+            "NULL",
+            "'it''s'"
+          ],
+          "elapsed_ms": 12
+        }
+      ]
+    },
+    {
+      "suite": "connection",
+      "observations": [
+        {
+          "id": "C01",
+          "question": "Does recursive_triggers stay ON across ordinary calls, a transaction, a batch and 50 queries on one Database?",
+          "reference": "sqlite.org/pragma.html#pragma_recursive_triggers",
+          "observed": {
+            "readings": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              "[[{recursive_triggers: 1}]]"
+            ],
+            "replace_events": [
+              "I:10",
+              "D:10",
+              "I:11"
+            ]
+          },
+          "elapsed_ms": 415
+        },
+        {
+          "id": "C02",
+          "question": "Do 20 concurrent queries on one Database all see the setting (would reveal a pool of native connections)?",
+          "reference": "ADR-0008; sqflite connection model",
+          "observed": {
+            "rollback_journal": [
+              1
+            ],
+            "journal_mode_after_set": "wal",
+            "wal": [
+              1
+            ]
+          },
+          "elapsed_ms": 255
+        },
+        {
+          "id": "C03",
+          "question": "Is the setting applied through onConfigure, and does it survive close and reopen?",
+          "reference": "sqflite OpenDatabaseOptions.onConfigure",
+          "observed": {
+            "via_onConfigure": 1,
+            "replace_events": [
+              "I:20",
+              "D:20",
+              "I:21"
+            ],
+            "after_reopen_without_onConfigure": 0
+          },
+          "elapsed_ms": 126
+        },
+        {
+          "id": "C04",
+          "question": "Does opening the same path twice with singleInstance: true return the same Database object?",
+          "reference": "sqflite openDatabase singleInstance",
+          "observed": {
+            "identical": true,
+            "pragma_on_second_handle": 1
+          },
+          "elapsed_ms": 92
+        },
+        {
+          "id": "C05",
+          "question": "A second Database opened with singleInstance: false: does it inherit the setting, and is a REPLACE delete lost there?",
+          "reference": "sqlite.org/lang_conflict.html (REPLACE); FR-013",
+          "observed": {
+            "pragma_on_first": 1,
+            "pragma_on_second": 0,
+            "replace_events_on_second": [
+              "I:30",
+              "I:31"
+            ]
+          },
+          "elapsed_ms": 209
+        },
+        {
+          "id": "C06",
+          "question": "Does setting the pragma inside a transaction take effect?",
+          "reference": "sqlite.org/pragma.html#pragma_recursive_triggers",
+          "observed": {
+            "read_inside_transaction": 1,
+            "read_after_commit": 1,
+            "replace_events": [
+              "I:40",
+              "D:40",
+              "I:41"
+            ]
+          },
+          "elapsed_ms": 133
+        },
+        {
+          "id": "C07",
+          "question": "Does db.insert(conflictAlgorithm: replace) produce the delete event when the pragma is ON?",
+          "reference": "sqflite ConflictAlgorithm.replace; FR-013",
+          "observed": [
+            "I:1",
+            "D:1",
+            "I:2"
+          ],
+          "elapsed_ms": 124
+        },
+        {
+          "id": "C08-OFF",
+          "question": "An application trigger that updates its own table: how deep does it run with recursive_triggers=OFF (risk R-06)?",
+          "reference": "sqlite.org/lang_createtrigger.html; sqlite.org/limits.html#max_trigger_depth",
+          "observed": {
+            "update": "ok",
+            "final_qty": 2,
+            "events": [
+              "I",
+              "U",
+              "U"
+            ]
+          },
+          "elapsed_ms": 97
+        },
+        {
+          "id": "C08-ON",
+          "question": "An application trigger that updates its own table: how deep does it run with recursive_triggers=ON (risk R-06)?",
+          "reference": "sqlite.org/lang_createtrigger.html; sqlite.org/limits.html#max_trigger_depth",
+          "observed": {
+            "update": "ok",
+            "final_qty": 5,
+            "events": [
+              "I",
+              "U",
+              "U",
+              "U",
+              "U",
+              "U"
+            ]
+          },
+          "elapsed_ms": 77
+        },
+        {
+          "id": "C09",
+          "question": "sqflite Android-managed WAL (androidWalEnabled: true): do queries still see the setting, and is the REPLACE delete captured?",
+          "reference": "sqflite OpenDatabaseOptionsSqflitePlugin.androidWalEnabled; Android SQLiteConnectionPool",
+          "observed": {
+            "rawQuery": {
+              "journal_mode": "wal",
+              "concurrent_reads": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "read_inside_transaction": 1,
+              "replace_events": [
+                "I:50",
+                "D:50",
+                "I:51"
+              ]
+            },
+            "onConfigure": {
+              "journal_mode": "wal",
+              "concurrent_reads": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "read_inside_transaction": 1,
+              "replace_events": [
+                "I:50",
+                "D:50",
+                "I:51"
+              ]
+            }
+          },
+          "elapsed_ms": 198
+        }
+      ]
+    },
+    {
+      "suite": "suppression",
+      "observations": [
+        {
+          "id": "S01",
+          "question": "Sequential baseline: remote rows are not captured, a later local write is",
+          "reference": "docs/specs/sqlite-trigger-design.md section 4",
+          "observed": {
+            "rows": 3,
+            "events": [
+              [
+                "items",
+                "I",
+                "3"
+              ]
+            ],
+            "flag_after": 0
+          },
+          "elapsed_ms": 122
+        },
+        {
+          "id": "S02",
+          "question": "Error inside the scope: does rollback restore the flag and drop the applied rows?",
+          "reference": "sqlite.org/lang_transaction.html",
+          "observed": {
+            "transaction": "error: IntentionalRollback",
+            "flag_after": 0,
+            "rows": "2",
+            "events": [
+              [
+                "items",
+                "I",
+                "2"
+              ]
+            ]
+          },
+          "elapsed_ms": 112
+        },
+        {
+          "id": "S03",
+          "question": "Fault injection: the scope commits without clearing the flag. What happens to later local writes?",
+          "reference": "risk R-10",
+          "observed": {
+            "flag_after_commit": 1,
+            "events": []
+          },
+          "elapsed_ms": 71
+        },
+        {
+          "id": "S04-delete",
+          "question": "Concurrent writer on a second connection while a remote-apply scope is open (delete journal): is its write captured?",
+          "reference": "sqlite.org/lockingv3.html; sqlite.org/wal.html",
+          "observed": {
+            "b_started_ms": 101,
+            "b_write": "error: DatabaseException(database is locked (code 5 SQLITE_BUSY)) sql 'INSERT INTO items(id, name) VALUES (100, 'local-concurrent')' args []",
+            "b_finished_ms": 5129,
+            "a_committed_ms": 5455,
+            "events": [],
+            "flag_after": 0
+          },
+          "elapsed_ms": 5581
+        },
+        {
+          "id": "S04-wal",
+          "question": "Concurrent writer on a second connection while a remote-apply scope is open (wal journal): is its write captured?",
+          "reference": "sqlite.org/lockingv3.html; sqlite.org/wal.html",
+          "observed": {
+            "b_started_ms": 100,
+            "b_write": "error: DatabaseException(database is locked (code 5 SQLITE_BUSY)) sql 'INSERT INTO items(id, name) VALUES (100, 'local-concurrent')' args []",
+            "b_finished_ms": 5120,
+            "a_committed_ms": 5430,
+            "events": [],
+            "flag_after": 0
+          },
+          "elapsed_ms": 5520
+        },
+        {
+          "id": "S05",
+          "question": "Same Database object: a write issued outside the transaction while the scope is open",
+          "reference": "sqflite transaction locking",
+          "observed": {
+            "outside_write": "ok",
+            "outside_write_finished_ms": 317,
+            "scope_committed_ms": 313,
+            "events": [
+              [
+                "items",
+                "I",
+                "100"
+              ]
+            ]
+          },
+          "elapsed_ms": 371
+        },
+        {
+          "id": "S06a",
+          "question": "WAL: a second connection runs a raw BEGIN and reads before the scope commits, then writes. Is the write captured or refused?",
+          "reference": "sqlite.org/wal.html; SQLITE_BUSY_SNAPSHOT",
+          "observed": {
+            "b_begin": "ok",
+            "flag_seen_by_b_before": 0,
+            "scope": "error: DatabaseException(database is locked (code 5 SQLITE_BUSY)) sql 'BEGIN IMMEDIATE' args []",
+            "b_write": "ok",
+            "b_commit": "committed",
+            "events": [
+              [
+                "items",
+                "I",
+                "100"
+              ]
+            ]
+          },
+          "elapsed_ms": 2597
+        },
+        {
+          "id": "S06b",
+          "question": "WAL: a second connection holds an open read cursor from before the scope committed, then writes",
+          "reference": "sqlite.org/wal.html; sqflite rawQueryCursor",
+          "observed": {
+            "scope": "committed",
+            "b_write": "ok",
+            "events": [
+              "1",
+              "2",
+              "3",
+              "100"
+            ]
+          },
+          "elapsed_ms": 99
+        },
+        {
+          "id": "S07",
+          "question": "Can a persistent trigger read a connection-local TEMP table (an alternative to a shared flag)?",
+          "reference": "sqlite.org/lang_createtrigger.html",
+          "observed": {
+            "create_trigger": "created",
+            "write": "error: DatabaseException(no such table: main.cf_local (code 1 SQLITE_ERROR): , while compiling: INSERT INTO items(id, name) VALUES (1, 'a')) sql 'INSERT INTO items(id, name) VALUES (1, 'a')' args []",
+            "events": []
+          },
+          "elapsed_ms": 50
+        }
+      ]
+    },
+    {
+      "suite": "encoding",
+      "observations": [
+        {
+          "id": "V01",
+          "question": "Per-value round trip of the value corpus through each encoding",
+          "reference": "ADR-0012; FR-012",
+          "observed": [
+            {
+              "label": "null",
+              "stored_type": "null",
+              "typeof_quote_raw": "text",
+              "stored_bytes": null,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 4,
+                  "encoded": "NULL",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 13,
+                  "encoded": "[\"null\",null]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 6,
+                  "encoded": "[null]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": null
+            },
+            {
+              "label": "int_zero",
+              "stored_type": "integer",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 1,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 1,
+                  "encoded": "0",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 13,
+                  "encoded": "[\"integer\",0]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 3,
+                  "encoded": "[0]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "integer": "0"
+              }
+            },
+            {
+              "label": "int_one",
+              "stored_type": "integer",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 1,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 1,
+                  "encoded": "1",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 13,
+                  "encoded": "[\"integer\",1]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 3,
+                  "encoded": "[1]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "integer": "1"
+              }
+            },
+            {
+              "label": "int_minus_one",
+              "stored_type": "integer",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 2,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 2,
+                  "encoded": "-1",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 14,
+                  "encoded": "[\"integer\",-1]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 4,
+                  "encoded": "[-1]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "integer": "-1"
+              }
+            },
+            {
+              "label": "int_2^31-1",
+              "stored_type": "integer",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 10,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 10,
+                  "encoded": "2147483647",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 22,
+                  "encoded": "[\"integer\",2147483647]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 12,
+                  "encoded": "[2147483647]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "integer": "2147483647"
+              }
+            },
+            {
+              "label": "int_2^53+1",
+              "stored_type": "integer",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 16,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 16,
+                  "encoded": "9007199254740993",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 28,
+                  "encoded": "[\"integer\",9007199254740993]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 18,
+                  "encoded": "[9007199254740993]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "integer": "9007199254740993"
+              }
+            },
+            {
+              "label": "int64_max",
+              "stored_type": "integer",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 19,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 19,
+                  "encoded": "9223372036854775807",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 31,
+                  "encoded": "[\"integer\",9223372036854775807]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 21,
+                  "encoded": "[9223372036854775807]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "integer": "9223372036854775807"
+              }
+            },
+            {
+              "label": "int64_min",
+              "stored_type": "integer",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 20,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 20,
+                  "encoded": "-9223372036854775808",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 32,
+                  "encoded": "[\"integer\",-9223372036854775808]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 22,
+                  "encoded": "[-9223372036854775808]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "integer": "-9223372036854775808"
+              }
+            },
+            {
+              "label": "real_zero",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 3,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 3,
+                  "encoded": "0.0",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 12,
+                  "encoded": "[\"real\",0.0]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 5,
+                  "encoded": "[0.0]",
+                  "round_trip_exact": true
+                },
+                "printf_17g": {
+                  "bytes": 3,
+                  "encoded": "0.0",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "0.0",
+                "bits": "0000000000000000"
+              }
+            },
+            {
+              "label": "real_negative_zero",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 3,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 3,
+                  "encoded": "0.0",
+                  "round_trip_exact": false,
+                  "decoded": {
+                    "real": "0.0",
+                    "bits": "0000000000000000"
+                  },
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 12,
+                  "encoded": "[\"real\",0.0]",
+                  "round_trip_exact": false,
+                  "decoded": {
+                    "real": "0.0",
+                    "bits": "0000000000000000"
+                  }
+                },
+                "json_untyped": {
+                  "bytes": 5,
+                  "encoded": "[0.0]",
+                  "round_trip_exact": false,
+                  "decoded": {
+                    "real": "0.0",
+                    "bits": "0000000000000000"
+                  }
+                },
+                "printf_17g": {
+                  "bytes": 3,
+                  "encoded": "0.0",
+                  "round_trip_exact": false,
+                  "decoded": {
+                    "real": "0.0",
+                    "bits": "0000000000000000"
+                  }
+                }
+              },
+              "app_value": {
+                "real": "-0.0",
+                "bits": "8000000000000000"
+              }
+            },
+            {
+              "label": "real_one",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 3,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 3,
+                  "encoded": "1.0",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 12,
+                  "encoded": "[\"real\",1.0]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 5,
+                  "encoded": "[1.0]",
+                  "round_trip_exact": true
+                },
+                "printf_17g": {
+                  "bytes": 3,
+                  "encoded": "1.0",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "1.0",
+                "bits": "3FF0000000000000"
+              }
+            },
+            {
+              "label": "real_0.1",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 3,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 3,
+                  "encoded": "0.1",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 12,
+                  "encoded": "[\"real\",0.1]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 5,
+                  "encoded": "[0.1]",
+                  "round_trip_exact": true
+                },
+                "printf_17g": {
+                  "bytes": 19,
+                  "encoded": "0.10000000000000001",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "0.1",
+                "bits": "3FB999999999999A"
+              }
+            },
+            {
+              "label": "real_0.1+0.2",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 3,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 23,
+                  "encoded": "3.00000000000000044e-01",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 12,
+                  "encoded": "[\"real\",0.3]",
+                  "round_trip_exact": false,
+                  "decoded": {
+                    "real": "0.3",
+                    "bits": "3FD3333333333333"
+                  }
+                },
+                "json_untyped": {
+                  "bytes": 5,
+                  "encoded": "[0.3]",
+                  "round_trip_exact": false,
+                  "decoded": {
+                    "real": "0.3",
+                    "bits": "3FD3333333333333"
+                  }
+                },
+                "printf_17g": {
+                  "bytes": 19,
+                  "encoded": "0.30000000000000004",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "0.30000000000000004",
+                "bits": "3FD3333333333334"
+              }
+            },
+            {
+              "label": "real_one_third",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 17,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 23,
+                  "encoded": "3.33333333333333314e-01",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 26,
+                  "encoded": "[\"real\",0.333333333333333]",
+                  "round_trip_exact": false,
+                  "decoded": {
+                    "real": "0.333333333333333",
+                    "bits": "3FD555555555554F"
+                  }
+                },
+                "json_untyped": {
+                  "bytes": 19,
+                  "encoded": "[0.333333333333333]",
+                  "round_trip_exact": false,
+                  "decoded": {
+                    "real": "0.333333333333333",
+                    "bits": "3FD555555555554F"
+                  }
+                },
+                "printf_17g": {
+                  "bytes": 19,
+                  "encoded": "0.33333333333333331",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "0.3333333333333333",
+                "bits": "3FD5555555555555"
+              }
+            },
+            {
+              "label": "real_pi",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 16,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 23,
+                  "encoded": "3.14159265358979311e+00",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 25,
+                  "encoded": "[\"real\",3.14159265358979]",
+                  "round_trip_exact": false,
+                  "decoded": {
+                    "real": "3.14159265358979",
+                    "bits": "400921FB54442D11"
+                  }
+                },
+                "json_untyped": {
+                  "bytes": 18,
+                  "encoded": "[3.14159265358979]",
+                  "round_trip_exact": false,
+                  "decoded": {
+                    "real": "3.14159265358979",
+                    "bits": "400921FB54442D11"
+                  }
+                },
+                "printf_17g": {
+                  "bytes": 18,
+                  "encoded": "3.1415926535897931",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "3.141592653589793",
+                "bits": "400921FB54442D18"
+              }
+            },
+            {
+              "label": "real_1e16",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 7,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 7,
+                  "encoded": "1.0e+16",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 16,
+                  "encoded": "[\"real\",1.0e+16]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 9,
+                  "encoded": "[1.0e+16]",
+                  "round_trip_exact": true
+                },
+                "printf_17g": {
+                  "bytes": 19,
+                  "encoded": "10000000000000000.0",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "10000000000000000.0",
+                "bits": "4341C37937E08000"
+              }
+            },
+            {
+              "label": "real_2^53+1_as_real",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 20,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 21,
+                  "encoded": "9.007199254740992e+15",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 29,
+                  "encoded": "[\"real\",9.00719925474099e+15]",
+                  "round_trip_exact": false,
+                  "decoded": {
+                    "real": "9007199254740990.0",
+                    "bits": "433FFFFFFFFFFFFE"
+                  }
+                },
+                "json_untyped": {
+                  "bytes": 22,
+                  "encoded": "[9.00719925474099e+15]",
+                  "round_trip_exact": false,
+                  "decoded": {
+                    "real": "9007199254740990.0",
+                    "bits": "433FFFFFFFFFFFFE"
+                  }
+                },
+                "printf_17g": {
+                  "bytes": 18,
+                  "encoded": "9007199254740992.0",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "9007199254740992.0",
+                "bits": "4340000000000000"
+              }
+            },
+            {
+              "label": "real_123456789.123456789",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 16,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 23,
+                  "encoded": "1.23456789123456791e+08",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 25,
+                  "encoded": "[\"real\",123456789.123457]",
+                  "round_trip_exact": false,
+                  "decoded": {
+                    "real": "123456789.123457",
+                    "bits": "419D6F34547E6B83"
+                  }
+                },
+                "json_untyped": {
+                  "bytes": 18,
+                  "encoded": "[123456789.123457]",
+                  "round_trip_exact": false,
+                  "decoded": {
+                    "real": "123456789.123457",
+                    "bits": "419D6F34547E6B83"
+                  }
+                },
+                "printf_17g": {
+                  "bytes": 18,
+                  "encoded": "123456789.12345679",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "123456789.12345679",
+                "bits": "419D6F34547E6B75"
+              }
+            },
+            {
+              "label": "real_-2.5e17",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 8,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 8,
+                  "encoded": "-2.5e+17",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 17,
+                  "encoded": "[\"real\",-2.5e+17]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 10,
+                  "encoded": "[-2.5e+17]",
+                  "round_trip_exact": true
+                },
+                "printf_17g": {
+                  "bytes": 8,
+                  "encoded": "-2.5e+17",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "-250000000000000000.0",
+                "bits": "C38BC16D674EC800"
+              }
+            },
+            {
+              "label": "real_1e-300",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 8,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 8,
+                  "encoded": "1.0e-300",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 17,
+                  "encoded": "[\"real\",1.0e-300]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 10,
+                  "encoded": "[1.0e-300]",
+                  "round_trip_exact": true
+                },
+                "printf_17g": {
+                  "bytes": 8,
+                  "encoded": "1.0e-300",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "1e-300",
+                "bits": "01A56E1FC2F8F359"
+              }
+            },
+            {
+              "label": "real_min_normal",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 20,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 24,
+                  "encoded": "2.22507385850720138e-308",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 29,
+                  "encoded": "[\"real\",2.2250738585072e-308]",
+                  "round_trip_exact": false,
+                  "decoded": {
+                    "real": "2.2250738585072e-308",
+                    "bits": "000FFFFFFFFFFFFD"
+                  }
+                },
+                "json_untyped": {
+                  "bytes": 22,
+                  "encoded": "[2.2250738585072e-308]",
+                  "round_trip_exact": false,
+                  "decoded": {
+                    "real": "2.2250738585072e-308",
+                    "bits": "000FFFFFFFFFFFFD"
+                  }
+                },
+                "printf_17g": {
+                  "bytes": 23,
+                  "encoded": "2.2250738585072014e-308",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "2.2250738585072014e-308",
+                "bits": "0010000000000000"
+              }
+            },
+            {
+              "label": "real_min_subnormal",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 21,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 21,
+                  "encoded": "4.94065645841247e-324",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 30,
+                  "encoded": "[\"real\",4.94065645841247e-324]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 23,
+                  "encoded": "[4.94065645841247e-324]",
+                  "round_trip_exact": true
+                },
+                "printf_17g": {
+                  "bytes": 23,
+                  "encoded": "4.9406564584124654e-324",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "5e-324",
+                "bits": "0000000000000001"
+              }
+            },
+            {
+              "label": "real_max",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 21,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 25,
+                  "encoded": "1.797693134862315708e+308",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 30,
+                  "encoded": "[\"real\",1.79769313486232e+308]",
+                  "round_trip_exact": false,
+                  "decoded": {
+                    "real": "Infinity",
+                    "bits": "7FF0000000000000"
+                  }
+                },
+                "json_untyped": {
+                  "bytes": 23,
+                  "encoded": "[1.79769313486232e+308]",
+                  "round_trip_exact": false,
+                  "decoded": {
+                    "real": "Infinity",
+                    "bits": "7FF0000000000000"
+                  }
+                },
+                "printf_17g": {
+                  "bytes": 23,
+                  "encoded": "1.7976931348623157e+308",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "1.7976931348623157e+308",
+                "bits": "7FEFFFFFFFFFFFFF"
+              }
+            },
+            {
+              "label": "real_infinity",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 3,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 3,
+                  "encoded": "Inf",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": "error: DatabaseException(no such column: Inf (code 1 SQLITE_ERROR): , while compiling: SELECT (Inf) IS v FROM enc WHERE id = ?) sql 'SELECT (Inf) IS v FROM enc WHERE id = ?' args [24]"
+                },
+                "json_typed": {
+                  "bytes": 17,
+                  "encoded": "[\"real\",9.0e+999]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 10,
+                  "encoded": "[9.0e+999]",
+                  "round_trip_exact": true
+                },
+                "printf_17g": {
+                  "bytes": 3,
+                  "encoded": "Inf",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "Infinity",
+                "bits": "7FF0000000000000"
+              }
+            },
+            {
+              "label": "real_negative_infinity",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 4,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 4,
+                  "encoded": "-Inf",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": "error: DatabaseException(no such column: Inf (code 1 SQLITE_ERROR): , while compiling: SELECT (-Inf) IS v FROM enc WHERE id = ?) sql 'SELECT (-Inf) IS v FROM enc WHERE id = ?' args [25]"
+                },
+                "json_typed": {
+                  "bytes": 18,
+                  "encoded": "[\"real\",-9.0e+999]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 11,
+                  "encoded": "[-9.0e+999]",
+                  "round_trip_exact": true
+                },
+                "printf_17g": {
+                  "bytes": 4,
+                  "encoded": "-Inf",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "-Infinity",
+                "bits": "FFF0000000000000"
+              }
+            },
+            {
+              "label": "text_empty",
+              "stored_type": "text",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 0,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 2,
+                  "encoded": "''",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 11,
+                  "encoded": "[\"text\",\"\"]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 4,
+                  "encoded": "[\"\"]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "text": "",
+                "utf8_bytes": 0
+              }
+            },
+            {
+              "label": "text_digit_one",
+              "stored_type": "text",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 1,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 3,
+                  "encoded": "'1'",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 12,
+                  "encoded": "[\"text\",\"1\"]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 5,
+                  "encoded": "[\"1\"]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "text": "1",
+                "utf8_bytes": 1
+              }
+            },
+            {
+              "label": "text_apostrophe",
+              "stored_type": "text",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 4,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 7,
+                  "encoded": "'it''s'",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 15,
+                  "encoded": "[\"text\",\"it's\"]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 8,
+                  "encoded": "[\"it's\"]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "text": "it's",
+                "utf8_bytes": 4
+              }
+            },
+            {
+              "label": "text_json_specials",
+              "stored_type": "text",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 10,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 12,
+                  "encoded": "'\"q\" \\ / \n\t'",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 26,
+                  "encoded": "[\"text\",\"\\\"q\\\" \\\\ / \\n\\t\"]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 19,
+                  "encoded": "[\"\\\"q\\\" \\\\ / \\n\\t\"]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "text": "\"q\" \\ / \n\t",
+                "utf8_bytes": 10
+              }
+            },
+            {
+              "label": "text_bengali",
+              "stored_type": "text",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 15,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 17,
+                  "encoded": "'বাংলা'",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 26,
+                  "encoded": "[\"text\",\"বাংলা\"]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 19,
+                  "encoded": "[\"বাংলা\"]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "text": "বাংলা",
+                "utf8_bytes": 15
+              }
+            },
+            {
+              "label": "text_emoji",
+              "stored_type": "text",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 7,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 9,
+                  "encoded": "'ok 😀'",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 18,
+                  "encoded": "[\"text\",\"ok 😀\"]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 11,
+                  "encoded": "[\"ok 😀\"]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "text": "ok 😀",
+                "utf8_bytes": 7
+              }
+            },
+            {
+              "label": "text_with_nul",
+              "stored_type": "text",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 3,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 3,
+                  "encoded": "'a'",
+                  "round_trip_exact": false,
+                  "decoded": {
+                    "text": "a",
+                    "utf8_bytes": 1
+                  },
+                  "sqlite_reparse_is_equal": 0
+                },
+                "json_typed": {
+                  "bytes": 19,
+                  "encoded": "[\"text\",\"a\\u0000b\"]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 12,
+                  "encoded": "[\"a\\u0000b\"]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "text": "a\u0000b",
+                "utf8_bytes": 3
+              }
+            },
+            {
+              "label": "text_64kib",
+              "stored_type": "text",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 65536,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 65538,
+                  "encoded": "'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx... (65538 chars)",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 65547,
+                  "encoded": "[\"text\",\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx... (65547 chars)",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 65540,
+                  "encoded": "[\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx... (65540 chars)",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx... (65536 chars)",
+                "utf8_bytes": 65536
+              }
+            },
+            {
+              "label": "blob_empty",
+              "stored_type": "blob",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 0,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 3,
+                  "encoded": "X''",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 11,
+                  "encoded": "[\"blob\",\"\"]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "encode": "error: DatabaseException(JSON cannot hold BLOB values (code 1 SQLITE_ERROR)) sql 'SELECT json_array(v) AS e, length(CAST(json_array(v) AS BLOB)) AS n FROM enc WHERE id = ?' args [34]"
+                }
+              },
+              "app_value": {
+                "blob": ""
+              }
+            },
+            {
+              "label": "blob_00",
+              "stored_type": "blob",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 1,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 5,
+                  "encoded": "X'00'",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 13,
+                  "encoded": "[\"blob\",\"00\"]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "encode": "error: DatabaseException(JSON cannot hold BLOB values (code 1 SQLITE_ERROR)) sql 'SELECT json_array(v) AS e, length(CAST(json_array(v) AS BLOB)) AS n FROM enc WHERE id = ?' args [35]"
+                }
+              },
+              "app_value": {
+                "blob": "00"
+              }
+            },
+            {
+              "label": "blob_00ff",
+              "stored_type": "blob",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 2,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 7,
+                  "encoded": "X'00FF'",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 15,
+                  "encoded": "[\"blob\",\"00FF\"]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "encode": "error: DatabaseException(JSON cannot hold BLOB values (code 1 SQLITE_ERROR)) sql 'SELECT json_array(v) AS e, length(CAST(json_array(v) AS BLOB)) AS n FROM enc WHERE id = ?' args [36]"
+                }
+              },
+              "app_value": {
+                "blob": "00FF"
+              }
+            },
+            {
+              "label": "blob_64kib",
+              "stored_type": "blob",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 65536,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 131075,
+                  "encoded": "X'0726456483A2C1E0FF1E3D5C7B9AB9D8F71635547392B1D0EF0E2D4C6B... (131075 chars)",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 131083,
+                  "encoded": "[\"blob\",\"0726456483A2C1E0FF1E3D5C7B9AB9D8F71635547392B1D0EF0... (131083 chars)",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "encode": "error: DatabaseException(JSON cannot hold BLOB values (code 1 SQLITE_ERROR)) sql 'SELECT json_array(v) AS e, length(CAST(json_array(v) AS BLOB)) AS n FROM enc WHERE id = ?' args [37]"
+                }
+              },
+              "app_value": {
+                "blob": "0726456483A2C1E0FF1E3D5C7B9AB9D8... (65536 bytes)"
+              }
+            }
+          ],
+          "elapsed_ms": 1107
+        },
+        {
+          "id": "V02",
+          "question": "REAL exactness over 2,000 pseudo-random finite doubles (whole range)",
+          "reference": "ADR-0012; risk R-19",
+          "observed": {
+            "quote": {
+              "exact": 2000,
+              "total": 2000,
+              "examples_not_exact": []
+            },
+            "json_typed": {
+              "exact": 122,
+              "total": 2000,
+              "examples_not_exact": [
+                {
+                  "app": {
+                    "real": "7.1372781637703055e+295",
+                    "bits": "7D5BF0274E261634"
+                  },
+                  "encoded": "[\"real\",7.13727816377031e+295]",
+                  "decoded": {
+                    "real": "7.13727816377031e+295",
+                    "bits": "7D5BF0274E261639"
+                  }
+                },
+                {
+                  "app": {
+                    "real": "9.644078631397072e-258",
+                    "bits": "0A92890227FF659E"
+                  },
+                  "encoded": "[\"real\",9.64407863139707e-258]",
+                  "decoded": {
+                    "real": "9.64407863139707e-258",
+                    "bits": "0A92890227FF659D"
+                  }
+                },
+                {
+                  "app": {
+                    "real": "6.249693125301632e+297",
+                    "bits": "7DC31CBFB8DECA5A"
+                  },
+                  "encoded": "[\"real\",6.24969312530163e+297]",
+                  "decoded": {
+                    "real": "6.24969312530163e+297",
+                    "bits": "7DC31CBFB8DECA59"
+                  }
+                },
+                {
+                  "app": {
+                    "real": "5.376187847348225e+270",
+                    "bits": "78245A5DD93B1E6C"
+                  },
+                  "encoded": "[\"real\",5.37618784734823e+270]",
+                  "decoded": {
+                    "real": "5.37618784734823e+270",
+                    "bits": "78245A5DD93B1E71"
+                  }
+                },
+                {
+                  "app": {
+                    "real": "1.0380645632514993e-303",
+                    "bits": "0106C7A13B2ABC81"
+                  },
+                  "encoded": "[\"real\",1.0380645632515e-303]",
+                  "decoded": {
+                    "real": "1.0380645632515e-303",
+                    "bits": "0106C7A13B2ABC85"
+                  }
+                }
+              ]
+            },
+            "json_untyped": {
+              "exact": 122,
+              "total": 2000,
+              "examples_not_exact": [
+                {
+                  "app": {
+                    "real": "7.1372781637703055e+295",
+                    "bits": "7D5BF0274E261634"
+                  },
+                  "encoded": "[7.13727816377031e+295]",
+                  "decoded": {
+                    "real": "7.13727816377031e+295",
+                    "bits": "7D5BF0274E261639"
+                  }
+                },
+                {
+                  "app": {
+                    "real": "9.644078631397072e-258",
+                    "bits": "0A92890227FF659E"
+                  },
+                  "encoded": "[9.64407863139707e-258]",
+                  "decoded": {
+                    "real": "9.64407863139707e-258",
+                    "bits": "0A92890227FF659D"
+                  }
+                },
+                {
+                  "app": {
+                    "real": "6.249693125301632e+297",
+                    "bits": "7DC31CBFB8DECA5A"
+                  },
+                  "encoded": "[6.24969312530163e+297]",
+                  "decoded": {
+                    "real": "6.24969312530163e+297",
+                    "bits": "7DC31CBFB8DECA59"
+                  }
+                },
+                {
+                  "app": {
+                    "real": "5.376187847348225e+270",
+                    "bits": "78245A5DD93B1E6C"
+                  },
+                  "encoded": "[5.37618784734823e+270]",
+                  "decoded": {
+                    "real": "5.37618784734823e+270",
+                    "bits": "78245A5DD93B1E71"
+                  }
+                },
+                {
+                  "app": {
+                    "real": "1.0380645632514993e-303",
+                    "bits": "0106C7A13B2ABC81"
+                  },
+                  "encoded": "[1.0380645632515e-303]",
+                  "decoded": {
+                    "real": "1.0380645632515e-303",
+                    "bits": "0106C7A13B2ABC85"
+                  }
+                }
+              ]
+            },
+            "printf_17g": {
+              "exact": 2000,
+              "total": 2000,
+              "examples_not_exact": []
+            },
+            "quote_sqlite_reparse_equal": 2000,
+            "app_read_equals_bound": 2000
+          },
+          "elapsed_ms": 1025
+        },
+        {
+          "id": "V03",
+          "question": "Row images in triggers: bytes per event and write time, quote() versus JSON",
+          "reference": "ADR-0012; NFR-005 (indicative; benchmarks are in E6)",
+          "observed": {
+            "rows_per_run": 5000,
+            "runs": 7,
+            "none": {
+              "median_us": 455485,
+              "raw_us": [
+                481004,
+                455485,
+                484767,
+                460625,
+                389779,
+                391981,
+                325393
+              ],
+              "size": {
+                "avg_new_row_text_bytes": null,
+                "page_count": 59,
+                "page_size": 4096
+              }
+            },
+            "quote": {
+              "median_us": 522684,
+              "raw_us": [
+                522684,
+                549982,
+                319100,
+                316052,
+                525877,
+                549679,
+                318570
+              ],
+              "size": {
+                "avg_new_row_text_bytes": 66.551,
+                "page_count": 166,
+                "page_size": 4096
+              }
+            },
+            "json_object": {
+              "median_us": 720620,
+              "raw_us": [
+                457442,
+                483686,
+                384992,
+                720620,
+                1113766,
+                1098668,
+                1288868
+              ],
+              "size": {
+                "avg_new_row_text_bytes": 100.61,
+                "page_count": 210,
+                "page_size": 4096
+              }
+            },
+            "json_array": {
+              "median_us": 875439,
+              "raw_us": [
+                935460,
+                592075,
+                620498,
+                793481,
+                1146685,
+                1076170,
+                875439
+              ],
+              "size": {
+                "avg_new_row_text_bytes": 61.61,
+                "page_count": 159,
+                "page_size": 4096
+              }
+            },
+            "shadow_table": {
+              "median_us": 687463,
+              "raw_us": [
+                643972,
+                929600,
+                590449,
+                938413,
+                873261,
+                687463,
+                437605
+              ],
+              "size": {
+                "avg_new_row_text_bytes": null,
+                "page_count": 140,
+                "page_size": 4096
+              }
+            },
+            "typed_side_table": {
+              "median_us": 754743,
+              "raw_us": [
+                754743,
+                463161,
+                712668,
+                853879,
+                892608,
+                1105796,
+                463984
+              ],
+              "size": {
+                "avg_new_row_text_bytes": null,
+                "page_count": 233,
+                "page_size": 4096
+              }
+            }
+          },
+          "elapsed_ms": 30631
+        },
+        {
+          "id": "V04",
+          "question": "Trigger pipeline: application writes the corpus and 2,000 random doubles; are the captured images exact?",
+          "reference": "ADR-0012; FR-012; risk R-19",
+          "observed": {
+            "values_written": 2037,
+            "rows_captured": 2037,
+            "insert_errors": [],
+            "json_available": true,
+            "image_seq_equals_log_seq": 2037,
+            "reals_captured": 2017,
+            "exact": {
+              "quote": 2035,
+              "printf_17g_reals": 2016,
+              "json_typed": 157,
+              "shadow_image": 2037
+            },
+            "examples_not_exact": {
+              "quote": [
+                {
+                  "app": {
+                    "real": "-0.0",
+                    "bits": "8000000000000000"
+                  },
+                  "encoded": "0.0",
+                  "decoded": {
+                    "real": "0.0",
+                    "bits": "0000000000000000"
+                  }
+                },
+                {
+                  "app": {
+                    "text": "a\u0000b",
+                    "utf8_bytes": 3
+                  },
+                  "encoded": "'a'",
+                  "decoded": {
+                    "text": "a",
+                    "utf8_bytes": 1
+                  }
+                }
+              ],
+              "printf_17g_reals": [
+                {
+                  "app": {
+                    "real": "-0.0",
+                    "bits": "8000000000000000"
+                  },
+                  "encoded": "0.0",
+                  "decoded": {
+                    "real": "0.0",
+                    "bits": "0000000000000000"
+                  }
+                }
+              ],
+              "json_typed": [
+                {
+                  "app": {
+                    "real": "-0.0",
+                    "bits": "8000000000000000"
+                  },
+                  "encoded": "[\"real\",0.0]",
+                  "decoded": {
+                    "real": "0.0",
+                    "bits": "0000000000000000"
+                  }
+                },
+                {
+                  "app": {
+                    "real": "0.30000000000000004",
+                    "bits": "3FD3333333333334"
+                  },
+                  "encoded": "[\"real\",0.3]",
+                  "decoded": {
+                    "real": "0.3",
+                    "bits": "3FD3333333333333"
+                  }
+                },
+                {
+                  "app": {
+                    "real": "0.3333333333333333",
+                    "bits": "3FD5555555555555"
+                  },
+                  "encoded": "[\"real\",0.333333333333333]",
+                  "decoded": {
+                    "real": "0.333333333333333",
+                    "bits": "3FD555555555554F"
+                  }
+                },
+                {
+                  "app": {
+                    "real": "3.141592653589793",
+                    "bits": "400921FB54442D18"
+                  },
+                  "encoded": "[\"real\",3.14159265358979]",
+                  "decoded": {
+                    "real": "3.14159265358979",
+                    "bits": "400921FB54442D11"
+                  }
+                }
+              ],
+              "shadow_image": []
+            }
+          },
+          "elapsed_ms": 1838
+        }
+      ]
+    },
+    {
+      "suite": "grouping",
+      "observations": [
+        {
+          "id": "G01",
+          "question": "Two wrapped transactions across two tables, plus one unwrapped autocommit write",
+          "reference": "FR-025; Q-05",
+          "observed": [
+            [
+              "items",
+              "I",
+              "1",
+              1
+            ],
+            [
+              "notes",
+              "I",
+              "1",
+              1
+            ],
+            [
+              "items",
+              "U",
+              "1",
+              1
+            ],
+            [
+              "items",
+              "I",
+              "2",
+              null
+            ],
+            [
+              "items",
+              "D",
+              "2",
+              2
+            ],
+            [
+              "notes",
+              "U",
+              "1",
+              2
+            ]
+          ],
+          "elapsed_ms": 67
+        },
+        {
+          "id": "G02",
+          "question": "A rolled-back wrapped transaction: are the counter and the log consistent afterwards?",
+          "reference": "sqlite.org/lang_transaction.html",
+          "observed": {
+            "rolled_back": "error: IntentionalRollback",
+            "events": [
+              [
+                "items",
+                "I",
+                "1",
+                1
+              ],
+              [
+                "items",
+                "I",
+                "3",
+                2
+              ]
+            ],
+            "context": {
+              "tx": null,
+              "tx_next": 2
+            }
+          },
+          "elapsed_ms": 105
+        },
+        {
+          "id": "G03",
+          "question": "A savepoint rolled back inside a wrapped transaction keeps the outer group id",
+          "reference": "sqlite.org/lang_savepoint.html",
+          "observed": [
+            [
+              "items",
+              "I",
+              "1",
+              1
+            ],
+            [
+              "items",
+              "I",
+              "3",
+              1
+            ]
+          ],
+          "elapsed_ms": 73
+        },
+        {
+          "id": "G04",
+          "question": "A write on a second connection right after a wrapped transaction gets NULL",
+          "reference": "FR-025",
+          "observed": [
+            [
+              "items",
+              "I",
+              "1",
+              1
+            ],
+            [
+              "items",
+              "I",
+              "2",
+              null
+            ]
+          ],
+          "elapsed_ms": 123
+        },
+        {
+          "id": "G05",
+          "question": "Fault injection: the wrapper commits without clearing tx. Which group do later unwrapped writes get?",
+          "reference": "risk R-11",
+          "observed": [
+            [
+              "items",
+              "I",
+              "1",
+              1
+            ],
+            [
+              "items",
+              "I",
+              "2",
+              1
+            ]
+          ],
+          "elapsed_ms": 70
+        },
+        {
+          "id": "G06",
+          "question": "Indicative cost of the tx subquery: 5,000 inserts in one transaction, median of 7 runs",
+          "reference": "NFR-005 (indicative only; benchmarks are in E6)",
+          "observed": {
+            "median_us_without_tx": 146769,
+            "median_us_with_tx": 132839,
+            "raw_us_without_tx": [
+              162689,
+              164386,
+              138821,
+              141872,
+              146769,
+              149286,
+              137321
+            ],
+            "raw_us_with_tx": [
+              167043,
+              136744,
+              131249,
+              130570,
+              152282,
+              130203,
+              132839
+            ]
+          },
+          "elapsed_ms": 2343
+        }
+      ]
+    }
+  ]
+}
