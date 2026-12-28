@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Evidence for review. Proposals in section 4 and decision request D-16 await the owner. |
+| **Status** | Evidence for review. The proposals in section 4 were accepted by the owner on 2026-12-28 (decision D-16). |
 | **Date** | 2026-12-24 |
 | **Plan** | [Milestone M1](../plans/milestone-m1.md), experiments E4 and E7 |
 | **Raw results** | [`experiments/m1-device-probe/results/e4-e7/`](../../experiments/m1-device-probe/results/e4-e7/) (runs, jobs and SHA-256 in [`PROVENANCE.md`](../../experiments/m1-device-probe/results/e4-e7/PROVENANCE.md)) |
@@ -106,9 +106,10 @@ safe as the wrapper's clean-up (G05).
 **D-16: suppression and grouping design (blocks: M2 core and M3 adapter).**
 Recommendation: keep the `_cf_context` flag for FR-024 and adopt the
 counter candidate for FR-025, with the four proposals in section 4. The
-alternative for grouping, deferring FR-025 (P1) past 1.0, is also open.
+alternative for grouping was deferring FR-025 (P1) past 1.0.
 
-Proposed risk register changes, to apply when D-16 is decided:
+**Decided 2026-12-28:** the owner accepted the recommendation ("Accept
+all"). The risk register changes below are applied in this pull request:
 
 - R-10: validated on every M1 environment; residual risk is a scope that
   commits with the flag set (S03), mitigated by proposals 1 and 2.

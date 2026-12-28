@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Evidence for review. The decision is the owner's: [ADR-0012](../adr/0012-value-encoding-in-triggers.md), decision request D-17. |
+| **Status** | Evidence for review. The owner accepted the recommendation on 2026-12-28: [ADR-0012](../adr/0012-value-encoding-in-triggers.md), decision D-17. |
 | **Date** | 2026-12-24 |
 | **Plan** | [Milestone M1](../plans/milestone-m1.md), experiment E5 |
 | **Raw results** | [`experiments/m1-device-probe/results/e5/`](../../experiments/m1-device-probe/results/e5/) (runs, jobs and SHA-256 in [`PROVENANCE.md`](../../experiments/m1-device-probe/results/e5/PROVENANCE.md)) |
@@ -60,7 +60,7 @@ Android emulators and the Linux host but not on the iOS simulators, where
 SQLite's own REAL-to-text conversion loses precision. A typeless shadow
 row copies the value itself and was exact on every environment. Size and
 time are compared in [ADR-0012](../adr/0012-value-encoding-in-triggers.md),
-which records the recommendation as decision request D-17.
+which records the decision (D-17, accepted 2026-12-28).
 
 ## 4. Gaps
 
