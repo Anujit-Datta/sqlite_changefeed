@@ -55,8 +55,11 @@ the result document, and `flutter drive` waited until the job timed out. The
 device therefore also prints the document to its console (gzip and base64
 between `M1-DEVICE` markers), and the wrapper writes that copy to `M1_OUT` when
 the driver has not delivered it two minutes after the tests pass. A result
-recovered this way has a `.recovered.txt` note beside it. The wrapper changes
-no probe; it only makes sure a passing run keeps its result.
+recovered this way has a `.recovered.txt` note beside it. The wrapper also
+runs `flutter drive` once more when it fails or prints nothing for ten minutes
+before the tests pass (an iOS simulator launch that never returned, an emulator
+that went offline, a dependency download refused with HTTP 429). It changes no
+probe; it only makes sure a passing run keeps its result.
 
 ## Result documents
 
