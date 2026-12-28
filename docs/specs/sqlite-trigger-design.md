@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Status** | Approved (2026-12-23, decision D-13) |
-| **Date** | 2026-12-17 |
+| **Date** | 2026-12-17, updated 2026-12-28 for ADR-0012 |
 | **Requirements** | FR-001 to FR-015, FR-020 to FR-024, SEC-006 |
 | **Related** | [ADR-0002](../adr/0002-trigger-based-capture.md), [ADR-0007](../adr/0007-trigger-lifecycle.md), [ADR-0012](../adr/0012-value-encoding-in-triggers.md) |
 
@@ -34,6 +34,7 @@ All names start with the reserved prefix `_cf_` (FR-015).
 | `_cf_context` | Single-row table holding transaction-scoped flags such as remote-apply suppression (FR-024) |
 | `_cf_cursors` | One row per named consumer: last acknowledged sequence (FR-017) |
 | `_cf_<table>_ai`, `_cf_<table>_au`, `_cf_<table>_ad` | AFTER INSERT, UPDATE, DELETE triggers per monitored table |
+| `_cf_img_<table>` | Row images for `after` and `full` payloads: `seq` plus one typeless column per captured column, so values keep their exact storage class and value ([ADR-0012](../adr/0012-value-encoding-in-triggers.md)) |
 
 Trigger names longer than a safe limit, or table names with characters that
 need quoting, use a deterministic short hash of the table name instead of the
@@ -41,35 +42,44 @@ raw name (for example `_cf_t3f9a1c2_ai`); `_cf_tables` maps hash to table.
 
 ## 3. Trigger templates (illustrative)
 
-The examples use the JSON encoding option from ADR-0012 for readability, for a
-table `sales(id INTEGER PRIMARY KEY, total INTEGER, note TEXT)` with policy
+The examples use the encoding accepted in
+[ADR-0012](../adr/0012-value-encoding-in-triggers.md) (decision D-17): keys
+as `quote()` text in `_cf_changes.pk`, and row images as native values in a
+typeless shadow table. They are for a table
+`sales(id INTEGER PRIMARY KEY, total INTEGER, note TEXT)` with policy
 `after`. The real generator quotes every identifier and derives column lists
-from the live schema.
+from the live schema; composite keys join the `quote()` literals with `,`.
 
 ```sql
+CREATE TABLE "_cf_img_sales"(seq INTEGER PRIMARY KEY, "id", "total", "note");
+
 CREATE TRIGGER "_cf_sales_ai" AFTER INSERT ON "sales"
 WHEN (SELECT suppress FROM "_cf_context" WHERE id = 1) = 0
 BEGIN
-  INSERT INTO "_cf_changes"(tbl, op, pk, new_row)
-  VALUES ('sales', 'I', json_array(NEW."id"),
-          json_object('id', NEW."id", 'total', NEW."total", 'note', NEW."note"));
+  INSERT INTO "_cf_changes"(tbl, op, pk) VALUES ('sales', 'I', quote(NEW."id"));
+  INSERT INTO "_cf_img_sales" VALUES (last_insert_rowid(), NEW."id", NEW."total", NEW."note");
 END;
 
 CREATE TRIGGER "_cf_sales_au" AFTER UPDATE ON "sales"
 WHEN (SELECT suppress FROM "_cf_context" WHERE id = 1) = 0
 BEGIN
-  INSERT INTO "_cf_changes"(tbl, op, pk, old_pk, new_row)
-  VALUES ('sales', 'U', json_array(NEW."id"),
-          CASE WHEN OLD."id" IS NOT NEW."id" THEN json_array(OLD."id") END,
-          json_object('id', NEW."id", 'total', NEW."total", 'note', NEW."note"));
+  INSERT INTO "_cf_changes"(tbl, op, pk, old_pk)
+  VALUES ('sales', 'U', quote(NEW."id"),
+          CASE WHEN OLD."id" IS NOT NEW."id" THEN quote(OLD."id") END);
+  INSERT INTO "_cf_img_sales" VALUES (last_insert_rowid(), NEW."id", NEW."total", NEW."note");
 END;
 
 CREATE TRIGGER "_cf_sales_ad" AFTER DELETE ON "sales"
 WHEN (SELECT suppress FROM "_cf_context" WHERE id = 1) = 0
 BEGIN
-  INSERT INTO "_cf_changes"(tbl, op, pk) VALUES ('sales', 'D', json_array(OLD."id"));
+  INSERT INTO "_cf_changes"(tbl, op, pk) VALUES ('sales', 'D', quote(OLD."id"));
 END;
 ```
+
+Inside a trigger, `last_insert_rowid()` returns the `seq` of the change-log
+row the trigger just inserted (M1 probe V04 confirmed this on every target).
+The `full` policy also records a before-image for UPDATE and DELETE; its
+table layout is specified with the generator in M2.
 
 Rules for the generator:
 

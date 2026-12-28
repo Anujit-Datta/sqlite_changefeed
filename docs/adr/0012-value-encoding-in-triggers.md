@@ -1,8 +1,7 @@
 # ADR-0012: Value encoding inside triggers
 
-- **Status:** Proposed. M1 evidence is complete; the recommendation below
-  awaits the owner's decision (decision request D-17).
-- **Date:** 2026-12-17, updated 2026-12-24 with M1 experiment E5
+- **Status:** Accepted (2026-12-28, decision D-17)
+- **Date:** 2026-12-17, updated 2026-12-24 with M1 experiment E5, accepted 2026-12-28
 - **Deciders:** repository owner
 - **Requirements:** FR-006, FR-007, FR-011, FR-012, COMP-010
 
@@ -69,7 +68,11 @@ Write times on emulators and simulators vary more between runs than
 between candidates; see the raw files, and experiment E6 for the
 benchmark.
 
-## Decision (recommended)
+## Decision
+
+Accepted by the owner on 2026-12-28 ("Accept all", decision D-17),
+including both consequences listed at the end of this section.
+
 
 **Option 5, native shadow images, for every row image** (`after` and
 `full` payloads, FR-006 and FR-007). Keys stay in `_cf_changes.pk` as
@@ -77,7 +80,7 @@ benchmark.
 environment and serves indexing and display; the image row carries the
 exact key values as well.
 
-Two consequences need the owner's agreement, so they are part of D-17:
+Two consequences needed the owner's agreement, so they were part of D-17:
 
 - **REAL key columns.** A key column with REAL values would be exact in the
   image but not in `pk` on iOS. Recommendation: reject REAL key columns at
@@ -100,8 +103,8 @@ Two consequences need the owner's agreement, so they are part of D-17:
 - The raw `_cf_changes` layout remains internal before 1.0; consumers see
   decoded events and the stable JSON wire form
   ([change event model](../specs/change-event-model.md)).
-- The trigger design spec's JSON examples become illustrative only; the
-  spec is updated when this ADR is accepted.
+- The [trigger design](../specs/sqlite-trigger-design.md) templates now
+  use this encoding.
 
 ## Risks
 
@@ -113,4 +116,4 @@ conversion, so this matters only for `pk`.
 ## Validation
 
 M1 experiment E5, probes V01 to V04, on Android API 24 to 36, iOS 18.5 and
-26.5 and the Linux host. The decision is the owner's (D-17).
+26.5 and the Linux host. Decided by the owner on 2026-12-28 (D-17).
