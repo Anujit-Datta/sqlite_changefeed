@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | First measurements for review. No performance claim is made from them; numeric gates are the owner's decision (D-09, decision request D-18). |
+| **Status** | First measurements for review. No performance claim is made from them; the owner decided on 2026-12-28 to set no numeric gate yet (D-18). |
 | **Date** | 2026-12-24 |
 | **Plan** | [Milestone M1](../plans/milestone-m1.md), experiment E6 |
 | **Method** | [Performance and benchmarks](../specs/performance-and-benchmarks.md) |
@@ -134,6 +134,9 @@ policy's ratio to the baseline grows by more than an agreed margin), and
 set absolute gates after a physical-device run. The alternative is to
 adopt provisional gates now, for example "`after` costs at most 2.5x the
 baseline for 10,000-row inserts on the Linux host".
+
+**Decided 2026-12-28:** the owner accepted the recommendation ("Accept
+all").
 
 ## 9. Reproducing
 

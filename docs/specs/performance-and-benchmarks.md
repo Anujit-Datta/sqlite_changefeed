@@ -50,5 +50,8 @@ memory of the reading isolate.
 ## 4. Release gates
 
 Numeric gates are agreed with the owner after the first M1 results
-(owner decision D-09, 2026-12-23). Until then, documentation may only state measured
+(owner decision D-09, 2026-12-23). After those results the owner decided
+(D-18, 2026-12-28) to set no numeric gate yet: in M2 the benchmark runs in
+CI on every change as a regression signal, and absolute gates follow a
+physical-device run. Until then, documentation may only state measured
 results with their conditions.
