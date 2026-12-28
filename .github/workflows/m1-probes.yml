@@ -15,6 +15,7 @@ on:
       - '!experiments/m1-device-probe/results/**'
       - '!experiments/m1-device-probe/**.md'
       - '.github/workflows/m1-probes.yml'
+      - '.github/scripts/**'
   workflow_dispatch:
 
 permissions:
