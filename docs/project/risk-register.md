@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Status** | Maintained from M0 onward |
-| **Date** | 2026-12-17, updated 2026-12-24 with M1 results |
+| **Date** | 2026-12-17, updated 2026-12-28 with M1 results and decisions |
 
 Likelihood and impact use **L**ow, **M**edium, **H**igh. "Validated" means a
 mitigation has evidence behind it; today no mitigation is validated on a
@@ -20,8 +20,8 @@ target platform.
 | R-07 | Schema drift | New or changed columns not captured, stale payload keys, blocked migrations | H | H | Migration helper, fingerprints, `doctor` (FR-021, FR-023); probes P12, P13 | Agent, M2 | M1 probes on every target; see R-23 |
 | R-08 | Unsafe automatic edits by the CLI | Broken app code | M | H | Dry run, checksums, backups, explicit apply (FR-032, FR-033) | Agent, M4 | No |
 | R-09 | BLOB and large values | Capture aborts writes (P10) or bloats log | M | H | Explicit encoding, size limit marker (FR-012, ADR-0012) | Agent, M1 | Host probe only |
-| R-10 | Remote-apply suppression flaw | Echo loops, or local writes not captured | M | H | Transaction-scoped flag; concurrency test (FR-024) | Agent, M1 | No |
-| R-11 | No transaction identifier in SQLite | Consumers cannot apply groups atomically | M | M | P1 research (FR-025, Q-05) | Agent, M1 | No |
+| R-10 | Remote-apply suppression flaw | Echo loops, or local writes not captured | M | H | Transaction-scoped flag; one guarded scope that clears it before commit; stuck-flag check on open and in `doctor` (FR-024, D-16) | Agent, M3 | M1: correct under concurrency on every environment; residual risk is a scope that commits with the flag set (S03) |
+| R-11 | No transaction identifier in SQLite | Consumers cannot apply groups atomically | M | M | Counter in `_cf_context` set by the adapter's transaction wrapper; `NULL` means group unknown (FR-025, D-16) | Agent, M3 | M1: candidate exact for adapter transactions (G01 to G04); same residual risk as R-10 (G05) |
 | R-12 | Incorrect code detection | Wrong integration plan | H | M | Evidence and confidence per finding; manual route (FR-030) | Agent, M4 | No |
 | R-13 | ORM scope creep | Effort diverted from the core | M | M | Separate, deferred package (ADR-0010) | Owner | — |
 | R-14 | Sensitive payload retention | Personal data copied and kept longer | M | H | `keys` policy, exclusions, compaction, documentation (SEC-004, SEC-005) | Agent, M2 | No |
@@ -33,4 +33,5 @@ target platform.
 | R-20 | Platform SQLite fragmentation | Old or OEM-modified SQLite behaves differently | M | H | SQL feature floor (COMP-010); emulator matrix; device probes (Q-04) | Agent, M1 | Emulators and simulators in M1; physical and OEM devices open (Q-04) |
 | R-21 | Event semantics misunderstood | Consumers assume latest-state when log is mutation-based, or the reverse | M | M | Explicit semantics in the event model; tests of repeated updates | Agent, M2 | No |
 | R-22 | Single-maintainer project | Slow reviews, bus factor | M | M | Small PRs, clear docs, CI gates | Owner | — |
-| R-23 | `DROP COLUMN` does not protect capture triggers on Android 14+ and iOS | With `legacy_alter_table` on by default, dropping a captured column succeeds and the app's next write to the table fails (M1, P12) | M | H | Migration helper drops or regenerates triggers before schema changes; install and `doctor` self-test (proposal D-14) | Agent, M2 | Found in M1 |
+| R-23 | `DROP COLUMN` does not protect capture triggers on Android 14+ and iOS | With `legacy_alter_table` on by default, dropping a captured column succeeds and the app's next write to the table fails (M1, P12) | M | H | Migration helper drops or regenerates triggers before schema changes; install and `doctor` self-test (decision D-14, 2026-12-28) | Agent, M2 | Found in M1 |
+| R-24 | A second `Database` on the same file blocks sqflite's shared native thread on Android | While it waits for the write lock, the transaction holding the lock cannot continue until the wait times out (M1, S04) | M | M | Adapter uses the app's single `Database` and never opens a second one; documented (D-16) | Agent, M3 | Found in M1 |

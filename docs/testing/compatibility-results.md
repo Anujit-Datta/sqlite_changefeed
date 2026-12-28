@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Evidence for review. Findings are measurements; design changes they suggest are proposals until the owner accepts them. |
+| **Status** | Evidence for review. The design consequences in section 7 were accepted by the owner on 2026-12-28 (decision D-14). |
 | **Date** | 2026-12-24 |
 | **Plan** | [Milestone M1](../plans/milestone-m1.md), experiments E1 to E3 |
 | **Raw results** | [`experiments/m1-device-probe/results/e1-e3/`](../../experiments/m1-device-probe/results/e1-e3/) (runs, jobs and SHA-256 in [`PROVENANCE.md`](../../experiments/m1-device-probe/results/e1-e3/PROVENANCE.md)) |
@@ -60,10 +60,11 @@ writes, not just capture.
 
 Flutter 3.50 supports iOS 15.0 and later, but the oldest simulator runtime
 on GitHub's images is 18.5 (the runtimes each image offers are recorded in
-the `*.runtimes.json` files). The workflow's third iOS job tries to
-download the iOS 15.5 runtime with `xcodebuild -downloadPlatform`; in every
-M1 run that download failed (`Unable to connect to simulator`, exit code
-70), so iOS 15.0 to 18.4 remain unmeasured (decision request D-15).
+the `*.runtimes.json` files). During M1 a third iOS job tried to download
+the iOS 15.5 runtime with `xcodebuild -downloadPlatform`; that download
+failed in every run (`Unable to connect to simulator`, exit code 70). The
+owner decided (D-15, 2026-12-28) to state iOS 18.5 and later as measured,
+keep iOS 15.0 to 18.4 as an open gap, and remove that job.
 
 ## 4. SQLite features (E1, E2)
 
@@ -152,8 +153,9 @@ connection's value in this mode.
 
 ## 7. Consequences for the design (proposals)
 
-These follow from the evidence; none changes an approved requirement until
-the owner accepts it.
+These follow from the evidence. The owner accepted all five on 2026-12-28
+(decision D-14); the requirements and specs they affect are updated when
+that work is planned in M2.
 
 1. **Feature floor (COMP-010).** Generated SQL must not use JSON functions,
    `->>`, `iif()`, window functions, UPSERT, `RETURNING` or `STRICT`,

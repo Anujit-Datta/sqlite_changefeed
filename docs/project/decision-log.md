@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | All 13 M0 decision requests accepted on 2026-12-23; M1 decision requests open |
-| **Date** | 2026-12-17, updated 2026-12-24 |
+| **Status** | All 13 M0 decision requests accepted on 2026-12-23; M1 decision requests accepted on 2026-12-28 |
+| **Date** | 2026-12-17, updated 2026-12-28 |
 
 Each request lists the options, the agent's recommendation and what it
 blocked. On 2026-12-23 the repository owner accepted every recommendation
@@ -110,6 +110,12 @@ any changes from D-01 to D-12) and the M1 scope in
 
 ## M1 decision requests
 
+On 2026-12-28 the repository owner accepted every M1 recommendation
+("Accept all", in reply to the list of D-14 to D-18). D-16 to D-18 are
+described in the results documents of their experiments; each request
+keeps its text as asked; the outcome is in
+[Recorded decisions](#recorded-decisions).
+
 ### D-14: Design consequences of E1 to E3 (blocks: M2 trigger generator and migration helper)
 
 Evidence: [compatibility results, section 7](../testing/compatibility-results.md#7-consequences-for-the-design-proposals).
@@ -146,3 +152,6 @@ CI job is marked `continue-on-error`; option (a) would also remove it.
 | 2026-12-23 | D-11: the M1 encoding experiment plan is approved; ADR-0012 is decided on its evidence | Owner | "Accept all" |
 | 2026-12-23 | D-12: Contributor Covenant 2.1 adopted; `CODE_OF_CONDUCT.md` added with the reporting contact the owner chose | Owner | "Accept all", then the contact address |
 | 2026-12-23 | D-13: the M0 requirements baseline and the M1 scope are approved | Owner | "Accept all" |
+| 2026-12-28 | D-14: the five E1 to E3 design consequences are adopted: SQL feature floor without JSON and newer syntax, install-time write-and-roll-back self-test, triggers regenerated before schema changes, `recursive_triggers` set in `onConfigure` with behavioural verification, D-04 opt-out kept | Owner | "Accept all" (M1) |
+| 2026-12-28 | D-15: iOS 18.5 and later are stated as measured; iOS 15.0 to 18.4 stay an open gap; the iOS 15.5 download job is removed from CI | Owner | "Accept all" (M1) |
+| 2026-12-28 | D-16: the `_cf_context` flag is kept for FR-024 and the counter candidate adopted for FR-025, with one guarded scope, a stuck-flag check, one connection per database file, and `NULL` meaning group unknown ([concurrency results](../testing/concurrency-results.md)) | Owner | "Accept all" (M1) |
