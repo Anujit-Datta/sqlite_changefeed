@@ -111,7 +111,7 @@ jobs:
           script: |
             mkdir -p "$GITHUB_WORKSPACE/out"
             adb shell getprop > "$GITHUB_WORKSPACE/out/android-api${{ matrix.api }}.getprop.txt"
-            flutter drive --driver=test_driver/integration_test.dart --target=integration_test/m1_test.dart -d emulator-5554 --dart-define=M1_SUITES=${{ env.PROBE_SUITES }} --dart-define=M1_LABEL=android-api${{ matrix.api }}
+            python3 "$GITHUB_WORKSPACE/.github/scripts/run_drive.py" --out "$M1_OUT" --timeout 3000 -- flutter drive --driver=test_driver/integration_test.dart --target=integration_test/m1_test.dart -d emulator-5554 --dart-define=M1_SUITES=${{ env.PROBE_SUITES }} --dart-define=M1_LABEL=android-api${{ matrix.api }}
       - name: Print result files to the log
         if: always()
         run: .github/scripts/print_results.sh out
@@ -210,7 +210,7 @@ jobs:
         working-directory: ${{ env.PROBE_DIR }}
         env:
           M1_OUT: ${{ github.workspace }}/out/ios-${{ matrix.pick }}.json
-        run: flutter drive --driver=test_driver/integration_test.dart --target=integration_test/m1_test.dart -d ${{ steps.sim.outputs.udid }} --dart-define=M1_SUITES=${{ env.PROBE_SUITES }} --dart-define=M1_LABEL=${{ steps.sim.outputs.label }}
+        run: python3 "$GITHUB_WORKSPACE/.github/scripts/run_drive.py" --out "$M1_OUT" --timeout 4800 -- flutter drive --driver=test_driver/integration_test.dart --target=integration_test/m1_test.dart -d ${{ steps.sim.outputs.udid }} --dart-define=M1_SUITES=${{ env.PROBE_SUITES }} --dart-define=M1_LABEL=${{ steps.sim.outputs.label }}
       - name: Print result files to the log
         if: always()
         run: .github/scripts/print_results.sh out
