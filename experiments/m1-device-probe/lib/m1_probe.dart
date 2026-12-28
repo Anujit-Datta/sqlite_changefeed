@@ -6,6 +6,8 @@ import 'src/env.dart';
 import 'src/harness.dart';
 import 'src/suite_compat.dart';
 import 'src/suite_connection.dart';
+import 'src/suite_grouping.dart';
+import 'src/suite_suppression.dart';
 
 export 'src/harness.dart' show OpenOptionsBuilder, ProbeContext;
 
@@ -16,6 +18,8 @@ const String resultSchema = 'sqlite_changefeed.m1-results/1';
 final Map<String, Future<Recorder> Function(ProbeContext)> suites = {
   'compat': runCompatSuite, // E1, E2
   'connection': runConnectionSuite, // E3
+  'suppression': runSuppressionSuite, // E4
+  'grouping': runGroupingSuite, // E7
 };
 
 /// Runs the named suites and returns one JSON-serialisable result document.
