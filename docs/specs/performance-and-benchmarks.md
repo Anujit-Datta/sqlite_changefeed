@@ -15,6 +15,9 @@ best of three repetitions). This shows that
 overhead is material and worth designing for. It is **not** a benchmark: one
 machine, one table shape, one payload policy, no device, no variance analysis.
 
+M1 ran the first slice of the suite below on the Linux host and an Android
+API 34 emulator: see [benchmark results](../testing/benchmark-results.md).
+
 ## 2. Benchmark suite (to build in M1 and M2)
 
 **Baseline:** the same workload on the same database with capture disabled.
@@ -47,5 +50,8 @@ memory of the reading isolate.
 ## 4. Release gates
 
 Numeric gates are agreed with the owner after the first M1 results
-(owner decision D-09, 2026-12-23). Until then, documentation may only state measured
+(owner decision D-09, 2026-12-23). After those results the owner decided
+(D-18, 2026-12-28) to set no numeric gate yet: in M2 the benchmark runs in
+CI on every change as a regression signal, and absolute gates follow a
+physical-device run. Until then, documentation may only state measured
 results with their conditions.

@@ -1,0 +1,3797 @@
+{
+  "schema": "sqlite_changefeed.m1-results/1",
+  "started_utc": "2026-12-24T15:28:24.372143Z",
+  "finished_utc": "2026-12-24T15:29:28.303744Z",
+  "environment": {
+    "labels": {
+      "label": "linux-ffi",
+      "options": ""
+    },
+    "adapter": "sqflite_common_ffi",
+    "pinned_packages": {
+      "sqflite": "2.4.8",
+      "sqflite_common_ffi": "2.4.8"
+    },
+    "dart_version": "3.14.4 (stable) (Tue Dec 15 00:00:34 2026 -0800) on \"linux_x64\"",
+    "os": "linux",
+    "os_version": "Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+    "processors": 4,
+    "android_sdk_int": null,
+    "sqlite_version": "3.55.0",
+    "sqlite_source_id": "2026-12-07 14:18:39 c63252be05c68d554991a6c822b67595ea358916c16f2c27d1c611000e56a985",
+    "compile_options": [
+      "ATOMIC_INTRINSICS=1",
+      "COMPILER=clang-14.0.6",
+      "DEFAULT_AUTOVACUUM",
+      "DEFAULT_CACHE_SIZE=-2000",
+      "DEFAULT_FILE_FORMAT=4",
+      "DEFAULT_JOURNAL_SIZE_LIMIT=-1",
+      "DEFAULT_MEMSTATUS=0",
+      "DEFAULT_MMAP_SIZE=0",
+      "DEFAULT_PAGE_SIZE=4096",
+      "DEFAULT_PCACHE_INITSZ=20",
+      "DEFAULT_RECURSIVE_TRIGGERS",
+      "DEFAULT_SECTOR_SIZE=4096",
+      "DEFAULT_SYNCHRONOUS=2",
+      "DEFAULT_WAL_AUTOCHECKPOINT=1000",
+      "DEFAULT_WAL_SYNCHRONOUS=2",
+      "DEFAULT_WORKER_THREADS=0",
+      "DIRECT_OVERFLOW_READ",
+      "DQS=0",
+      "ENABLE_BATCH_ATOMIC_WRITE",
+      "ENABLE_DBSTAT_VTAB",
+      "ENABLE_FTS5",
+      "ENABLE_MATH_FUNCTIONS",
+      "ENABLE_PREUPDATE_HOOK",
+      "ENABLE_RTREE",
+      "ENABLE_SESSION",
+      "HAVE_ISNAN",
+      "MALLOC_SOFT_LIMIT=1024",
+      "MAX_ATTACHED=10",
+      "MAX_COLUMN=2000",
+      "MAX_COMPOUND_SELECT=500",
+      "MAX_DEFAULT_PAGE_SIZE=8192",
+      "MAX_EXPR_DEPTH=0",
+      "MAX_FUNCTION_ARG=1000",
+      "MAX_LENGTH=1000000000",
+      "MAX_LIKE_PATTERN_LENGTH=50000",
+      "MAX_MMAP_SIZE=0x1000000000",
+      "MAX_PAGE_COUNT=0xfffffffe",
+      "MAX_PAGE_SIZE=65536",
+      "MAX_SCHEMA=10000000",
+      "MAX_SQL_LENGTH=1000000000",
+      "MAX_TRIGGER_DEPTH=1000",
+      "MAX_VARIABLE_NUMBER=32766",
+      "MAX_VDBE_OP=250000000",
+      "MAX_WORKER_THREADS=8",
+      "MUTEX_PTHREADS",
+      "OMIT_AUTHORIZATION",
+      "OMIT_DECLTYPE",
+      "OMIT_DEPRECATED",
+      "OMIT_PROGRESS_CALLBACK",
+      "OMIT_SHARED_CACHE",
+      "OMIT_TCL_VARIABLE",
+      "STRICT_SUBTYPE",
+      "SYSTEM_MALLOC",
+      "TEMP_STORE=2",
+      "THREADSAFE=1",
+      "UNTESTABLE",
+      "USE_ALLOCA"
+    ],
+    "defaults": {
+      "journal_mode": "delete",
+      "synchronous": 2,
+      "page_size": 4096,
+      "foreign_keys": 0,
+      "recursive_triggers": 0,
+      "legacy_alter_table": 0,
+      "busy_timeout": 0
+    },
+    "databases_path": "/home/runner/work/sqlite_changefeed/sqlite_changefeed/experiments/m1-device-probe/.dart_tool/sqflite_common_ffi/databases"
+  },
+  "suites_run": [
+    "compat",
+    "connection",
+    "suppression",
+    "encoding",
+    "grouping",
+    "bench"
+  ],
+  "suites_not_in_this_revision": [],
+  "results": [
+    {
+      "suite": "compat",
+      "observations": [
+        {
+          "id": "F01",
+          "question": "SQLite library version",
+          "reference": "sqlite.org/lang_corefunc.html#sqlite_version",
+          "observed": "3.55.0",
+          "elapsed_ms": 0
+        },
+        {
+          "id": "F02",
+          "question": "Is json_object() available? (Q-01)",
+          "reference": "sqlite.org/json1.html",
+          "observed": "{\"a\":1,\"b\":\"x\"}",
+          "elapsed_ms": 0
+        },
+        {
+          "id": "F03",
+          "question": "Is json_array() available? (Q-01)",
+          "reference": "sqlite.org/json1.html",
+          "observed": "[1,\"a\",null]",
+          "elapsed_ms": 0
+        },
+        {
+          "id": "F04",
+          "question": "Is json_valid() available?",
+          "reference": "sqlite.org/json1.html",
+          "observed": 1,
+          "elapsed_ms": 0
+        },
+        {
+          "id": "F05",
+          "question": "Is the ->> operator available? (3.38.0)",
+          "reference": "sqlite.org/json1.html#jptr",
+          "observed": 1,
+          "elapsed_ms": 0
+        },
+        {
+          "id": "F06",
+          "question": "Is printf() available?",
+          "reference": "sqlite.org/printf.html",
+          "observed": "7-x",
+          "elapsed_ms": 0
+        },
+        {
+          "id": "F07",
+          "question": "Is iif() available? (3.32.0)",
+          "reference": "sqlite.org/lang_corefunc.html#iif",
+          "observed": "y",
+          "elapsed_ms": 0
+        },
+        {
+          "id": "F08",
+          "question": "Is unixepoch() available? (3.38.0)",
+          "reference": "sqlite.org/lang_datefunc.html",
+          "observed": 1767225600,
+          "elapsed_ms": 0
+        },
+        {
+          "id": "F09",
+          "question": "Are window functions available? (3.25.0)",
+          "reference": "sqlite.org/windowfunctions.html",
+          "observed": 3,
+          "elapsed_ms": 0
+        },
+        {
+          "id": "F10",
+          "question": "quote(), hex() and typeof() basics",
+          "reference": "sqlite.org/lang_corefunc.html",
+          "observed": "1|00FF|real",
+          "elapsed_ms": 0
+        },
+        {
+          "id": "F11",
+          "question": "Is UPSERT available? (3.24.0)",
+          "reference": "sqlite.org/lang_upsert.html",
+          "observed": 2,
+          "elapsed_ms": 5
+        },
+        {
+          "id": "F12",
+          "question": "Is RETURNING available? (3.35.0)",
+          "reference": "sqlite.org/lang_returning.html",
+          "observed": [
+            {
+              "id": 1
+            }
+          ],
+          "elapsed_ms": 2
+        },
+        {
+          "id": "F13",
+          "question": "Is ALTER TABLE RENAME COLUMN available? (3.25.0)",
+          "reference": "sqlite.org/lang_altertable.html",
+          "observed": "CREATE TABLE ren(b INTEGER)",
+          "elapsed_ms": 2
+        },
+        {
+          "id": "F14",
+          "question": "Is ALTER TABLE DROP COLUMN available? (3.35.0)",
+          "reference": "sqlite.org/lang_altertable.html",
+          "observed": "CREATE TABLE dropc(a INTEGER)",
+          "elapsed_ms": 2
+        },
+        {
+          "id": "F15",
+          "question": "Are STRICT tables available? (3.37.0)",
+          "reference": "sqlite.org/stricttables.html",
+          "observed": "created",
+          "elapsed_ms": 1
+        },
+        {
+          "id": "F16",
+          "question": "Which json functions does PRAGMA function_list report?",
+          "reference": "sqlite.org/pragma.html#pragma_function_list",
+          "observed": [
+            "json",
+            "json_array",
+            "json_array_insert",
+            "json_array_length",
+            "json_error_position",
+            "json_extract",
+            "json_group_array",
+            "json_group_object",
+            "json_insert",
+            "json_object",
+            "json_patch",
+            "json_pretty",
+            "json_quote",
+            "json_remove",
+            "json_replace",
+            "json_set",
+            "json_type",
+            "json_valid",
+            "jsonb",
+            "jsonb_array",
+            "jsonb_array_insert",
+            "jsonb_extract",
+            "jsonb_group_array",
+            "jsonb_group_object",
+            "jsonb_insert",
+            "jsonb_object",
+            "jsonb_patch",
+            "jsonb_remove",
+            "jsonb_replace",
+            "jsonb_set"
+          ],
+          "elapsed_ms": 1
+        },
+        {
+          "id": "F17",
+          "question": "A trigger that calls an unknown function: does CREATE TRIGGER fail, or does the application write fail later?",
+          "reference": "sqlite.org/lang_createtrigger.html",
+          "observed": {
+            "create_trigger": "created",
+            "app_write": "error: DatabaseException(ffi sqlite_error 1: SqliteException(1): while executing, no such function: cf_no_such_function, SQL logic error (code 1)   Causing statement: INSERT INTO fnt VALUES (1), parameters: ) sql 'INSERT INTO fnt VALUES (1)' {details: {database: {path: /home/runner/work/sqlite_changefeed/sqlite_changefeed/experiments/m1-device-probe/.dart_tool/sqflite_common_ffi/databases/m1_features.db, id: 2, readOnly: false, singleInstance: true}}}",
+            "rows_in_table": 0
+          },
+          "elapsed_ms": 7
+        },
+        {
+          "id": "P01",
+          "question": "AFTER INSERT/UPDATE/DELETE triggers capture each row change",
+          "reference": "sqlite.org/lang_createtrigger.html",
+          "observed": [
+            "I",
+            "U",
+            "D"
+          ],
+          "elapsed_ms": 11
+        },
+        {
+          "id": "P02",
+          "question": "Rolled-back transaction leaves neither row nor event",
+          "reference": "sqlite.org/lang_transaction.html",
+          "observed": {
+            "rows": 0,
+            "events": 0
+          },
+          "elapsed_ms": 11
+        },
+        {
+          "id": "P03",
+          "question": "ROLLBACK TO savepoint removes only that savepoint's events",
+          "reference": "sqlite.org/lang_savepoint.html",
+          "observed": [
+            "1"
+          ],
+          "elapsed_ms": 9
+        },
+        {
+          "id": "P04-OFF",
+          "question": "INSERT OR REPLACE deleting a conflicting row, recursive_triggers=OFF",
+          "reference": "sqlite.org/lang_conflict.html (REPLACE)",
+          "observed": {
+            "pragma_read_back": 0,
+            "events": [
+              "I:1",
+              "I:2"
+            ]
+          },
+          "elapsed_ms": 10
+        },
+        {
+          "id": "P04-ON",
+          "question": "INSERT OR REPLACE deleting a conflicting row, recursive_triggers=ON",
+          "reference": "sqlite.org/lang_conflict.html (REPLACE)",
+          "observed": {
+            "pragma_read_back": 1,
+            "events": [
+              "I:1",
+              "D:1",
+              "I:2"
+            ]
+          },
+          "elapsed_ms": 9
+        },
+        {
+          "id": "P05",
+          "question": "UPSERT (ON CONFLICT DO UPDATE) is captured as I then U",
+          "reference": "sqlite.org/lang_upsert.html",
+          "observed": [
+            "I",
+            "U"
+          ],
+          "elapsed_ms": 10
+        },
+        {
+          "id": "P06",
+          "question": "WITHOUT ROWID table with composite key is captured by triggers",
+          "reference": "sqlite.org/withoutrowid.html",
+          "observed": [
+            [
+              "stock",
+              "I",
+              "'dhaka','kbd'"
+            ],
+            [
+              "stock",
+              "U",
+              "'dhaka','kbd'"
+            ]
+          ],
+          "elapsed_ms": 14
+        },
+        {
+          "id": "P07",
+          "question": "DELETE without WHERE on a table with triggers emits one event per row",
+          "reference": "sqlite.org/lang_delete.html (truncate optimization)",
+          "observed": 5,
+          "elapsed_ms": 16
+        },
+        {
+          "id": "P08",
+          "question": "Write through a second connection (no app code involved) is captured",
+          "reference": "sqlite.org/lang_createtrigger.html",
+          "observed": [
+            "7"
+          ],
+          "elapsed_ms": 9
+        },
+        {
+          "id": "P09",
+          "question": "TEMP trigger fires only for the connection that created it",
+          "reference": "sqlite.org/lang_createtrigger.html (TEMP triggers)",
+          "observed": [
+            "2"
+          ],
+          "elapsed_ms": 12
+        },
+        {
+          "id": "P10",
+          "question": "json_object() with a BLOB argument, and with hex()",
+          "reference": "sqlite.org/json1.html (json_object)",
+          "observed": {
+            "raw_blob": "error: DatabaseException(ffi sqlite_error 1: SqliteException(1): while selecting from statement, JSON cannot hold BLOB values, SQL logic error (code 1)   Causing statement: SELECT json_object('b', x'00ff')) sql 'SELECT json_object('b', x'00ff')' {details: {database: {path: /home/runner/work/sqlite_changefeed/sqlite_changefeed/experiments/m1-device-probe/.dart_tool/sqflite_common_ffi/databases/m1_p10.db, id: 15, readOnly: false, singleInstance: true}}}",
+            "hex_encoded": "{\"b\":\"00FF\"}"
+          },
+          "elapsed_ms": 2
+        },
+        {
+          "id": "P11",
+          "question": "UPDATE that changes nothing fires the trigger unless a WHEN clause filters it",
+          "reference": "sqlite.org/lang_createtrigger.html (WHEN)",
+          "observed": {
+            "unfiltered_events": 1,
+            "filtered_events": 0
+          },
+          "elapsed_ms": 12
+        },
+        {
+          "id": "P12",
+          "question": "ALTER TABLE DROP COLUMN on a column referenced by a capture trigger, and the next application write",
+          "reference": "sqlite.org/lang_altertable.html (DROP COLUMN)",
+          "observed": {
+            "drop_column": "error: DatabaseException(ffi sqlite_error 1: SqliteException(1): while executing, error in trigger _cf_items_ai after drop column: no such column: NEW.qty, SQL logic error (code 1)   Causing statement: ALTER TABLE items DROP COLUMN qty, parameters: ) sql 'ALTER TABLE items DROP COLUMN qty' {details: {database: {path: /home/runner/work/sqlite_changefeed/sqlite_changefeed/experiments/m1-device-probe/.dart_tool/sqflite_common_ffi/databases/m1_p12.db, id: 17, readOnly: false, singleInstance: true}}}",
+            "legacy_alter_table": 0,
+            "next_app_write": "write succeeded",
+            "events": [
+              "I"
+            ]
+          },
+          "elapsed_ms": 9
+        },
+        {
+          "id": "P13",
+          "question": "RENAME COLUMN rewrites column references inside trigger bodies",
+          "reference": "sqlite.org/lang_altertable.html (RENAME COLUMN)",
+          "observed": {
+            "new_name_in_body": true,
+            "old_name_in_body": false
+          },
+          "elapsed_ms": 9
+        },
+        {
+          "id": "P14-rowid",
+          "question": "Next sequence after deleting the newest entries (rowid)",
+          "reference": "sqlite.org/autoinc.html",
+          "observed": 2,
+          "elapsed_ms": 327
+        },
+        {
+          "id": "P14-autoincrement",
+          "question": "Next sequence after deleting the newest entries (autoincrement)",
+          "reference": "sqlite.org/autoinc.html",
+          "observed": 4,
+          "elapsed_ms": 8
+        },
+        {
+          "id": "P16",
+          "question": "quote() keeps storage classes distinct (detailed round-trip tests are in E5)",
+          "reference": "sqlite.org/lang_corefunc.html (quote)",
+          "observed": [
+            "1",
+            "'1'",
+            "X'00FF'",
+            "NULL",
+            "'it''s'"
+          ],
+          "elapsed_ms": 1
+        }
+      ]
+    },
+    {
+      "suite": "connection",
+      "observations": [
+        {
+          "id": "C01",
+          "question": "Does recursive_triggers stay ON across ordinary calls, a transaction, a batch and 50 queries on one Database?",
+          "reference": "sqlite.org/pragma.html#pragma_recursive_triggers",
+          "observed": {
+            "readings": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              "[[{recursive_triggers: 1}]]"
+            ],
+            "replace_events": [
+              "I:10",
+              "D:10",
+              "I:11"
+            ]
+          },
+          "elapsed_ms": 21
+        },
+        {
+          "id": "C02",
+          "question": "Do 20 concurrent queries on one Database all see the setting (would reveal a pool of native connections)?",
+          "reference": "ADR-0008; sqflite connection model",
+          "observed": {
+            "rollback_journal": [
+              1
+            ],
+            "journal_mode_after_set": "wal",
+            "wal": [
+              1
+            ]
+          },
+          "elapsed_ms": 15
+        },
+        {
+          "id": "C03",
+          "question": "Is the setting applied through onConfigure, and does it survive close and reopen?",
+          "reference": "sqflite OpenDatabaseOptions.onConfigure",
+          "observed": {
+            "via_onConfigure": 1,
+            "replace_events": [
+              "I:20",
+              "D:20",
+              "I:21"
+            ],
+            "after_reopen_without_onConfigure": 0
+          },
+          "elapsed_ms": 10
+        },
+        {
+          "id": "C04",
+          "question": "Does opening the same path twice with singleInstance: true return the same Database object?",
+          "reference": "sqflite openDatabase singleInstance",
+          "observed": {
+            "identical": true,
+            "pragma_on_second_handle": 1
+          },
+          "elapsed_ms": 12
+        },
+        {
+          "id": "C05",
+          "question": "A second Database opened with singleInstance: false: does it inherit the setting, and is a REPLACE delete lost there?",
+          "reference": "sqlite.org/lang_conflict.html (REPLACE); FR-013",
+          "observed": {
+            "pragma_on_first": 1,
+            "pragma_on_second": 0,
+            "replace_events_on_second": [
+              "I:30",
+              "I:31"
+            ]
+          },
+          "elapsed_ms": 10
+        },
+        {
+          "id": "C06",
+          "question": "Does setting the pragma inside a transaction take effect?",
+          "reference": "sqlite.org/pragma.html#pragma_recursive_triggers",
+          "observed": {
+            "read_inside_transaction": 1,
+            "read_after_commit": 1,
+            "replace_events": [
+              "I:40",
+              "D:40",
+              "I:41"
+            ]
+          },
+          "elapsed_ms": 9
+        },
+        {
+          "id": "C07",
+          "question": "Does db.insert(conflictAlgorithm: replace) produce the delete event when the pragma is ON?",
+          "reference": "sqflite ConflictAlgorithm.replace; FR-013",
+          "observed": [
+            "I:1",
+            "D:1",
+            "I:2"
+          ],
+          "elapsed_ms": 12
+        },
+        {
+          "id": "C08-OFF",
+          "question": "An application trigger that updates its own table: how deep does it run with recursive_triggers=OFF (risk R-06)?",
+          "reference": "sqlite.org/lang_createtrigger.html; sqlite.org/limits.html#max_trigger_depth",
+          "observed": {
+            "update": "ok",
+            "final_qty": 2,
+            "events": [
+              "I",
+              "U",
+              "U"
+            ]
+          },
+          "elapsed_ms": 11
+        },
+        {
+          "id": "C08-ON",
+          "question": "An application trigger that updates its own table: how deep does it run with recursive_triggers=ON (risk R-06)?",
+          "reference": "sqlite.org/lang_createtrigger.html; sqlite.org/limits.html#max_trigger_depth",
+          "observed": {
+            "update": "ok",
+            "final_qty": 5,
+            "events": [
+              "I",
+              "U",
+              "U",
+              "U",
+              "U",
+              "U"
+            ]
+          },
+          "elapsed_ms": 14
+        },
+        {
+          "id": "C09",
+          "question": "sqflite Android-managed WAL (androidWalEnabled: true): do queries still see the setting, and is the REPLACE delete captured?",
+          "reference": "sqflite OpenDatabaseOptionsSqflitePlugin.androidWalEnabled; Android SQLiteConnectionPool",
+          "observed": "not applicable: no Android-managed WAL option on this adapter or platform",
+          "elapsed_ms": 0
+        }
+      ]
+    },
+    {
+      "suite": "suppression",
+      "observations": [
+        {
+          "id": "S01",
+          "question": "Sequential baseline: remote rows are not captured, a later local write is",
+          "reference": "docs/specs/sqlite-trigger-design.md section 4",
+          "observed": {
+            "rows": 3,
+            "events": [
+              [
+                "items",
+                "I",
+                "3"
+              ]
+            ],
+            "flag_after": 0
+          },
+          "elapsed_ms": 11
+        },
+        {
+          "id": "S02",
+          "question": "Error inside the scope: does rollback restore the flag and drop the applied rows?",
+          "reference": "sqlite.org/lang_transaction.html",
+          "observed": {
+            "transaction": "error: IntentionalRollback",
+            "flag_after": 0,
+            "rows": "2",
+            "events": [
+              [
+                "items",
+                "I",
+                "2"
+              ]
+            ]
+          },
+          "elapsed_ms": 12
+        },
+        {
+          "id": "S03",
+          "question": "Fault injection: the scope commits without clearing the flag. What happens to later local writes?",
+          "reference": "risk R-10",
+          "observed": {
+            "flag_after_commit": 1,
+            "events": []
+          },
+          "elapsed_ms": 11
+        },
+        {
+          "id": "S04-delete",
+          "question": "Concurrent writer on a second connection while a remote-apply scope is open (delete journal): is its write captured?",
+          "reference": "sqlite.org/lockingv3.html; sqlite.org/wal.html",
+          "observed": {
+            "b_started_ms": 100,
+            "b_write": "error: DatabaseException(ffi sqlite_error 5: SqliteException(5): while executing, database is locked, database is locked (code 5)   Causing statement: INSERT INTO items(id, name) VALUES (100, 'local-concurrent'), parameters: ) sql 'INSERT INTO items(id, name) VALUES (100, 'local-concurrent')' {details: {database: {path: /home/runner/work/sqlite_changefeed/sqlite_changefeed/experiments/m1-device-probe/.dart_tool/sqflite_common_ffi/databases/m1_s04_delete.db, id: 37, readOnly: false, singleInstance: false}}}",
+            "b_finished_ms": 163,
+            "a_committed_ms": 467,
+            "events": [],
+            "flag_after": 0
+          },
+          "elapsed_ms": 476
+        },
+        {
+          "id": "S04-wal",
+          "question": "Concurrent writer on a second connection while a remote-apply scope is open (wal journal): is its write captured?",
+          "reference": "sqlite.org/lockingv3.html; sqlite.org/wal.html",
+          "observed": {
+            "b_started_ms": 101,
+            "b_write": "error: DatabaseException(ffi sqlite_error 5: SqliteException(5): while executing, database is locked, database is locked (code 5)   Causing statement: INSERT INTO items(id, name) VALUES (100, 'local-concurrent'), parameters: ) sql 'INSERT INTO items(id, name) VALUES (100, 'local-concurrent')' {details: {database: {path: /home/runner/work/sqlite_changefeed/sqlite_changefeed/experiments/m1-device-probe/.dart_tool/sqflite_common_ffi/databases/m1_s04_wal.db, id: 39, readOnly: false, singleInstance: false}}}",
+            "b_finished_ms": 164,
+            "a_committed_ms": 467,
+            "events": [],
+            "flag_after": 0
+          },
+          "elapsed_ms": 476
+        },
+        {
+          "id": "S05",
+          "question": "Same Database object: a write issued outside the transaction while the scope is open",
+          "reference": "sqflite transaction locking",
+          "observed": {
+            "outside_write": "ok",
+            "outside_write_finished_ms": 305,
+            "scope_committed_ms": 304,
+            "events": [
+              [
+                "items",
+                "I",
+                "100"
+              ]
+            ]
+          },
+          "elapsed_ms": 314
+        },
+        {
+          "id": "S06a",
+          "question": "WAL: a second connection runs a raw BEGIN and reads before the scope commits, then writes. Is the write captured or refused?",
+          "reference": "sqlite.org/wal.html; SQLITE_BUSY_SNAPSHOT",
+          "observed": {
+            "b_begin": "ok",
+            "flag_seen_by_b_before": 0,
+            "scope": "committed",
+            "b_write": "error: DatabaseException(ffi sqlite_error 517: SqliteException(517): while executing, database is locked, database is locked (code 517)   Causing statement: INSERT INTO items(id, name) VALUES (100, 'local-after-read'), parameters: ) sql 'INSERT INTO items(id, name) VALUES (100, 'local-after-read')' {details: {database: {path: /home/runner/work/sqlite_changefeed/sqlite_changefeed/experiments/m1-device-probe/.dart_tool/sqflite_common_ffi/databases/m1_s06a.db, id: 42, readOnly: false, singleInstance: false}}}",
+            "b_commit": "committed",
+            "events": []
+          },
+          "elapsed_ms": 10
+        },
+        {
+          "id": "S06b",
+          "question": "WAL: a second connection holds an open read cursor from before the scope committed, then writes",
+          "reference": "sqlite.org/wal.html; sqflite rawQueryCursor",
+          "observed": {
+            "scope": "committed",
+            "b_write": "error: DatabaseException(ffi sqlite_error 517: SqliteException(517): while executing, database is locked, database is locked (code 517)   Causing statement: INSERT INTO items(id, name) VALUES (100, 'local-with-open-cursor'), parameters: ) sql 'INSERT INTO items(id, name) VALUES (100, 'local-with-open-cursor')' {details: {database: {path: /home/runner/work/sqlite_changefeed/sqlite_changefeed/experiments/m1-device-probe/.dart_tool/sqflite_common_ffi/databases/m1_s06b.db, id: 44, readOnly: false, singleInstance: false}}}",
+            "events": [
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          "elapsed_ms": 14
+        },
+        {
+          "id": "S07",
+          "question": "Can a persistent trigger read a connection-local TEMP table (an alternative to a shared flag)?",
+          "reference": "sqlite.org/lang_createtrigger.html",
+          "observed": {
+            "create_trigger": "created",
+            "write": "error: DatabaseException(ffi sqlite_error 1: SqliteException(1): while executing, no such table: main.cf_local, SQL logic error (code 1)   Causing statement: INSERT INTO items(id, name) VALUES (1, 'a'), parameters: ) sql 'INSERT INTO items(id, name) VALUES (1, 'a')' {details: {database: {path: /home/runner/work/sqlite_changefeed/sqlite_changefeed/experiments/m1-device-probe/.dart_tool/sqflite_common_ffi/databases/m1_s07.db, id: 45, readOnly: false, singleInstance: true}}}",
+            "events": []
+          },
+          "elapsed_ms": 5
+        }
+      ]
+    },
+    {
+      "suite": "encoding",
+      "observations": [
+        {
+          "id": "V01",
+          "question": "Per-value round trip of the value corpus through each encoding",
+          "reference": "ADR-0012; FR-012",
+          "observed": [
+            {
+              "label": "null",
+              "stored_type": "null",
+              "typeof_quote_raw": "text",
+              "stored_bytes": null,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 4,
+                  "encoded": "NULL",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 13,
+                  "encoded": "[\"null\",null]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 6,
+                  "encoded": "[null]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": null
+            },
+            {
+              "label": "int_zero",
+              "stored_type": "integer",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 1,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 1,
+                  "encoded": "0",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 13,
+                  "encoded": "[\"integer\",0]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 3,
+                  "encoded": "[0]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "integer": "0"
+              }
+            },
+            {
+              "label": "int_one",
+              "stored_type": "integer",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 1,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 1,
+                  "encoded": "1",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 13,
+                  "encoded": "[\"integer\",1]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 3,
+                  "encoded": "[1]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "integer": "1"
+              }
+            },
+            {
+              "label": "int_minus_one",
+              "stored_type": "integer",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 2,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 2,
+                  "encoded": "-1",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 14,
+                  "encoded": "[\"integer\",-1]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 4,
+                  "encoded": "[-1]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "integer": "-1"
+              }
+            },
+            {
+              "label": "int_2^31-1",
+              "stored_type": "integer",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 10,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 10,
+                  "encoded": "2147483647",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 22,
+                  "encoded": "[\"integer\",2147483647]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 12,
+                  "encoded": "[2147483647]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "integer": "2147483647"
+              }
+            },
+            {
+              "label": "int_2^53+1",
+              "stored_type": "integer",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 16,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 16,
+                  "encoded": "9007199254740993",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 28,
+                  "encoded": "[\"integer\",9007199254740993]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 18,
+                  "encoded": "[9007199254740993]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "integer": "9007199254740993"
+              }
+            },
+            {
+              "label": "int64_max",
+              "stored_type": "integer",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 19,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 19,
+                  "encoded": "9223372036854775807",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 31,
+                  "encoded": "[\"integer\",9223372036854775807]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 21,
+                  "encoded": "[9223372036854775807]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "integer": "9223372036854775807"
+              }
+            },
+            {
+              "label": "int64_min",
+              "stored_type": "integer",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 20,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 20,
+                  "encoded": "-9223372036854775808",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 32,
+                  "encoded": "[\"integer\",-9223372036854775808]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 22,
+                  "encoded": "[-9223372036854775808]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "integer": "-9223372036854775808"
+              }
+            },
+            {
+              "label": "real_zero",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 3,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 3,
+                  "encoded": "0.0",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 12,
+                  "encoded": "[\"real\",0.0]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 5,
+                  "encoded": "[0.0]",
+                  "round_trip_exact": true
+                },
+                "printf_17g": {
+                  "bytes": 3,
+                  "encoded": "0.0",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "0.0",
+                "bits": "0000000000000000"
+              }
+            },
+            {
+              "label": "real_negative_zero",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 3,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 3,
+                  "encoded": "0.0",
+                  "round_trip_exact": false,
+                  "decoded": {
+                    "real": "0.0",
+                    "bits": "0000000000000000"
+                  },
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 12,
+                  "encoded": "[\"real\",0.0]",
+                  "round_trip_exact": false,
+                  "decoded": {
+                    "real": "0.0",
+                    "bits": "0000000000000000"
+                  }
+                },
+                "json_untyped": {
+                  "bytes": 5,
+                  "encoded": "[0.0]",
+                  "round_trip_exact": false,
+                  "decoded": {
+                    "real": "0.0",
+                    "bits": "0000000000000000"
+                  }
+                },
+                "printf_17g": {
+                  "bytes": 3,
+                  "encoded": "0.0",
+                  "round_trip_exact": false,
+                  "decoded": {
+                    "real": "0.0",
+                    "bits": "0000000000000000"
+                  }
+                }
+              },
+              "app_value": {
+                "real": "-0.0",
+                "bits": "8000000000000000"
+              }
+            },
+            {
+              "label": "real_one",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 3,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 3,
+                  "encoded": "1.0",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 12,
+                  "encoded": "[\"real\",1.0]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 5,
+                  "encoded": "[1.0]",
+                  "round_trip_exact": true
+                },
+                "printf_17g": {
+                  "bytes": 3,
+                  "encoded": "1.0",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "1.0",
+                "bits": "3FF0000000000000"
+              }
+            },
+            {
+              "label": "real_0.1",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 3,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 3,
+                  "encoded": "0.1",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 12,
+                  "encoded": "[\"real\",0.1]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 5,
+                  "encoded": "[0.1]",
+                  "round_trip_exact": true
+                },
+                "printf_17g": {
+                  "bytes": 3,
+                  "encoded": "0.1",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "0.1",
+                "bits": "3FB999999999999A"
+              }
+            },
+            {
+              "label": "real_0.1+0.2",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 19,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 19,
+                  "encoded": "0.30000000000000004",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 28,
+                  "encoded": "[\"real\",0.30000000000000004]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 21,
+                  "encoded": "[0.30000000000000004]",
+                  "round_trip_exact": true
+                },
+                "printf_17g": {
+                  "bytes": 19,
+                  "encoded": "0.30000000000000004",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "0.30000000000000004",
+                "bits": "3FD3333333333334"
+              }
+            },
+            {
+              "label": "real_one_third",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 19,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 19,
+                  "encoded": "0.33333333333333332",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 28,
+                  "encoded": "[\"real\",0.33333333333333332]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 21,
+                  "encoded": "[0.33333333333333332]",
+                  "round_trip_exact": true
+                },
+                "printf_17g": {
+                  "bytes": 19,
+                  "encoded": "0.33333333333333332",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "0.3333333333333333",
+                "bits": "3FD5555555555555"
+              }
+            },
+            {
+              "label": "real_pi",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 18,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 18,
+                  "encoded": "3.1415926535897931",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 27,
+                  "encoded": "[\"real\",3.1415926535897931]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 20,
+                  "encoded": "[3.1415926535897931]",
+                  "round_trip_exact": true
+                },
+                "printf_17g": {
+                  "bytes": 18,
+                  "encoded": "3.1415926535897931",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "3.141592653589793",
+                "bits": "400921FB54442D18"
+              }
+            },
+            {
+              "label": "real_1e16",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 19,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 19,
+                  "encoded": "10000000000000000.0",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 28,
+                  "encoded": "[\"real\",10000000000000000.0]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 21,
+                  "encoded": "[10000000000000000.0]",
+                  "round_trip_exact": true
+                },
+                "printf_17g": {
+                  "bytes": 19,
+                  "encoded": "10000000000000000.0",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "10000000000000000.0",
+                "bits": "4341C37937E08000"
+              }
+            },
+            {
+              "label": "real_2^53+1_as_real",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 18,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 18,
+                  "encoded": "9007199254740992.0",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 27,
+                  "encoded": "[\"real\",9007199254740992.0]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 20,
+                  "encoded": "[9007199254740992.0]",
+                  "round_trip_exact": true
+                },
+                "printf_17g": {
+                  "bytes": 18,
+                  "encoded": "9007199254740992.0",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "9007199254740992.0",
+                "bits": "4340000000000000"
+              }
+            },
+            {
+              "label": "real_123456789.123456789",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 18,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 18,
+                  "encoded": "123456789.12345679",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 27,
+                  "encoded": "[\"real\",123456789.12345679]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 20,
+                  "encoded": "[123456789.12345679]",
+                  "round_trip_exact": true
+                },
+                "printf_17g": {
+                  "bytes": 18,
+                  "encoded": "123456789.12345679",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "123456789.12345679",
+                "bits": "419D6F34547E6B75"
+              }
+            },
+            {
+              "label": "real_-2.5e17",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 8,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 8,
+                  "encoded": "-2.5e+17",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 17,
+                  "encoded": "[\"real\",-2.5e+17]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 10,
+                  "encoded": "[-2.5e+17]",
+                  "round_trip_exact": true
+                },
+                "printf_17g": {
+                  "bytes": 8,
+                  "encoded": "-2.5e+17",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "-250000000000000000.0",
+                "bits": "C38BC16D674EC800"
+              }
+            },
+            {
+              "label": "real_1e-300",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 8,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 8,
+                  "encoded": "1.0e-300",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 17,
+                  "encoded": "[\"real\",1.0e-300]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 10,
+                  "encoded": "[1.0e-300]",
+                  "round_trip_exact": true
+                },
+                "printf_17g": {
+                  "bytes": 8,
+                  "encoded": "1.0e-300",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "1e-300",
+                "bits": "01A56E1FC2F8F359"
+              }
+            },
+            {
+              "label": "real_min_normal",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 23,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 23,
+                  "encoded": "2.2250738585072014e-308",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 32,
+                  "encoded": "[\"real\",2.2250738585072014e-308]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 25,
+                  "encoded": "[2.2250738585072014e-308]",
+                  "round_trip_exact": true
+                },
+                "printf_17g": {
+                  "bytes": 23,
+                  "encoded": "2.2250738585072014e-308",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "2.2250738585072014e-308",
+                "bits": "0010000000000000"
+              }
+            },
+            {
+              "label": "real_min_subnormal",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 23,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 23,
+                  "encoded": "4.9406564584124654e-324",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 32,
+                  "encoded": "[\"real\",4.9406564584124654e-324]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 25,
+                  "encoded": "[4.9406564584124654e-324]",
+                  "round_trip_exact": true
+                },
+                "printf_17g": {
+                  "bytes": 23,
+                  "encoded": "4.9406564584124654e-324",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "5e-324",
+                "bits": "0000000000000001"
+              }
+            },
+            {
+              "label": "real_max",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 23,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 23,
+                  "encoded": "1.7976931348623157e+308",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 32,
+                  "encoded": "[\"real\",1.7976931348623157e+308]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 25,
+                  "encoded": "[1.7976931348623157e+308]",
+                  "round_trip_exact": true
+                },
+                "printf_17g": {
+                  "bytes": 23,
+                  "encoded": "1.7976931348623157e+308",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "1.7976931348623157e+308",
+                "bits": "7FEFFFFFFFFFFFFF"
+              }
+            },
+            {
+              "label": "real_infinity",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 3,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 8,
+                  "encoded": "9.0e+999",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 17,
+                  "encoded": "[\"real\",9.0e+999]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 10,
+                  "encoded": "[9.0e+999]",
+                  "round_trip_exact": true
+                },
+                "printf_17g": {
+                  "bytes": 3,
+                  "encoded": "Inf",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "Infinity",
+                "bits": "7FF0000000000000"
+              }
+            },
+            {
+              "label": "real_negative_infinity",
+              "stored_type": "real",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 4,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 9,
+                  "encoded": "-9.0e+999",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 18,
+                  "encoded": "[\"real\",-9.0e+999]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 11,
+                  "encoded": "[-9.0e+999]",
+                  "round_trip_exact": true
+                },
+                "printf_17g": {
+                  "bytes": 4,
+                  "encoded": "-Inf",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "real": "-Infinity",
+                "bits": "FFF0000000000000"
+              }
+            },
+            {
+              "label": "text_empty",
+              "stored_type": "text",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 0,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 2,
+                  "encoded": "''",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 11,
+                  "encoded": "[\"text\",\"\"]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 4,
+                  "encoded": "[\"\"]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "text": "",
+                "utf8_bytes": 0
+              }
+            },
+            {
+              "label": "text_digit_one",
+              "stored_type": "text",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 1,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 3,
+                  "encoded": "'1'",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 12,
+                  "encoded": "[\"text\",\"1\"]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 5,
+                  "encoded": "[\"1\"]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "text": "1",
+                "utf8_bytes": 1
+              }
+            },
+            {
+              "label": "text_apostrophe",
+              "stored_type": "text",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 4,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 7,
+                  "encoded": "'it''s'",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 15,
+                  "encoded": "[\"text\",\"it's\"]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 8,
+                  "encoded": "[\"it's\"]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "text": "it's",
+                "utf8_bytes": 4
+              }
+            },
+            {
+              "label": "text_json_specials",
+              "stored_type": "text",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 10,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 12,
+                  "encoded": "'\"q\" \\ / \n\t'",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 26,
+                  "encoded": "[\"text\",\"\\\"q\\\" \\\\ / \\n\\t\"]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 19,
+                  "encoded": "[\"\\\"q\\\" \\\\ / \\n\\t\"]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "text": "\"q\" \\ / \n\t",
+                "utf8_bytes": 10
+              }
+            },
+            {
+              "label": "text_bengali",
+              "stored_type": "text",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 15,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 17,
+                  "encoded": "'বাংলা'",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 26,
+                  "encoded": "[\"text\",\"বাংলা\"]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 19,
+                  "encoded": "[\"বাংলা\"]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "text": "বাংলা",
+                "utf8_bytes": 15
+              }
+            },
+            {
+              "label": "text_emoji",
+              "stored_type": "text",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 7,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 9,
+                  "encoded": "'ok 😀'",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 18,
+                  "encoded": "[\"text\",\"ok 😀\"]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 11,
+                  "encoded": "[\"ok 😀\"]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "text": "ok 😀",
+                "utf8_bytes": 7
+              }
+            },
+            {
+              "label": "text_with_nul",
+              "stored_type": "text",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 3,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 3,
+                  "encoded": "'a'",
+                  "round_trip_exact": false,
+                  "decoded": {
+                    "text": "a",
+                    "utf8_bytes": 1
+                  },
+                  "sqlite_reparse_is_equal": 0
+                },
+                "json_typed": {
+                  "bytes": 19,
+                  "encoded": "[\"text\",\"a\\u0000b\"]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 12,
+                  "encoded": "[\"a\\u0000b\"]",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "text": "a\u0000b",
+                "utf8_bytes": 3
+              }
+            },
+            {
+              "label": "text_64kib",
+              "stored_type": "text",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 65536,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 65538,
+                  "encoded": "'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx... (65538 chars)",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 65547,
+                  "encoded": "[\"text\",\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx... (65547 chars)",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 65540,
+                  "encoded": "[\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx... (65540 chars)",
+                  "round_trip_exact": true
+                }
+              },
+              "app_value": {
+                "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx... (65536 chars)",
+                "utf8_bytes": 65536
+              }
+            },
+            {
+              "label": "blob_empty",
+              "stored_type": "blob",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 0,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 3,
+                  "encoded": "X''",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 11,
+                  "encoded": "[\"blob\",\"\"]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "encode": "error: DatabaseException(ffi sqlite_error 1: SqliteException(1): while selecting from statement, JSON cannot hold BLOB values, SQL logic error (code 1)   Causing statement: SELECT json_array(v) AS e, length(CAST(json_array(v) AS BLOB)) AS n FROM enc WHERE id = ?, parameters: 34) sql 'SELECT json_array(v) AS e, length(CAST(json_array(v) AS BLOB)) AS n FROM enc WHERE id = ?' args [34] {details: {database: {path: /home/runner/work/sqlite_changefeed/sqlite_changefeed/experiments/m1-device-probe/.dart_tool/sqflite_common_ffi/databases/m1_e5.db, id: 46, readOnly: false, singleInstance: true}}}"
+                }
+              },
+              "app_value": {
+                "blob": ""
+              }
+            },
+            {
+              "label": "blob_00",
+              "stored_type": "blob",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 1,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 5,
+                  "encoded": "X'00'",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 13,
+                  "encoded": "[\"blob\",\"00\"]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "bytes": 6,
+                  "encoded": "[null]",
+                  "round_trip_exact": false,
+                  "decoded": null
+                }
+              },
+              "app_value": {
+                "blob": "00"
+              }
+            },
+            {
+              "label": "blob_00ff",
+              "stored_type": "blob",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 2,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 7,
+                  "encoded": "X'00FF'",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 15,
+                  "encoded": "[\"blob\",\"00FF\"]",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "encode": "error: DatabaseException(ffi sqlite_error 1: SqliteException(1): while selecting from statement, JSON cannot hold BLOB values, SQL logic error (code 1)   Causing statement: SELECT json_array(v) AS e, length(CAST(json_array(v) AS BLOB)) AS n FROM enc WHERE id = ?, parameters: 36) sql 'SELECT json_array(v) AS e, length(CAST(json_array(v) AS BLOB)) AS n FROM enc WHERE id = ?' args [36] {details: {database: {path: /home/runner/work/sqlite_changefeed/sqlite_changefeed/experiments/m1-device-probe/.dart_tool/sqflite_common_ffi/databases/m1_e5.db, id: 46, readOnly: false, singleInstance: true}}}"
+                }
+              },
+              "app_value": {
+                "blob": "00FF"
+              }
+            },
+            {
+              "label": "blob_64kib",
+              "stored_type": "blob",
+              "typeof_quote_raw": "text",
+              "stored_bytes": 65536,
+              "bound_equals_read_back": true,
+              "encodings": {
+                "quote": {
+                  "bytes": 131075,
+                  "encoded": "X'0726456483A2C1E0FF1E3D5C7B9AB9D8F71635547392B1D0EF0E2D4C6B... (131075 chars)",
+                  "round_trip_exact": true,
+                  "sqlite_reparse_is_equal": 1
+                },
+                "json_typed": {
+                  "bytes": 131083,
+                  "encoded": "[\"blob\",\"0726456483A2C1E0FF1E3D5C7B9AB9D8F71635547392B1D0EF0... (131083 chars)",
+                  "round_trip_exact": true
+                },
+                "json_untyped": {
+                  "encode": "error: DatabaseException(ffi sqlite_error 1: SqliteException(1): while selecting from statement, JSON cannot hold BLOB values, SQL logic error (code 1)   Causing statement: SELECT json_array(v) AS e, length(CAST(json_array(v) AS BLOB)) AS n FROM enc WHERE id = ?, parameters: 37) sql 'SELECT json_array(v) AS e, length(CAST(json_array(v) AS BLOB)) AS n FROM enc WHERE id = ?' args [37] {details: {database: {path: /home/runner/work/sqlite_changefeed/sqlite_changefeed/experiments/m1-device-probe/.dart_tool/sqflite_common_ffi/databases/m1_e5.db, id: 46, readOnly: false, singleInstance: true}}}"
+                }
+              },
+              "app_value": {
+                "blob": "0726456483A2C1E0FF1E3D5C7B9AB9D8... (65536 bytes)"
+              }
+            }
+          ],
+          "elapsed_ms": 132
+        },
+        {
+          "id": "V02",
+          "question": "REAL exactness over 2,000 pseudo-random finite doubles (whole range)",
+          "reference": "ADR-0012; risk R-19",
+          "observed": {
+            "quote": {
+              "exact": 2000,
+              "total": 2000,
+              "examples_not_exact": []
+            },
+            "json_typed": {
+              "exact": 2000,
+              "total": 2000,
+              "examples_not_exact": []
+            },
+            "json_untyped": {
+              "exact": 2000,
+              "total": 2000,
+              "examples_not_exact": []
+            },
+            "printf_17g": {
+              "exact": 2000,
+              "total": 2000,
+              "examples_not_exact": []
+            },
+            "quote_sqlite_reparse_equal": 2000,
+            "app_read_equals_bound": 2000
+          },
+          "elapsed_ms": 133
+        },
+        {
+          "id": "V03",
+          "question": "Row images in triggers: bytes per event and write time, quote() versus JSON",
+          "reference": "ADR-0012; NFR-005 (indicative; benchmarks are in E6)",
+          "observed": {
+            "rows_per_run": 5000,
+            "runs": 7,
+            "none": {
+              "median_us": 22505,
+              "raw_us": [
+                41894,
+                30062,
+                22505,
+                19373,
+                18049,
+                19742,
+                23714
+              ],
+              "size": {
+                "avg_new_row_text_bytes": null,
+                "page_count": 57,
+                "page_size": 4096
+              }
+            },
+            "quote": {
+              "median_us": 49210,
+              "raw_us": [
+                47475,
+                50822,
+                49210,
+                50055,
+                54690,
+                48388,
+                48773
+              ],
+              "size": {
+                "avg_new_row_text_bytes": 62.3232,
+                "page_count": 159,
+                "page_size": 4096
+              }
+            },
+            "json_object": {
+              "median_us": 47227,
+              "raw_us": [
+                50349,
+                47227,
+                49471,
+                47969,
+                44415,
+                45688,
+                42665
+              ],
+              "size": {
+                "avg_new_row_text_bytes": 102.3232,
+                "page_count": 210,
+                "page_size": 4096
+              }
+            },
+            "json_array": {
+              "median_us": 44025,
+              "raw_us": [
+                42151,
+                44025,
+                43979,
+                41254,
+                46621,
+                49177,
+                45911
+              ],
+              "size": {
+                "avg_new_row_text_bytes": 63.3232,
+                "page_count": 160,
+                "page_size": 4096
+              }
+            },
+            "shadow_table": {
+              "median_us": 45838,
+              "raw_us": [
+                45120,
+                54046,
+                48151,
+                50135,
+                44139,
+                44047,
+                45838
+              ],
+              "size": {
+                "avg_new_row_text_bytes": null,
+                "page_count": 138,
+                "page_size": 4096
+              }
+            },
+            "typed_side_table": {
+              "median_us": 99978,
+              "raw_us": [
+                99978,
+                95743,
+                97133,
+                104022,
+                103967,
+                97136,
+                101715
+              ],
+              "size": {
+                "avg_new_row_text_bytes": null,
+                "page_count": 231,
+                "page_size": 4096
+              }
+            }
+          },
+          "elapsed_ms": 2413
+        },
+        {
+          "id": "V04",
+          "question": "Trigger pipeline: application writes the corpus and 2,000 random doubles; are the captured images exact?",
+          "reference": "ADR-0012; FR-012; risk R-19",
+          "observed": {
+            "values_written": 2037,
+            "rows_captured": 2037,
+            "insert_errors": [],
+            "json_available": true,
+            "image_seq_equals_log_seq": 2037,
+            "reals_captured": 2017,
+            "exact": {
+              "quote": 2035,
+              "printf_17g_reals": 2016,
+              "json_typed": 2036,
+              "shadow_image": 2037
+            },
+            "examples_not_exact": {
+              "quote": [
+                {
+                  "app": {
+                    "real": "-0.0",
+                    "bits": "8000000000000000"
+                  },
+                  "encoded": "0.0",
+                  "decoded": {
+                    "real": "0.0",
+                    "bits": "0000000000000000"
+                  }
+                },
+                {
+                  "app": {
+                    "text": "a\u0000b",
+                    "utf8_bytes": 3
+                  },
+                  "encoded": "'a'",
+                  "decoded": {
+                    "text": "a",
+                    "utf8_bytes": 1
+                  }
+                }
+              ],
+              "printf_17g_reals": [
+                {
+                  "app": {
+                    "real": "-0.0",
+                    "bits": "8000000000000000"
+                  },
+                  "encoded": "0.0",
+                  "decoded": {
+                    "real": "0.0",
+                    "bits": "0000000000000000"
+                  }
+                }
+              ],
+              "json_typed": [
+                {
+                  "app": {
+                    "real": "-0.0",
+                    "bits": "8000000000000000"
+                  },
+                  "encoded": "[\"real\",0.0]",
+                  "decoded": {
+                    "real": "0.0",
+                    "bits": "0000000000000000"
+                  }
+                }
+              ],
+              "shadow_image": []
+            }
+          },
+          "elapsed_ms": 265
+        }
+      ]
+    },
+    {
+      "suite": "grouping",
+      "observations": [
+        {
+          "id": "G01",
+          "question": "Two wrapped transactions across two tables, plus one unwrapped autocommit write",
+          "reference": "FR-025; Q-05",
+          "observed": [
+            [
+              "items",
+              "I",
+              "1",
+              1
+            ],
+            [
+              "notes",
+              "I",
+              "1",
+              1
+            ],
+            [
+              "items",
+              "U",
+              "1",
+              1
+            ],
+            [
+              "items",
+              "I",
+              "2",
+              null
+            ],
+            [
+              "items",
+              "D",
+              "2",
+              2
+            ],
+            [
+              "notes",
+              "U",
+              "1",
+              2
+            ]
+          ],
+          "elapsed_ms": 174
+        },
+        {
+          "id": "G02",
+          "question": "A rolled-back wrapped transaction: are the counter and the log consistent afterwards?",
+          "reference": "sqlite.org/lang_transaction.html",
+          "observed": {
+            "rolled_back": "error: IntentionalRollback",
+            "events": [
+              [
+                "items",
+                "I",
+                "1",
+                1
+              ],
+              [
+                "items",
+                "I",
+                "3",
+                2
+              ]
+            ],
+            "context": {
+              "tx": null,
+              "tx_next": 2
+            }
+          },
+          "elapsed_ms": 17
+        },
+        {
+          "id": "G03",
+          "question": "A savepoint rolled back inside a wrapped transaction keeps the outer group id",
+          "reference": "sqlite.org/lang_savepoint.html",
+          "observed": [
+            [
+              "items",
+              "I",
+              "1",
+              1
+            ],
+            [
+              "items",
+              "I",
+              "3",
+              1
+            ]
+          ],
+          "elapsed_ms": 14
+        },
+        {
+          "id": "G04",
+          "question": "A write on a second connection right after a wrapped transaction gets NULL",
+          "reference": "FR-025",
+          "observed": [
+            [
+              "items",
+              "I",
+              "1",
+              1
+            ],
+            [
+              "items",
+              "I",
+              "2",
+              null
+            ]
+          ],
+          "elapsed_ms": 15
+        },
+        {
+          "id": "G05",
+          "question": "Fault injection: the wrapper commits without clearing tx. Which group do later unwrapped writes get?",
+          "reference": "risk R-11",
+          "observed": [
+            [
+              "items",
+              "I",
+              "1",
+              1
+            ],
+            [
+              "items",
+              "I",
+              "2",
+              1
+            ]
+          ],
+          "elapsed_ms": 14
+        },
+        {
+          "id": "G06",
+          "question": "Indicative cost of the tx subquery: 5,000 inserts in one transaction, median of 7 runs",
+          "reference": "NFR-005 (indicative only; benchmarks are in E6)",
+          "observed": {
+            "median_us_without_tx": 43188,
+            "median_us_with_tx": 46201,
+            "raw_us_without_tx": [
+              44149,
+              43188,
+              41764,
+              42354,
+              44147,
+              42117,
+              43699
+            ],
+            "raw_us_with_tx": [
+              47435,
+              45439,
+              46370,
+              44580,
+              46472,
+              45369,
+              46201
+            ]
+          },
+          "elapsed_ms": 740
+        }
+      ]
+    },
+    {
+      "suite": "bench",
+      "observations": [
+        {
+          "id": "B00",
+          "question": "Benchmark configuration",
+          "reference": "docs/specs/performance-and-benchmarks.md",
+          "observed": {
+            "warmup_runs": 5,
+            "measured_runs": 20,
+            "bulk_rows_per_transaction": 10000,
+            "single_row_transactions_per_run": 100,
+            "policies": [
+              "none",
+              "keys",
+              "after_quote",
+              "after_json",
+              "after_shadow"
+            ],
+            "journal_mode": "wal",
+            "synchronous": "platform default (recorded in environment)",
+            "order": "policies interleaved within each run index; the order rotates by one position per run so no policy always runs first"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "id": "B-insert-bulk",
+          "question": "insert, 10000 rows in one transaction, WAL",
+          "reference": "NFR-005",
+          "observed": {
+            "rows_per_run": 10000,
+            "synchronous_in_wal": 2,
+            "elapsed_us": {
+              "none": {
+                "median": 40402,
+                "p25": 37966,
+                "p75": 42249,
+                "p95": 47653,
+                "min": 36745,
+                "max": 51025,
+                "n": 20
+              },
+              "keys": {
+                "median": 78348,
+                "p25": 74291,
+                "p75": 79722,
+                "p95": 88691,
+                "min": 70497,
+                "max": 99217,
+                "n": 20
+              },
+              "after_quote": {
+                "median": 90056,
+                "p25": 86901,
+                "p75": 92368,
+                "p95": 110708,
+                "min": 80232,
+                "max": 222780,
+                "n": 20
+              },
+              "after_json": {
+                "median": 87247,
+                "p25": 84724,
+                "p75": 90917,
+                "p95": 98702,
+                "min": 77955,
+                "max": 98883,
+                "n": 20
+              },
+              "after_shadow": {
+                "median": 90339,
+                "p25": 88856,
+                "p75": 93096,
+                "p95": 102469,
+                "min": 85073,
+                "max": 118109,
+                "n": 20
+              }
+            },
+            "raw_elapsed_us": {
+              "none": [
+                42249,
+                43519,
+                44737,
+                41953,
+                39630,
+                41543,
+                38186,
+                39591,
+                40402,
+                37370,
+                41471,
+                36745,
+                47653,
+                51025,
+                37097,
+                39184,
+                36808,
+                37966,
+                46762,
+                37409
+              ],
+              "keys": [
+                74707,
+                78845,
+                82086,
+                79722,
+                78131,
+                74291,
+                76192,
+                71118,
+                75058,
+                79338,
+                79973,
+                70497,
+                88691,
+                99217,
+                74207,
+                85378,
+                78348,
+                72860,
+                72831,
+                78868
+              ],
+              "after_quote": [
+                222780,
+                90056,
+                86573,
+                89973,
+                84406,
+                91309,
+                103287,
+                90781,
+                91181,
+                92911,
+                86909,
+                87076,
+                109086,
+                110708,
+                80232,
+                85740,
+                87079,
+                92368,
+                85399,
+                86901
+              ],
+              "after_json": [
+                86853,
+                85754,
+                92404,
+                83022,
+                92316,
+                78265,
+                83336,
+                89891,
+                91606,
+                84755,
+                87247,
+                77955,
+                98702,
+                98883,
+                89216,
+                85359,
+                89358,
+                84724,
+                90917,
+                83505
+              ],
+              "after_shadow": [
+                85667,
+                89884,
+                100149,
+                94264,
+                90339,
+                90419,
+                90194,
+                85073,
+                88856,
+                90508,
+                87994,
+                90467,
+                118109,
+                100759,
+                102469,
+                89991,
+                86830,
+                93096,
+                88459,
+                89393
+              ]
+            },
+            "bytes_first_measured_run": {
+              "none": {
+                "events": 0,
+                "pk_bytes": null,
+                "row_bytes": null,
+                "wal_growth_bytes": 288432
+              },
+              "keys": {
+                "events": 10000,
+                "pk_bytes": 38890,
+                "row_bytes": 0,
+                "wal_growth_bytes": 531512
+              },
+              "after_quote": {
+                "events": 10000,
+                "pk_bytes": 38890,
+                "row_bytes": 282782,
+                "wal_growth_bytes": 815792
+              },
+              "after_json": {
+                "events": 10000,
+                "pk_bytes": 38890,
+                "row_bytes": 562782,
+                "wal_growth_bytes": 1104192
+              },
+              "after_shadow": {
+                "events": 10000,
+                "pk_bytes": 38890,
+                "row_bytes": 0,
+                "wal_growth_bytes": 861112
+              }
+            }
+          },
+          "elapsed_ms": 12442
+        },
+        {
+          "id": "B-update-bulk",
+          "question": "update, 10000 rows in one transaction, WAL",
+          "reference": "NFR-005",
+          "observed": {
+            "rows_per_run": 10000,
+            "synchronous_in_wal": 2,
+            "elapsed_us": {
+              "none": {
+                "median": 42693,
+                "p25": 40066,
+                "p75": 43980,
+                "p95": 47920,
+                "min": 36842,
+                "max": 53201,
+                "n": 20
+              },
+              "keys": {
+                "median": 81271,
+                "p25": 78819,
+                "p75": 82913,
+                "p95": 85319,
+                "min": 74141,
+                "max": 95601,
+                "n": 20
+              },
+              "after_quote": {
+                "median": 94114,
+                "p25": 90325,
+                "p75": 95816,
+                "p95": 128184,
+                "min": 81257,
+                "max": 406192,
+                "n": 20
+              },
+              "after_json": {
+                "median": 91155,
+                "p25": 88450,
+                "p75": 93359,
+                "p95": 100085,
+                "min": 80996,
+                "max": 101751,
+                "n": 20
+              },
+              "after_shadow": {
+                "median": 93490,
+                "p25": 91456,
+                "p75": 95862,
+                "p95": 99029,
+                "min": 86990,
+                "max": 147826,
+                "n": 20
+              }
+            },
+            "raw_elapsed_us": {
+              "none": [
+                42693,
+                47920,
+                43338,
+                42392,
+                43980,
+                47605,
+                46679,
+                40135,
+                36842,
+                42221,
+                42962,
+                39720,
+                37982,
+                47012,
+                53201,
+                43897,
+                39512,
+                39950,
+                40066,
+                40116
+              ],
+              "keys": [
+                85319,
+                81059,
+                82852,
+                78026,
+                76839,
+                79825,
+                81271,
+                80476,
+                78302,
+                82913,
+                78870,
+                75321,
+                84857,
+                95601,
+                81666,
+                85266,
+                82062,
+                83854,
+                74141,
+                78819
+              ],
+              "after_quote": [
+                95772,
+                128184,
+                92062,
+                94009,
+                90797,
+                90325,
+                94266,
+                103734,
+                104202,
+                89921,
+                81257,
+                90659,
+                95537,
+                95816,
+                94114,
+                406192,
+                98532,
+                86595,
+                90271,
+                89698
+              ],
+              "after_json": [
+                92538,
+                95443,
+                80996,
+                86303,
+                88450,
+                93359,
+                84697,
+                93864,
+                92000,
+                89467,
+                89457,
+                91155,
+                90944,
+                101751,
+                100085,
+                83520,
+                91354,
+                94091,
+                88817,
+                87503
+              ],
+              "after_shadow": [
+                91456,
+                95965,
+                88630,
+                90485,
+                91902,
+                89353,
+                93205,
+                147826,
+                92403,
+                94904,
+                87985,
+                93490,
+                95405,
+                99029,
+                96472,
+                93404,
+                95862,
+                86990,
+                96260,
+                93575
+              ]
+            },
+            "bytes_first_measured_run": {
+              "none": {
+                "events": 0,
+                "pk_bytes": null,
+                "row_bytes": null,
+                "wal_growth_bytes": 341992
+              },
+              "keys": {
+                "events": 10000,
+                "pk_bytes": 38890,
+                "row_bytes": 0,
+                "wal_growth_bytes": 585072
+              },
+              "after_quote": {
+                "events": 10000,
+                "pk_bytes": 38890,
+                "row_bytes": 312786,
+                "wal_growth_bytes": 898192
+              },
+              "after_json": {
+                "events": 10000,
+                "pk_bytes": 38890,
+                "row_bytes": 592786,
+                "wal_growth_bytes": 1203072
+              },
+              "after_shadow": {
+                "events": 10000,
+                "pk_bytes": 38890,
+                "row_bytes": 0,
+                "wal_growth_bytes": 943512
+              }
+            }
+          },
+          "elapsed_ms": 16881
+        },
+        {
+          "id": "B-delete-bulk",
+          "question": "delete, 10000 rows in one transaction, WAL",
+          "reference": "NFR-005",
+          "observed": {
+            "rows_per_run": 10000,
+            "synchronous_in_wal": 2,
+            "elapsed_us": {
+              "none": {
+                "median": 30790,
+                "p25": 26078,
+                "p75": 32277,
+                "p95": 37971,
+                "min": 24310,
+                "max": 38715,
+                "n": 20
+              },
+              "keys": {
+                "median": 65916,
+                "p25": 64735,
+                "p75": 68998,
+                "p95": 71263,
+                "min": 60015,
+                "max": 72214,
+                "n": 20
+              },
+              "after_quote": {
+                "median": 67432,
+                "p25": 64431,
+                "p75": 70455,
+                "p95": 71457,
+                "min": 59078,
+                "max": 73953,
+                "n": 20
+              },
+              "after_json": {
+                "median": 67427,
+                "p25": 64919,
+                "p75": 70260,
+                "p95": 73002,
+                "min": 59620,
+                "max": 73180,
+                "n": 20
+              },
+              "after_shadow": {
+                "median": 66434,
+                "p25": 64136,
+                "p75": 69806,
+                "p95": 72205,
+                "min": 60182,
+                "max": 73280,
+                "n": 20
+              }
+            },
+            "raw_elapsed_us": {
+              "none": [
+                25609,
+                29622,
+                28797,
+                32277,
+                34412,
+                31449,
+                31618,
+                35306,
+                25873,
+                37971,
+                24899,
+                30790,
+                24310,
+                26078,
+                29552,
+                31947,
+                25990,
+                28411,
+                38715,
+                35134
+              ],
+              "keys": [
+                64735,
+                65457,
+                65508,
+                66514,
+                69598,
+                65916,
+                60848,
+                60015,
+                64802,
+                66821,
+                65205,
+                67778,
+                62435,
+                62313,
+                71263,
+                70257,
+                69323,
+                72214,
+                64403,
+                68998
+              ],
+              "after_quote": [
+                70746,
+                66062,
+                63699,
+                66340,
+                70455,
+                63341,
+                64431,
+                62385,
+                63140,
+                65043,
+                71058,
+                71235,
+                66877,
+                71457,
+                73953,
+                59078,
+                67559,
+                69129,
+                68843,
+                67432
+              ],
+              "after_json": [
+                59620,
+                73002,
+                66399,
+                70382,
+                61543,
+                69053,
+                70260,
+                66125,
+                65946,
+                73180,
+                72084,
+                60033,
+                69515,
+                70998,
+                64778,
+                64919,
+                69387,
+                66255,
+                67427,
+                61910
+              ],
+              "after_shadow": [
+                64136,
+                64783,
+                60543,
+                66318,
+                66434,
+                69806,
+                61921,
+                64491,
+                68776,
+                65033,
+                67913,
+                62917,
+                67657,
+                72205,
+                61099,
+                71379,
+                69807,
+                60182,
+                70888,
+                73280
+              ]
+            },
+            "bytes_first_measured_run": {
+              "none": {
+                "events": 0,
+                "pk_bytes": null,
+                "row_bytes": null,
+                "wal_growth_bytes": 284312
+              },
+              "keys": {
+                "events": 10000,
+                "pk_bytes": 38890,
+                "row_bytes": 0,
+                "wal_growth_bytes": 296672
+              },
+              "after_quote": {
+                "events": 10000,
+                "pk_bytes": 38890,
+                "row_bytes": 0,
+                "wal_growth_bytes": 296672
+              },
+              "after_json": {
+                "events": 10000,
+                "pk_bytes": 38890,
+                "row_bytes": 0,
+                "wal_growth_bytes": 296672
+              },
+              "after_shadow": {
+                "events": 10000,
+                "pk_bytes": 38890,
+                "row_bytes": 0,
+                "wal_growth_bytes": 296672
+              }
+            }
+          },
+          "elapsed_ms": 13113
+        },
+        {
+          "id": "B-insert-single",
+          "question": "insert, 1 row per transaction (100 transactions per run), WAL",
+          "reference": "NFR-005",
+          "observed": {
+            "rows_per_run": 100,
+            "synchronous_in_wal": 2,
+            "elapsed_us": {
+              "none": {
+                "median": 32359,
+                "p25": 30584,
+                "p75": 33164,
+                "p95": 34875,
+                "min": 29148,
+                "max": 38480,
+                "n": 20
+              },
+              "keys": {
+                "median": 35602,
+                "p25": 34423,
+                "p75": 38877,
+                "p95": 40451,
+                "min": 31351,
+                "max": 41404,
+                "n": 20
+              },
+              "after_quote": {
+                "median": 34095,
+                "p25": 33217,
+                "p75": 35672,
+                "p95": 39141,
+                "min": 32333,
+                "max": 83235,
+                "n": 20
+              },
+              "after_json": {
+                "median": 33416,
+                "p25": 32643,
+                "p75": 36242,
+                "p95": 37440,
+                "min": 31811,
+                "max": 37831,
+                "n": 20
+              },
+              "after_shadow": {
+                "median": 38262,
+                "p25": 37071,
+                "p75": 40587,
+                "p95": 43811,
+                "min": 35490,
+                "max": 78002,
+                "n": 20
+              }
+            },
+            "raw_elapsed_us": {
+              "none": [
+                29394,
+                32926,
+                33175,
+                34420,
+                31336,
+                29664,
+                34875,
+                33164,
+                30899,
+                30534,
+                29148,
+                31519,
+                32481,
+                31233,
+                30584,
+                32528,
+                34252,
+                32359,
+                38480,
+                30420
+              ],
+              "keys": [
+                31351,
+                35875,
+                35602,
+                39025,
+                34591,
+                36295,
+                39660,
+                36072,
+                38877,
+                33295,
+                34243,
+                35321,
+                34423,
+                35309,
+                40451,
+                35528,
+                39282,
+                34251,
+                41404,
+                34205
+              ],
+              "after_quote": [
+                35672,
+                33099,
+                37771,
+                37776,
+                32333,
+                34155,
+                32346,
+                36190,
+                33092,
+                33451,
+                32337,
+                33217,
+                35071,
+                34366,
+                83235,
+                33689,
+                39141,
+                33519,
+                34095,
+                33251
+              ],
+              "after_json": [
+                37314,
+                33162,
+                32878,
+                36350,
+                34245,
+                31860,
+                32643,
+                36321,
+                34722,
+                33173,
+                32424,
+                37831,
+                34373,
+                31811,
+                36242,
+                33336,
+                33416,
+                32567,
+                37440,
+                32270
+              ],
+              "after_shadow": [
+                40587,
+                37694,
+                41797,
+                36185,
+                38848,
+                39907,
+                43248,
+                40611,
+                43811,
+                36379,
+                36658,
+                38262,
+                37071,
+                39101,
+                37539,
+                35490,
+                38133,
+                35496,
+                78002,
+                38060
+              ]
+            },
+            "per_transaction_p50_us": {
+              "none": {
+                "median": 305,
+                "p25": 295,
+                "p75": 321,
+                "p95": 340,
+                "min": 282,
+                "max": 374,
+                "n": 20
+              },
+              "keys": {
+                "median": 345,
+                "p25": 335,
+                "p75": 372,
+                "p95": 384,
+                "min": 309,
+                "max": 399,
+                "n": 20
+              },
+              "after_quote": {
+                "median": 330,
+                "p25": 320,
+                "p75": 346,
+                "p95": 370,
+                "min": 312,
+                "max": 550,
+                "n": 20
+              },
+              "after_json": {
+                "median": 328,
+                "p25": 316,
+                "p75": 340,
+                "p95": 362,
+                "min": 309,
+                "max": 370,
+                "n": 20
+              },
+              "after_shadow": {
+                "median": 371,
+                "p25": 362,
+                "p75": 392,
+                "p95": 417,
+                "min": 342,
+                "max": 480,
+                "n": 20
+              }
+            },
+            "per_transaction_p95_us": {
+              "none": {
+                "median": 393,
+                "p25": 360,
+                "p75": 400,
+                "p95": 430,
+                "min": 323,
+                "max": 437,
+                "n": 20
+              },
+              "keys": {
+                "median": 429,
+                "p25": 406,
+                "p75": 458,
+                "p95": 493,
+                "min": 336,
+                "max": 588,
+                "n": 20
+              },
+              "after_quote": {
+                "median": 403,
+                "p25": 379,
+                "p75": 430,
+                "p95": 596,
+                "min": 355,
+                "max": 1805,
+                "n": 20
+              },
+              "after_json": {
+                "median": 390,
+                "p25": 367,
+                "p75": 404,
+                "p95": 433,
+                "min": 347,
+                "max": 610,
+                "n": 20
+              },
+              "after_shadow": {
+                "median": 465,
+                "p25": 434,
+                "p75": 484,
+                "p95": 885,
+                "min": 406,
+                "max": 1713,
+                "n": 20
+              }
+            },
+            "bytes_first_measured_run": {
+              "none": {
+                "events": 0,
+                "pk_bytes": null,
+                "row_bytes": null,
+                "wal_growth_bytes": 412032
+              },
+              "keys": {
+                "events": 100,
+                "pk_bytes": 190,
+                "row_bytes": 0,
+                "wal_growth_bytes": 1236032
+              },
+              "after_quote": {
+                "events": 100,
+                "pk_bytes": 190,
+                "row_bytes": 2032,
+                "wal_growth_bytes": 1236032
+              },
+              "after_json": {
+                "events": 100,
+                "pk_bytes": 190,
+                "row_bytes": 4832,
+                "wal_growth_bytes": 1248392
+              },
+              "after_shadow": {
+                "events": 100,
+                "pk_bytes": 190,
+                "row_bytes": 0,
+                "wal_growth_bytes": 1648032
+              }
+            }
+          },
+          "elapsed_ms": 5289
+        },
+        {
+          "id": "B-update-single",
+          "question": "update, 1 row per transaction (100 transactions per run), WAL",
+          "reference": "NFR-005",
+          "observed": {
+            "rows_per_run": 100,
+            "synchronous_in_wal": 2,
+            "elapsed_us": {
+              "none": {
+                "median": 30788,
+                "p25": 29151,
+                "p75": 31577,
+                "p95": 32902,
+                "min": 28438,
+                "max": 33446,
+                "n": 20
+              },
+              "keys": {
+                "median": 33768,
+                "p25": 33090,
+                "p75": 34623,
+                "p95": 38436,
+                "min": 31885,
+                "max": 45087,
+                "n": 20
+              },
+              "after_quote": {
+                "median": 33809,
+                "p25": 33337,
+                "p75": 36544,
+                "p95": 38380,
+                "min": 30874,
+                "max": 39428,
+                "n": 20
+              },
+              "after_json": {
+                "median": 33849,
+                "p25": 33127,
+                "p75": 36864,
+                "p95": 37095,
+                "min": 32605,
+                "max": 37270,
+                "n": 20
+              },
+              "after_shadow": {
+                "median": 35932,
+                "p25": 34551,
+                "p75": 37426,
+                "p95": 38264,
+                "min": 33107,
+                "max": 38959,
+                "n": 20
+              }
+            },
+            "raw_elapsed_us": {
+              "none": [
+                29427,
+                31625,
+                30788,
+                33446,
+                32232,
+                31151,
+                31339,
+                29151,
+                29004,
+                29013,
+                29631,
+                31577,
+                28438,
+                31138,
+                29399,
+                32902,
+                28588,
+                28589,
+                31685,
+                29837
+              ],
+              "keys": [
+                33768,
+                38436,
+                32660,
+                34623,
+                34287,
+                34983,
+                35272,
+                31885,
+                33060,
+                32203,
+                33233,
+                45087,
+                32725,
+                33678,
+                33793,
+                37581,
+                33465,
+                33757,
+                33090,
+                33948
+              ],
+              "after_quote": [
+                33453,
+                35857,
+                36164,
+                33337,
+                39428,
+                33809,
+                36229,
+                33650,
+                30874,
+                33125,
+                33093,
+                38380,
+                33413,
+                38162,
+                36676,
+                36544,
+                37954,
+                31527,
+                33056,
+                33698
+              ],
+              "after_json": [
+                33207,
+                33724,
+                36907,
+                37270,
+                36872,
+                33761,
+                32699,
+                32605,
+                36274,
+                33198,
+                33127,
+                37053,
+                33849,
+                34210,
+                36864,
+                32707,
+                37095,
+                33032,
+                32763,
+                34575
+              ],
+              "after_shadow": [
+                34551,
+                36925,
+                37426,
+                38959,
+                34356,
+                38044,
+                33107,
+                36489,
+                35932,
+                35589,
+                35100,
+                36027,
+                33981,
+                37541,
+                38060,
+                34925,
+                34604,
+                34297,
+                38264,
+                33937
+              ]
+            },
+            "per_transaction_p50_us": {
+              "none": {
+                "median": 297,
+                "p25": 283,
+                "p75": 307,
+                "p95": 318,
+                "min": 276,
+                "max": 320,
+                "n": 20
+              },
+              "keys": {
+                "median": 327,
+                "p25": 320,
+                "p75": 336,
+                "p95": 366,
+                "min": 309,
+                "max": 378,
+                "n": 20
+              },
+              "after_quote": {
+                "median": 330,
+                "p25": 322,
+                "p75": 357,
+                "p95": 375,
+                "min": 301,
+                "max": 379,
+                "n": 20
+              },
+              "after_json": {
+                "median": 330,
+                "p25": 324,
+                "p75": 356,
+                "p95": 366,
+                "min": 317,
+                "max": 367,
+                "n": 20
+              },
+              "after_shadow": {
+                "median": 352,
+                "p25": 335,
+                "p75": 364,
+                "p95": 377,
+                "min": 326,
+                "max": 388,
+                "n": 20
+              }
+            },
+            "per_transaction_p95_us": {
+              "none": {
+                "median": 336,
+                "p25": 328,
+                "p75": 363,
+                "p95": 376,
+                "min": 315,
+                "max": 383,
+                "n": 20
+              },
+              "keys": {
+                "median": 394,
+                "p25": 380,
+                "p75": 411,
+                "p95": 452,
+                "min": 366,
+                "max": 489,
+                "n": 20
+              },
+              "after_quote": {
+                "median": 408,
+                "p25": 372,
+                "p75": 424,
+                "p95": 463,
+                "min": 348,
+                "max": 468,
+                "n": 20
+              },
+              "after_json": {
+                "median": 388,
+                "p25": 373,
+                "p75": 408,
+                "p95": 426,
+                "min": 358,
+                "max": 481,
+                "n": 20
+              },
+              "after_shadow": {
+                "median": 410,
+                "p25": 387,
+                "p75": 427,
+                "p95": 465,
+                "min": 368,
+                "max": 487,
+                "n": 20
+              }
+            },
+            "bytes_first_measured_run": {
+              "none": {
+                "events": 0,
+                "pk_bytes": null,
+                "row_bytes": null,
+                "wal_growth_bytes": 412032
+              },
+              "keys": {
+                "events": 100,
+                "pk_bytes": 190,
+                "row_bytes": 0,
+                "wal_growth_bytes": 1236032
+              },
+              "after_quote": {
+                "events": 100,
+                "pk_bytes": 190,
+                "row_bytes": 2334,
+                "wal_growth_bytes": 1248392
+              },
+              "after_json": {
+                "events": 100,
+                "pk_bytes": 190,
+                "row_bytes": 5134,
+                "wal_growth_bytes": 1248392
+              },
+              "after_shadow": {
+                "events": 100,
+                "pk_bytes": 190,
+                "row_bytes": 0,
+                "wal_growth_bytes": 1648032
+              }
+            }
+          },
+          "elapsed_ms": 5174
+        },
+        {
+          "id": "B-delete-single",
+          "question": "delete, 1 row per transaction (100 transactions per run), WAL",
+          "reference": "NFR-005",
+          "observed": {
+            "rows_per_run": 100,
+            "synchronous_in_wal": 2,
+            "elapsed_us": {
+              "none": {
+                "median": 29932,
+                "p25": 28423,
+                "p75": 32026,
+                "p95": 35549,
+                "min": 27645,
+                "max": 72652,
+                "n": 20
+              },
+              "keys": {
+                "median": 34163,
+                "p25": 32387,
+                "p75": 35835,
+                "p95": 37604,
+                "min": 30727,
+                "max": 46481,
+                "n": 20
+              },
+              "after_quote": {
+                "median": 33523,
+                "p25": 31910,
+                "p75": 34641,
+                "p95": 36052,
+                "min": 30350,
+                "max": 36819,
+                "n": 20
+              },
+              "after_json": {
+                "median": 33481,
+                "p25": 32262,
+                "p75": 35416,
+                "p95": 38022,
+                "min": 31086,
+                "max": 38974,
+                "n": 20
+              },
+              "after_shadow": {
+                "median": 32597,
+                "p25": 31621,
+                "p75": 34429,
+                "p95": 36301,
+                "min": 30702,
+                "max": 36412,
+                "n": 20
+              }
+            },
+            "raw_elapsed_us": {
+              "none": [
+                29932,
+                28301,
+                28423,
+                30924,
+                29864,
+                35549,
+                31877,
+                27792,
+                27645,
+                28195,
+                72652,
+                28041,
+                32228,
+                30131,
+                33157,
+                29771,
+                29822,
+                29093,
+                32026,
+                34455
+              ],
+              "keys": [
+                33044,
+                34095,
+                32387,
+                35498,
+                34963,
+                35896,
+                31362,
+                31067,
+                32243,
+                31960,
+                37604,
+                35835,
+                36814,
+                30727,
+                34163,
+                33672,
+                35205,
+                33247,
+                46481,
+                37379
+              ],
+              "after_quote": [
+                35479,
+                34610,
+                34641,
+                34765,
+                33962,
+                35266,
+                31910,
+                34492,
+                31567,
+                32485,
+                36052,
+                33266,
+                30587,
+                30350,
+                32389,
+                33523,
+                31833,
+                31706,
+                32650,
+                36819
+              ],
+              "after_json": [
+                36435,
+                32377,
+                33481,
+                38974,
+                38022,
+                32307,
+                31411,
+                31290,
+                31714,
+                35416,
+                35674,
+                31086,
+                33442,
+                34491,
+                32748,
+                32262,
+                34361,
+                31943,
+                33642,
+                35596
+              ],
+              "after_shadow": [
+                34825,
+                32597,
+                31490,
+                31081,
+                34429,
+                32094,
+                31214,
+                30702,
+                31021,
+                31621,
+                36212,
+                32418,
+                34285,
+                31824,
+                35436,
+                32856,
+                33595,
+                31698,
+                36301,
+                36412
+              ]
+            },
+            "per_transaction_p50_us": {
+              "none": {
+                "median": 295,
+                "p25": 277,
+                "p75": 316,
+                "p95": 343,
+                "min": 270,
+                "max": 385,
+                "n": 20
+              },
+              "keys": {
+                "median": 334,
+                "p25": 318,
+                "p75": 348,
+                "p95": 360,
+                "min": 301,
+                "max": 375,
+                "n": 20
+              },
+              "after_quote": {
+                "median": 328,
+                "p25": 315,
+                "p75": 341,
+                "p95": 354,
+                "min": 295,
+                "max": 361,
+                "n": 20
+              },
+              "after_json": {
+                "median": 321,
+                "p25": 314,
+                "p75": 337,
+                "p95": 351,
+                "min": 302,
+                "max": 355,
+                "n": 20
+              },
+              "after_shadow": {
+                "median": 318,
+                "p25": 309,
+                "p75": 339,
+                "p95": 353,
+                "min": 301,
+                "max": 358,
+                "n": 20
+              }
+            },
+            "per_transaction_p95_us": {
+              "none": {
+                "median": 346,
+                "p25": 321,
+                "p75": 361,
+                "p95": 420,
+                "min": 299,
+                "max": 1594,
+                "n": 20
+              },
+              "keys": {
+                "median": 380,
+                "p25": 364,
+                "p75": 403,
+                "p95": 475,
+                "min": 334,
+                "max": 1686,
+                "n": 20
+              },
+              "after_quote": {
+                "median": 375,
+                "p25": 357,
+                "p75": 393,
+                "p95": 412,
+                "min": 337,
+                "max": 414,
+                "n": 20
+              },
+              "after_json": {
+                "median": 386,
+                "p25": 372,
+                "p75": 397,
+                "p95": 497,
+                "min": 344,
+                "max": 916,
+                "n": 20
+              },
+              "after_shadow": {
+                "median": 378,
+                "p25": 355,
+                "p75": 380,
+                "p95": 419,
+                "min": 327,
+                "max": 428,
+                "n": 20
+              }
+            },
+            "bytes_first_measured_run": {
+              "none": {
+                "events": 0,
+                "pk_bytes": null,
+                "row_bytes": null,
+                "wal_growth_bytes": 412032
+              },
+              "keys": {
+                "events": 100,
+                "pk_bytes": 190,
+                "row_bytes": 0,
+                "wal_growth_bytes": 1236032
+              },
+              "after_quote": {
+                "events": 100,
+                "pk_bytes": 190,
+                "row_bytes": 0,
+                "wal_growth_bytes": 1236032
+              },
+              "after_json": {
+                "events": 100,
+                "pk_bytes": 190,
+                "row_bytes": 0,
+                "wal_growth_bytes": 1236032
+              },
+              "after_shadow": {
+                "events": 100,
+                "pk_bytes": 190,
+                "row_bytes": 0,
+                "wal_growth_bytes": 1236032
+              }
+            }
+          },
+          "elapsed_ms": 5080
+        }
+      ]
+    }
+  ]
+}
